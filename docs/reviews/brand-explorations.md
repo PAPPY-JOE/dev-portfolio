@@ -50,3 +50,10 @@ Review the root Netlify preview before merging. A dedicated animation pass will 
 ## Motion PR: liquid colour transition
 
 Explore a single scroll-linked SVG paint transition into the lime contact section. The irregular edge descends over the viewport as the visitor scrolls, then joins the contact surface. It uses an ordinary document-flow section and a sticky visual stage, with an intersection-aware animation frame and no scroll interception. Reduced-motion visitors skip the decorative stage entirely. The same lime is used in both colour modes. No added dependencies, network requests or production data changes.
+
+
+### Motion refinement after review
+
+Joseph approved the liquid-paint concept and noted that the portrait and desk photos occupied too much vertical space. Corrected the erroneous root-level collage selectors in `studio.css` and restored a compact pinned composition: up to 440px overall, with the portrait and desk overlapping proportionally; down to 300px overall on phones. The portrait stays on the left and the related introduction on the right where space allows.
+
+Added a circular theme reveal using native view transitions with an immediate fallback, a curtain opening over project imagery as cards enter the viewport, a pointer-responsive light on the Valet device, a four-step progress line and responsive service-row highlights. These effects use React and CSS plus native browser APIs, respect reduced motion, and leave the reviewed liquid transition intact.

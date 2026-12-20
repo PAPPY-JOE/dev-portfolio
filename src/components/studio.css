@@ -217,16 +217,16 @@
 .studio .capability-list p{font-size:15px;color:var(--muted)}
 .studio .capability-list article>a{height:44px;width:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s}
 .studio .capability-list article>a:hover{background:var(--ink);color:white;text-decoration:none}
-.studio.combined-about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,8vw,105px);align-items:center}
-.studio.combined-about-photos{position:relative;padding:0 20% 46px 0;max-width:520px}
-.studio.combined-about-photos figure img{object-fit:cover;width:100%}
-.studio.combined-about-photos .portrait-main img{aspect-ratio:4/4.5;object-position:50% 25%}
-.studio.combined-about-photos .portrait-side{width:40%;position:absolute;right:0;bottom:0;background:var(--bg);padding:8px 0 0 8px}
-.studio.combined-about-photos .portrait-side img{aspect-ratio:1;object-position:center}
-.studio.combined-about-photos figcaption,.studio .lab-photo figcaption{font:10px/1.6 DM,Arial,sans-serif;color:var(--muted);padding-top:8px}
-.studio.combined-about h2,.studio .lab-copy h2{margin:16px 0 24px}
-.studio.combined-about h2 em{font-family:Lora,Georgia,serif;font-style:italic;font-weight:400;color:var(--accent);font-size:.88em}
-.studio.combined-about p:not(.eyebrow),.studio .lab-copy p:not(.eyebrow){color:var(--muted);margin-bottom:18px;max-width:52ch}
+.studio .combined-about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,8vw,105px);align-items:center}
+.studio .combined-about-photos{position:relative;padding:0 20% 46px 0;max-width:520px}
+.studio .combined-about-photos figure img{object-fit:cover;width:100%}
+.studio .combined-about-photos .portrait-main img{aspect-ratio:4/4.5;object-position:50% 25%}
+.studio .combined-about-photos .portrait-side{width:40%;position:absolute;right:0;bottom:0;background:var(--bg);padding:8px 0 0 8px}
+.studio .combined-about-photos .portrait-side img{aspect-ratio:1;object-position:center}
+.studio .combined-about-photos figcaption,.studio .lab-photo figcaption{font:10px/1.6 DM,Arial,sans-serif;color:var(--muted);padding-top:8px}
+.studio .combined-about h2,.studio .lab-copy h2{margin:16px 0 24px}
+.studio .combined-about h2 em{font-family:Lora,Georgia,serif;font-style:italic;font-weight:400;color:var(--accent);font-size:.88em}
+.studio .combined-about p:not(.eyebrow),.studio .lab-copy p:not(.eyebrow){color:var(--muted);margin-bottom:18px;max-width:52ch}
 .studio .lab-section{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,7vw,88px);align-items:center}
 .studio .lab-photo img{aspect-ratio:4/3;object-fit:cover;object-position:center 30%;border:1px solid var(--line)}
 .studio .lab-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -243,11 +243,11 @@
 @media(max-width:850px){.studio.combined .engine-grid{gap:24px}
 .studio.combined .engine-grid h1{font-size:clamp(60px,10vw,95px)}
 .studio.combined .signature-star{left:75%}
-.studio.combined-about{gap:36px}
+.studio .combined-about{gap:36px}
 .studio .lab-section{gap:30px}
 }
 @media(max-width:700px){.studio.combined .header{height:auto}
-.studio.combined .engine-grid,.studio.combined-about,.studio .lab-section{grid-template-columns:1fr}
+.studio.combined .engine-grid,.studio .combined-about,.studio .lab-section{grid-template-columns:1fr}
 .studio.combined .engine-grid h1{font-size:clamp(67px,16vw,106px)}
 .studio.combined .signature-star{left:67%;bottom:2%;width:clamp(39px,12vw,60px)}
 .studio.combined .engine-stack{grid-template-columns:1fr 1fr}
@@ -258,8 +258,8 @@
 .studio .capability-list .num{grid-column:1/-1}
 .studio .capability-list article>a{width:40px;height:40px}
 .studio .capability-list p{font-size:14px}
-.studio.combined-about-photos{max-width:360px;margin:auto;width:100%}
-.studio.combined-about h2,.studio .lab-copy h2{margin-bottom:19px}
+.studio .combined-about-photos{max-width:360px;margin:auto;width:100%}
+.studio .combined-about h2,.studio .lab-copy h2{margin-bottom:19px}
 .studio .lab-photo{max-width:480px}
 .studio .preferred-card{grid-template-columns:1fr;gap:20px}
 .studio .preferred-card figure{display:none}
@@ -393,7 +393,7 @@
 .studio .process-grid h3{font-size:clamp(24px,2.5vw,34px);margin-bottom:16px}
 .studio .process-grid p{font-size:14px;color:var(--muted);line-height:1.65}
 .studio .process-link{margin-top:26px}
-.studio.combined-about-photos{padding-top:18px;padding-left:9px;margin-bottom:12px}
+.studio .combined-about-photos{padding-top:18px;padding-left:9px;margin-bottom:12px}
 .studio .hanging{position:relative;background:var(--surface);padding:10px;box-shadow:0 10px 22px #0003;transition:transform .4s cubic-bezier(.2,.75,.2,1)}
 .studio .hanging::before{content:"";position:absolute;z-index:2;top:4px;width:9px;height:9px;border-radius:50%;background:#bac0b9;border:1px solid #515b51;box-shadow:0 2px 3px #0006}
 .studio .left-pin{transform-origin:12% 0;transform:rotate(-3deg)}
@@ -401,7 +401,7 @@
 .studio .right-pin{transform-origin:88% 0;transform:rotate(4deg)}
 .studio .right-pin::before{right:12%}
 .studio .hanging:hover,.studio .hanging:focus-within{transform:rotate(0)}
-.studio.combined-about-photos .portrait-side{width:51%;background:var(--surface);padding:8px;bottom:-9px;right:0}
+.studio .combined-about-photos .portrait-side{width:51%;background:var(--surface);padding:8px;bottom:-9px;right:0}
 .studio.combined .combined-lab .lab-photo{margin-right:9px;background:#27323b;transform:rotate(2deg)}
 .studio.combined .combined-lab .lab-photo:hover{transform:rotate(0)}
 .studio .faq{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(27px,6vw,82px);align-items:start}
@@ -475,7 +475,7 @@
 .studio .faq,.studio .contact-grid{grid-template-columns:1fr}
 .studio .contact-grid{gap:20px}
 .studio.combined .contact h2{font-size:clamp(52px,11vw,76px)}
-.studio.combined-about-photos{max-width:360px;margin:10px auto 25px}
+.studio .combined-about-photos{max-width:360px;margin:10px auto 25px}
 .studio .footer-main{grid-template-columns:1fr 1fr;gap:24px}
 .studio .footer-main>div:first-child{grid-column:1/-1}
 .studio .footer-bottom{flex-wrap:wrap}

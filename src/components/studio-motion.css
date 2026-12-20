@@ -1,0 +1,108 @@
+/* Refined composition: the two photos form a single, compact pinned collage. */
+.studio .combined-about{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(35px,7vw,90px);
+}
+.studio .combined-about-photos{
+  box-sizing:border-box;
+  width:min(100%,440px);
+  max-width:440px;
+  padding:10px 8px 42px;
+  margin:0 auto;
+  align-self:center;
+  justify-self:center;
+}
+.studio .combined-about-photos .portrait-main{
+  width:74%;
+  margin:0;
+  position:relative;
+}
+.studio .combined-about-photos .portrait-main img{
+  width:100%;
+  aspect-ratio:4/4.45;
+  object-fit:cover;
+}
+.studio .combined-about-photos .portrait-side{
+  position:absolute;
+  z-index:1;
+  width:49%;
+  right:8px;
+  bottom:0;
+  padding:8px;
+}
+.studio .combined-about-photos .portrait-side img{
+  aspect-ratio:5/4;
+  object-fit:cover;
+}
+.studio .combined-about-photos figcaption{font-size:10px;line-height:1.4}
+.studio .about-copy{min-width:0}
+
+/* Focused motion accents complement the larger liquid wipe. */
+.studio .engine-feature{position:relative;isolation:isolate}
+.studio .engine-feature::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 220px 180px at var(--light-x,65%) var(--light-y,50%),#bffc7324,transparent 100%);
+  transition:opacity .25s ease;
+}
+.studio .engine-feature[data-lit="true"]::after{opacity:1}
+.studio .process-rail{
+  position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  height:23px;align-items:center;margin:0 0 18px;
+}
+.studio .process-rail-track,.studio .process-rail-fill{
+  position:absolute;left:12.5%;right:12.5%;height:1px;background:var(--line);
+}
+.studio .process-rail-fill{background:var(--accent);transform-origin:left;transform:scaleX(1)}
+.studio .process-rail.is-drawn .process-rail-fill{animation:studio-draw-rail 1.25s cubic-bezier(.2,.75,.2,1) both}
+.studio .process-rail i{
+  position:relative;justify-self:center;display:block;width:9px;height:9px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--line);
+}
+.studio .process-rail.is-drawn i{animation:studio-rail-dot .35s ease both}
+.studio .process-rail.is-drawn i:nth-of-type(2){animation-delay:.32s}
+.studio .process-rail.is-drawn i:nth-of-type(3){animation-delay:.65s}
+.studio .process-rail.is-drawn i:nth-of-type(4){animation-delay:.95s}
+@keyframes studio-draw-rail{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes studio-rail-dot{to{background:var(--accent);border-color:var(--accent)}}
+.studio .capability-list article{position:relative;isolation:isolate}
+.studio .capability-list article::before{
+  content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;
+  background:#cbd4b04d;transform:scaleX(0);transform-origin:left;
+  transition:transform .45s cubic-bezier(.22,.75,.2,1);
+}
+.studio .capability-list article:focus-within::before{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){
+  .studio .capability-list article:hover::before{transform:scaleX(1)}
+  .studio .capability-list article>a{transition:background .25s,color .25s,transform .3s}
+  .studio .capability-list article:hover>a{transform:rotate(-9deg)}
+  .studio .project-meta svg{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+}
+.studio .project-art{isolation:isolate}
+.studio .studio-cursor{transition:opacity .18s ease,transform .16s cubic-bezier(.2,.7,.2,1)}
+/* Native cross-document snapshot, with the new theme revealed from the toggle. */
+html.studio-theme-transition::view-transition-old(root),
+html.studio-theme-transition::view-transition-new(root){
+  animation:none;mix-blend-mode:normal;
+}
+html.studio-theme-transition::view-transition-old(root){z-index:1}
+html.studio-theme-transition::view-transition-new(root){
+  z-index:2;animation:studio-theme-reveal .62s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes studio-theme-reveal{
+  from{clip-path:circle(0px at var(--theme-x) var(--theme-y))}
+  to{clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y))}
+}
+@media(max-width:1000px){.studio .process-rail{display:none}}
+@media(max-width:700px){
+  .studio .combined-about{grid-template-columns:1fr;gap:32px}
+  .studio .combined-about-photos{width:min(100%,300px);padding-bottom:28px;margin:0 auto}
+  .studio .combined-about-photos .portrait-side{right:4px;width:50%}
+  .studio .combined-about-photos figcaption{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .studio .engine-feature::after{display:none}
+  .studio .process-rail-fill{transform:scaleX(1)}
+  .studio .process-rail i{background:var(--accent);border-color:var(--accent)}
+  .studio .capability-list article::before{transition:none}
+  html.studio-theme-transition::view-transition-new(root){animation:none}
+}
