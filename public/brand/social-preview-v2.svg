@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#a5b7ac" stroke-opacity=".10"/></pattern>
+    <clipPath id="right"><rect x="755" width="445" height="630"/></clipPath>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#202a30"/><stop offset="1" stop-color="#11161d"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#11161d"/>
+  <rect x="755" width="445" height="630" fill="url(#surface)"/>
+  <rect x="755" width="445" height="630" fill="url(#grid)"/>
+  <g clip-path="url(#right)">
+    <path fill="#bffc73" d="M755 0H1200V279 C1185 279 1183 246 1164 246 C1143 246 1141 314 1117 314 C1092 314 1096 201 1064 201 C1037 201 1034 370 1002 370 C968 370 970 263 943 263 C916 263 913 308 891 308 C862 308 866 154 840 154 C816 154 811 234 786 234 C763 234 765 185 755 185Z"/>
+    <text x="972" y="157" fill="#172019" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="126" letter-spacing="-13" text-anchor="middle">J.</text>
+    <g stroke="#bffc73" stroke-width="1.5" fill="none" transform="translate(1085 468)"><circle r="37" stroke-opacity=".35"/><path d="M-52 0H52M0-52V52M-36-36 36 36M-36 36 36-36"/><circle r="6" fill="#bffc73"/></g>
+    <text x="787" y="571" font-family="DM Sans,sans-serif" font-weight="700" font-size="13" letter-spacing="2.1" fill="#a7b5ba">DESIGN WITH INTENTION.</text>
+    <text x="787" y="595" font-family="DM Sans,sans-serif" font-size="13" letter-spacing="2.1" fill="#a7b5ba">BUILD WITH CURIOSITY.</text>
+  </g>
+  <line x1="60" y1="110" x2="703" y2="110" stroke="#414a50"/>
+  <text x="60" y="79" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="36" letter-spacing="-2.1" fill="#f3f5ed">Joseph<tspan fill="#bffc73">.</tspan><tspan font-weight="400"> Fatoye</tspan></text>
+  <circle cx="65" cy="149" r="5.5" fill="#bffc73"/>
+  <text x="83" y="155" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" letter-spacing="2.5" fill="#b7c2c3">CREATIVE ENGINEER / INDEPENDENT PRACTICE</text>
+  <g font-family="Space Grotesk,sans-serif" font-weight="700" font-size="102" letter-spacing="-7.4">
+    <text x="54" y="268" fill="#f1f4ef">Built to</text>
+    <text x="54" y="365" fill="#f1f4ef">work.</text>
+    <text x="54" y="462" fill="#bffc73">Made to feel.</text>
+  </g>
+  <text x="60" y="518" font-family="DM Sans,sans-serif" font-size="23" fill="#bec9ca">Brand direction · Digital products · Engineering</text>
+  <line x1="60" y1="554" x2="703" y2="554" stroke="#414a50"/>
+  <text x="60" y="594" font-family="DM Sans,sans-serif" font-size="15" fill="#b7c2c3">josephfatoye.netlify.app</text>
+  <path d="M679 584h17v-17m0 0-17 17" stroke="#bffc73" stroke-width="2" fill="none"/>
+</svg>
