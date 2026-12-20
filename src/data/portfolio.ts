@@ -38,6 +38,7 @@ export const projectNotes: Record<string, ProjectNotes> = {
 };
 
 const legacyHero = [
+  'I build web products that make complex workflows easier to use, from public websites to the systems behind them. My work spans React, TypeScript and full-stack application development.',
   'Frontend Engineer with 5+ years of experience building and maintaining production React applications, including SaaS-style platforms and internal admin dashboards.',
   'I am a Software Engineer focused on building full-stack web platforms and intelligent systems. My experience spans React, TypeScript, Supabase, state management, and scalable admin architectures, with additional interests in robotics, computer vision, and AI-driven products. I enjoy designing reliable user experiences and turning complex workflows into usable digital systems.',
 ];
@@ -66,6 +67,9 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
     }
     return project;
   });
+  const aao = initialContent.projects.find(project => project.id === 'anu-awotunde');
+  const hasAao = projects.some(project => project.id === 'anu-awotunde' || projectKey(project.title) === 'anuawotunde');
+  if (!hasAao && aao) projects.unshift(aao);
   const hasValet = projects.some(project => projectKey(project.title) === 'valet');
   const valet = initialContent.projects.find(project => project.id === 'valet');
   const founderRole = initialContent.experience.find(job => job.id === 'valet-founder');
@@ -73,14 +77,16 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
     ...saved,
     hero: {
       ...saved.hero,
-      title: saved.hero.title === 'Frontend Engineer' ? 'Software Engineer' : saved.hero.title,
-      location: ['Remote', 'NG (Remote)'].includes(saved.hero.location) ? 'Lagos, Nigeria' : saved.hero.location,
-      subtitle: ['Building accessible, pixel-perfect web experiences', 'Turning complex workflows into usable digital systems.'].includes(saved.hero.subtitle) ? initialContent.hero.subtitle : saved.hero.subtitle,
+      title: ['Frontend Engineer', 'Software Engineer'].includes(saved.hero.title) ? initialContent.hero.title : saved.hero.title,
+      location: ['Remote', 'NG (Remote)', 'Lagos, Nigeria'].includes(saved.hero.location) ? initialContent.hero.location : saved.hero.location,
+      subtitle: ['Useful software. Built with care.', 'Building accessible, pixel-perfect web experiences', 'Turning complex workflows into usable digital systems.'].includes(saved.hero.subtitle) ? initialContent.hero.subtitle : saved.hero.subtitle,
       bio: legacyHero.includes(saved.hero.bio) ? initialContent.hero.bio : saved.hero.bio,
+      profileImage: !saved.hero.profileImage || saved.hero.profileImage === 'https://avatars.githubusercontent.com/u/65419351?v=4' ? initialContent.hero.profileImage : saved.hero.profileImage,
     },
     about: {
       ...saved.about,
-      bio: saved.about.bio.startsWith('I am a Frontend Engineer with 5+ years') ? initialContent.about.bio : saved.about.bio,
+      profileImage: !saved.about.profileImage || saved.about.profileImage === 'https://res.cloudinary.com/dkjucbdpq/image/upload/v1770026629/yxpig1jdzzd6baa5gkbx.jpg' ? initialContent.about.profileImage : saved.about.profileImage,
+      bio: (saved.about.bio.startsWith('I am a Frontend Engineer with 5+ years') || saved.about.bio.startsWith('I’m a software engineer with a mechatronics background. I work across interfaces')) ? initialContent.about.bio : saved.about.bio,
     },
     projects: hasValet || !valet ? projects : [valet, ...projects],
     experience: !founderRole || saved.experience.some(job => projectKey(job.company) === 'valet') ? saved.experience : [founderRole, ...saved.experience],
@@ -88,10 +94,10 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
 }
 
 export function orderedProjects(projects: Project[]) {
-  const order = ['valet', 'citicompassdevelopmentsplatform', 'missionsaidinternational', 'nursenaija'];
+  const order = ['anuawotunde', 'citicompassdevelopmentsplatform', 'missionsaidinternational', 'valet', 'nursenaija'];
   const priority = (project: Project) => {
     const key = projectKey(project.title), index = order.indexOf(key);
-    return index >= 0 ? index : key === 'bxpense' ? 5 : 4;
+    return index >= 0 ? index : key === 'bxpense' ? 6 : 5;
   };
   return projects.filter(project => project.published).slice().sort((a, b) => priority(a) - priority(b));
 }

@@ -3,6 +3,28 @@ import type { SiteContent } from '../types';
 export const initialContent: SiteContent = {
   "projects": [
     {
+      "id": "anu-awotunde",
+      "title": "Anu Awotunde",
+      "filename": "anu-awotunde.tsx",
+      "description": "A warm editorial digital home bringing healthcare, leadership, mentorship and speaking together.",
+      "fullDescription": "Brand direction, experience design and website development for a personal brand.",
+      "tech": [
+        "Next.js",
+        "TypeScript"
+      ],
+      "features": [
+        "Brand direction",
+        "Experience design",
+        "Website development"
+      ],
+      "image": "/explorations/projects/anu-awotunde-preview.jpg",
+      "links": {
+        "demo": "https://anuawotunde.netlify.app/",
+        "repo": ""
+      },
+      "published": true
+    },
+    {
       "id": "valet",
       "title": "Valet",
       "filename": "valet.tsx",
@@ -136,8 +158,8 @@ export const initialContent: SiteContent = {
     }
   ],
   "about": {
-    "bio": "I’m a software engineer with a mechatronics background. I work across interfaces, data and administrative workflows, with an emphasis on clear interactions and dependable behaviour. Alongside client work, I’m building Valet and learning from the details that make a product useful in everyday life.",
-    "profileImage": "https://res.cloudinary.com/dkjucbdpq/image/upload/v1770026629/yxpig1jdzzd6baa5gkbx.jpg",
+    "bio": "I’m Joseph Fatoye, a mechatronics engineering graduate, independent builder and lifelong learner. I like making the complicated feel simple, whether that means a digital product, a website or an intelligent system.\n\nWhat connects my work is a curiosity about people, technology and the things we can make possible when the two meet.",
+    "profileImage": "/explorations/portraits/joseph-studio.webp",
     "education": {
       "gpa": "4.89/5.00",
       "school": "Bowen University",
@@ -379,11 +401,11 @@ export const initialContent: SiteContent = {
     }
   ],
   "hero": {
-    "title": "Software Engineer",
-    "bio": "I build web products that make complex workflows easier to use, from public websites to the systems behind them. My work spans React, TypeScript and full-stack application development.",
-    "location": "Lagos, Nigeria",
-    "subtitle": "Useful software. Built with care.",
-    "profileImage": "https://avatars.githubusercontent.com/u/65419351?v=4",
+    "title": "Creative engineer",
+    "bio": "I help people and organisations turn good ideas into distinctive brands, thoughtful digital experiences and systems that work.",
+    "location": "Lagos, NG",
+    "subtitle": "Built to work. Made to feel.",
+    "profileImage": "/explorations/portraits/joseph-navy.webp",
     "name": "Joseph Fatoye"
   },
   "experience": [
