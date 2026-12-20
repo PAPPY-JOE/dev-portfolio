@@ -45,3 +45,8 @@ The approved design now renders at the application’s root route, using its exi
 Published projects and their existing detailed notes, education, experience, technical skills and social links are preserved through the content provider. Known old default copy and portraits are mapped to the approved content on read; bespoke CMS edits and unpublished projects are preserved, and no database migration is executed. AAO is included as a seeded project and can be unpublished through the existing project editor. The enquiry form captures the service, organisation and timeline in the existing message field so the Firebase schema and authenticated admin inbox stay compatible. Deploy previews validate locally without writing messages; the live homepage sends messages via the existing Firebase service. The existing login and admin routes are retained.
 
 Review the root Netlify preview before merging. A dedicated animation pass will follow separately.
+
+
+## Motion PR: liquid colour transition
+
+Explore a single scroll-linked SVG paint transition into the lime contact section. The irregular edge descends over the viewport as the visitor scrolls, then joins the contact surface. It uses an ordinary document-flow section and a sticky visual stage, with an intersection-aware animation frame and no scroll interception. Reduced-motion visitors skip the decorative stage entirely. The same lime is used in both colour modes. No added dependencies, network requests or production data changes.
