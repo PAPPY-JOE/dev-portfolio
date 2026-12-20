@@ -28,3 +28,11 @@ The brand service also covers discovery, positioning, identity, digital presence
 Feature Anu Awotunde as the lead client project using the existing AAO social-share artwork and a direct website link. The hero now has a fully visible Valet device alongside project context, with bounded dimensions and overflow protection. The engineering section uses its own dark surface and legible type; the comparison controls move to the end of the page so they do not obscure the content. Original explorations remain available.
 
 Replaced the repeated hoodie portrait in the About section with an illustrative AI-assisted workstation portrait, using Joseph’s supplied images as the identity reference. Kept the original larger portrait and overlapping composition.
+
+Refined the workstation study into an unoccupied, photorealistic desk scene with restrained creative lighting, headphones and an open journal. It is an illustrative workspace concept rather than a photograph of Joseph’s actual office.
+
+## Studio interaction and content pass
+
+MadeByShape is the reference for the studio-like pacing, visual variation, contextual pointer, colour-mode control and clear project enquiry journey. The combined direction retains its own typography, colours, existing work and independent-engineer positioning. Added an animated headline and strip, section reveals, project filters, intentionally tilted portrait and workspace studies, service scope tags, a four-step process, common questions, a structured footer and a light/dark toggle with persistent preference. Motion is progressive and respects reduced-motion and touch settings.
+
+The project enquiry form includes service selection (prefilled from the service links), name, email, optional organisation and timeline, and a project description. Review mode validates the form and shows a local confirmation without transmitting or retaining enquiry details. The eventual React implementation should connect this design to the existing contact workflow. The production site is unaffected by this design review PR.
