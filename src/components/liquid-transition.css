@@ -1,0 +1,12 @@
+/* The final dark-to-lime transition is one optional signature moment. */
+.studio .liquid-transition{display:none}
+.studio .liquid-transition[data-motion="on"]{display:block;position:relative;height:158svh;isolation:isolate;background:var(--bg)}
+.studio .liquid-stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden;color:var(--ink)}
+.studio .liquid-caption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:25px}
+.studio .liquid-caption .eyebrow{color:var(--muted)}
+.studio .liquid-caption strong{font:700 clamp(60px,10.7vw,155px)/.9 Space,Arial,sans-serif;letter-spacing:-.085em}
+.studio .liquid-caption em{font:400 .86em/1 Lora,Georgia,serif;font-style:italic}
+.studio .liquid-paint{position:absolute;inset:0;width:100%;height:100%;color:var(--lime);pointer-events:none;display:block}
+.studio:has(.liquid-transition[data-motion="on"]){overflow:clip}
+@media(max-width:700px){.studio .liquid-caption strong{font-size:clamp(43px,12vw,84px)}.studio .liquid-transition[data-motion="on"]{height:148svh}}
+@media(prefers-reduced-motion:reduce){.studio .liquid-transition[data-motion="on"]{display:none}}

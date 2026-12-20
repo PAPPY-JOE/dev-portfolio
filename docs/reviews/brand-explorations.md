@@ -45,3 +45,25 @@ The approved design now renders at the application’s root route, using its exi
 Published projects and their existing detailed notes, education, experience, technical skills and social links are preserved through the content provider. Known old default copy and portraits are mapped to the approved content on read; bespoke CMS edits and unpublished projects are preserved, and no database migration is executed. AAO is included as a seeded project and can be unpublished through the existing project editor. The enquiry form captures the service, organisation and timeline in the existing message field so the Firebase schema and authenticated admin inbox stay compatible. Deploy previews validate locally without writing messages; the live homepage sends messages via the existing Firebase service. The existing login and admin routes are retained.
 
 Review the root Netlify preview before merging. A dedicated animation pass will follow separately.
+
+
+## Motion PR: liquid colour transition
+
+Explore a single scroll-linked SVG paint transition into the lime contact section. The irregular edge descends over the viewport as the visitor scrolls, then joins the contact surface. It uses an ordinary document-flow section and a sticky visual stage, with an intersection-aware animation frame and no scroll interception. Reduced-motion visitors skip the decorative stage entirely. The same lime is used in both colour modes. No added dependencies, network requests or production data changes.
+
+
+### Motion refinement after review
+
+Joseph approved the liquid-paint concept and noted that the portrait and desk photos occupied too much vertical space. Corrected the erroneous root-level collage selectors in `studio.css` and restored a compact pinned composition: up to 440px overall, with the portrait and desk overlapping proportionally; down to 300px overall on phones. The portrait stays on the left and the related introduction on the right where space allows.
+
+Added a circular theme reveal using native view transitions with an immediate fallback, a curtain opening over project imagery as cards enter the viewport, a pointer-responsive light on the Valet device, a four-step progress line and responsive service-row highlights. These effects use React and CSS plus native browser APIs, respect reduced motion, and leave the reviewed liquid transition intact.
+
+### Studio signature motion and case-study experience
+
+The sticky header slides away on sustained downward scrolling and returns on upward scrolling, with keyboard focus always taking precedence. The short "Joseph." opening plays once per session, bypassing anchored visits and reduced motion. Project imagery gets a more visible lime curtain sweep when meaningfully in view; the four process cards now animate their icons and top rules at all screen sizes. Both replay on re-entry without hiding content before intersection. The headline responds subtly to pointer movement on fine-pointer devices. The existing theme reveal, service interactions and paint transition remain intact.
+
+Selecting a project enters a full-screen case study with a color wipe, project-specific artwork, documented role, challenge, decisions and outcome where available. Visitors can still visit the external project directly. The native dialog manages keyboard focus, Escape and return to the original scroll position. AAO uses the published portfolio summary and scope without invented outcomes. Footer links now include Instagram alongside LinkedIn and GitHub with labeled icons.
+
+The contact form uses normal "Send enquiry" wording. A live production host sends through the existing Firebase message service, while deploy previews explicitly identify test mode and do not retain messages. A basic honeypot and required-field checks supplement the original validation. Verify the live message path after the approved production deploy.
+
+Creative playground direction (future, separate route): a small collection of real interactive experiments, beginning with a controllable liquid-color surface, a magnetic typography experiment and an interactive perception visualization. Each would have a concise build note; the homepage remains focused on helping visitors understand and commission work.
