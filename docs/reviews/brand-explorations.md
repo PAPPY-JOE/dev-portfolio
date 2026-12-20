@@ -26,3 +26,5 @@ The brand service also covers discovery, positioning, identity, digital presence
 ## Refinement after review
 
 Feature Anu Awotunde as the lead client project using the existing AAO social-share artwork and a direct website link. The hero now has a fully visible Valet device alongside project context, with bounded dimensions and overflow protection. The engineering section uses its own dark surface and legible type; the comparison controls move to the end of the page so they do not obscure the content. Original explorations remain available.
+
+Replaced the repeated hoodie portrait in the About section with an illustrative AI-assisted workstation portrait, using Joseph’s supplied images as the identity reference. Kept the original larger portrait and overlapping composition.
