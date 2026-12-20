@@ -534,7 +534,7 @@
 .studio .academic-summary,.studio .studio-skills{margin:24px 0}
 .studio .academic-summary h3,.studio .studio-skills h3{font-size:20px;color:var(--ink)}
 .studio .studio-experience .experience-item{padding:16px 0;border-top:1px solid var(--line)}
-.studio .studio-experience .experience-meta{color:var(--muted);font-size:13px}
+.studio .studio-experience .experience-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;color:var(--muted);font-size:13px}
 .studio .studio-experience .experience-copy h4{font-size:20px;color:var(--ink)}
 .studio .studio-experience .experience-details{margin-top:10px}
 .studio .studio-experience .experience-details summary{max-width:220px}
