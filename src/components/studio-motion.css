@@ -192,7 +192,8 @@ html.studio-theme-transition::view-transition-new(root){
 @keyframes studio-case-art{from{opacity:.15;transform:scale(1.055)}to{opacity:1;transform:none}}
 @keyframes studio-case-wipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
 .studio .studio-socials{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
-.studio .footer-main>div:not(:first-child) .studio-socials a{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;margin:0;border:1px solid var(--line);border-radius:50%;transition:background .2s,color .2s}
+.studio .about-socials a,.studio .footer-main>div:not(:first-child) .studio-socials a{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;margin:0;border:1px solid var(--line);border-radius:50%;transition:background .2s,color .2s}
+.studio .about-socials{margin-top:18px}
 .studio .studio-socials a:hover{background:var(--lime);color:#172019;border-color:var(--lime)}
 @media(max-width:700px){
   .studio section[id],.studio #main{scroll-margin-top:125px}
