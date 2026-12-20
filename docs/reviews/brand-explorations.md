@@ -36,3 +36,12 @@ Refined the workstation study into an unoccupied, photorealistic desk scene with
 MadeByShape is the reference for the studio-like pacing, visual variation, contextual pointer, colour-mode control and clear project enquiry journey. The combined direction retains its own typography, colours, existing work and independent-engineer positioning. Added an animated headline and strip, section reveals, project filters, intentionally tilted portrait and workspace studies, service scope tags, a four-step process, common questions, a structured footer and a light/dark toggle with persistent preference. Motion is progressive and respects reduced-motion and touch settings.
 
 The project enquiry form includes service selection (prefilled from the service links), name, email, optional organisation and timeline, and a project description. Review mode validates the form and shows a local confirmation without transmitting or retaining enquiry details. The eventual React implementation should connect this design to the existing contact workflow. The production site is unaffected by this design review PR.
+
+
+## Approved direction: React implementation
+
+The approved design now renders at the application’s root route, using its existing React, TypeScript, Vite and Firebase architecture. Narrow screens show the two headline phrases on separate lines. The theme preference, project filters, service selection, FAQs and baseline motion are implemented in React. The original prototypes remain available as a comparison archive.
+
+Published projects and their existing detailed notes, education, experience, technical skills and social links are preserved through the content provider. Known old default copy and portraits are mapped to the approved content on read; bespoke CMS edits and unpublished projects are preserved, and no database migration is executed. AAO is included as a seeded project and can be unpublished through the existing project editor. The enquiry form captures the service, organisation and timeline in the existing message field so the Firebase schema and authenticated admin inbox stay compatible. Deploy previews validate locally without writing messages; the live homepage sends messages via the existing Firebase service. The existing login and admin routes are retained.
+
+Review the root Netlify preview before merging. A dedicated animation pass will follow separately.
