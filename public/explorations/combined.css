@@ -1,0 +1,58 @@
+/* Selected design: Creative Engineer with a more expressive independent practice. */
+.combined {--bg:#10131a;--ink:#f0f2ef;--muted:#b6bdc7;--accent:#bffc73;--line:#384047;--panel:#232b32;}
+.combined .header{height:76px}
+.combined .engine-grid{grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,78px);padding-block:clamp(28px,4.5vh,52px)}
+.combined .engine-grid h1{position:relative;font-size:clamp(61px,min(8.9vw,15vh),131px);line-height:.9;margin-bottom:24px}
+.combined .signature-star{color:var(--accent);width:clamp(30px,5.3vw,70px);height:auto;position:absolute;bottom:4%;left:69%;transform:rotate(12deg)}
+.combined .engine-grid>div:first-child>p{font-size:clamp(15px,1.4vw,18px);margin-bottom:18px;max-width:38ch}
+.intro-person{display:flex;align-items:center;gap:13px;margin:0 0 22px;text-align:left}
+.intro-person img{width:52px;height:52px;object-fit:cover;object-position:50% 28%;border-radius:50%;border:1px solid var(--line)}
+.intro-person strong,.intro-person span{display:block;font-size:13px;line-height:1.45}
+.intro-person span{color:var(--muted);font-size:12px}
+.combined .engine-feature{border-radius:10px}
+.combined .engine-device{height:clamp(280px,48vh,440px)}
+.combined .engine-stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:10px;gap:12px}
+.combined .section-heading h2 em,.combined .lab-copy h2 em{color:var(--accent);font-style:normal}
+.combined .engine-work{gap:40px 22px}
+.combined .project-art{height:clamp(240px,29vw,390px);border-radius:3px}
+.combined .project-meta h3{letter-spacing:-.045em}
+.combined .project-meta svg{color:var(--accent);transition:transform .25s ease}
+.combined .project:hover .project-meta svg{transform:translate(3px,-3px)}
+/* A light studio interval makes the commercial offer human and legible. */
+.capabilities{--ink:#1d2421;--muted:#555b50;--line:#c6c9b6;background:#ebeee0;color:var(--ink)}
+.capabilities .section{border:0}
+.capabilities h2 em{font-family:Lora,Georgia,serif;font-weight:400;color:#435342!important;font-style:italic!important}
+.capability-list{border-top:1px solid var(--line)}
+.capability-list article{display:grid;grid-template-columns:minmax(100px,.32fr) minmax(0,1fr) 48px;gap:25px;align-items:center;border-bottom:1px solid var(--line);padding:25px 0}
+.capability-list .num{margin:0;color:var(--muted);font:11px/1.4 Space,Arial,sans-serif;letter-spacing:.06em}
+.capability-list h3{font-weight:700;font-size:clamp(24px,3vw,37px);margin:0 0 8px}
+.capability-list p{font-size:15px;color:var(--muted)}
+.capability-list article>a{height:44px;width:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s}
+.capability-list article>a:hover{background:var(--ink);color:white;text-decoration:none}
+.combined-about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,8vw,105px);align-items:center}
+.combined-about-photos{position:relative;padding:0 20% 46px 0;max-width:520px}
+.combined-about-photos figure img{object-fit:cover;width:100%}
+.combined-about-photos .portrait-main img{aspect-ratio:4/4.5;object-position:50% 25%}
+.combined-about-photos .portrait-side{width:40%;position:absolute;right:0;bottom:0;background:var(--bg);padding:8px 0 0 8px}
+.combined-about-photos .portrait-side img{aspect-ratio:1;object-position:center}
+.combined-about-photos figcaption,.lab-photo figcaption{font:10px/1.6 DM,Arial,sans-serif;color:var(--muted);padding-top:8px}
+.combined-about h2,.lab-copy h2{margin:16px 0 24px}
+.combined-about h2 em{font-family:Lora,Georgia,serif;font-style:italic;font-weight:400;color:var(--accent);font-size:.88em}
+.combined-about p:not(.eyebrow),.lab-copy p:not(.eyebrow){color:var(--muted);margin-bottom:18px;max-width:52ch}
+.lab-section{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,7vw,88px);align-items:center}
+.lab-photo img{aspect-ratio:4/3;object-fit:cover;object-position:center 30%;border:1px solid var(--line)}
+.lab-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lab-tags span{padding:5px 11px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:12px}
+.combined .contact h2 em{font-family:Lora,Georgia,serif;font-weight:400;font-size:.83em;letter-spacing:-.07em}
+.combined .contact .email{max-width:100%;overflow-wrap:anywhere}
+.preferred-card{--bg:#10131a;--ink:#f0f2ef;--muted:#c3cad0;--accent:#bffc73;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.65fr);gap:clamp(20px,5vw,60px);align-items:center;padding:clamp(24px,4vw,50px);background:var(--bg);color:var(--ink);margin-bottom:38px;border:1px solid #343d43}
+.preferred-card h2{font-weight:700;font-size:clamp(35px,5.5vw,80px);margin:14px 0}
+.preferred-card h2 em{color:var(--accent);font-style:normal}
+.preferred-card p:not(.eyebrow){color:var(--muted);max-width:47ch;margin-bottom:20px}
+.preferred-card .pill{background:var(--accent);color:var(--bg)}
+.preferred-card figure{max-width:260px;justify-self:end}
+.preferred-card img{aspect-ratio:1;object-fit:cover;border-radius:3px}
+@media(max-width:850px){.combined .engine-grid{gap:24px}.combined .engine-grid h1{font-size:clamp(60px,10vw,95px)}.combined .signature-star{left:75%}.combined-about{gap:36px}.lab-section{gap:30px}}
+@media(max-width:700px){.combined .header{height:auto}.combined .engine-grid,.combined-about,.lab-section{grid-template-columns:1fr}.combined .engine-grid h1{font-size:clamp(67px,16vw,106px)}.combined .signature-star{left:67%;bottom:2%;width:clamp(39px,12vw,60px)}.combined .engine-stack{grid-template-columns:1fr 1fr}.combined .engine-device{height:330px}.combined .engine-work{gap:28px}.combined .project-art{height:clamp(215px,64vw,350px)}.capability-list article{grid-template-columns:minmax(0,1fr) 42px;gap:7px 14px;padding:22px 0}.capability-list .num{grid-column:1/-1}.capability-list article>a{width:40px;height:40px}.capability-list p{font-size:14px}.combined-about-photos{max-width:360px;margin:auto;width:100%}.combined-about h2,.lab-copy h2{margin-bottom:19px}.lab-photo{max-width:480px}.preferred-card{grid-template-columns:1fr;gap:20px}.preferred-card figure{display:none}.combined .review-bar>div{gap:3px}.combined .review-bar>div a{width:29px}.combined .review-bar>a{white-space:nowrap;font-size:11px}}
+@media(max-width:350px){.combined .review-bar>div a{width:25px}.combined .engine-grid h1{font-size:60px}.combined .signature-star{left:72%}}
+@media(prefers-reduced-motion:reduce){.combined *, .combined *::before,.combined *::after{transition:none!important;animation:none!important}}

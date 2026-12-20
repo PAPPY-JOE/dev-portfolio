@@ -16,3 +16,9 @@ Review at `/explorations/index.html`. The footer comparison bar links all four h
 ## Decision requested
 
 Compare the personality of the landing page, strength of the project presentation, commercial clarity, and comfort on a phone. Select a direction (or two to combine), then refine the chosen direction in the existing React application. Keep the portfolio URL and existing content controls.
+
+## Selected direction: Creative Engineer × Independent Studio
+
+Joseph ranked 03 first and 01 second. The new `/explorations/combined.html` is the proposed foundation: retain the dark technical palette, lime accent, bold type and product-led hero; add expressive typography, personal photography, a lighter services section and a dedicated engineering/research section. The original four remain accessible. The supplied portraits are used as design assets; the robotics scene is identified as illustrative and is not evidence of a specific lab or event. Use the existing production application for the final implementation after review, followed by dedicated motion refinement (typography reveals, interaction timing, project transitions and reduced-motion support).
+
+The brand service also covers discovery, positioning, identity, digital presence and content strategy. A separate personal-brand growth case study can document the process and measured results once its subject approves publication.
