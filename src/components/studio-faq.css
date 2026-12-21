@@ -5,5 +5,8 @@
 .studio .faq-topic-count{color:var(--muted);font:700 10px/1.4 var(--body);letter-spacing:.09em;text-transform:uppercase;margin:0 0 12px}
 .studio .faq-contact{display:inline-flex;align-items:center;gap:10px;margin-top:24px}
 .studio .faq-list details p{max-width:65ch}
+.studio .faq-guidelines{list-style:disc;padding:0 24px 0 22px;margin:12px 0 0;color:var(--muted);font-size:15px;max-width:65ch}
+.studio .faq-guidelines li+li{margin-top:8px}
+.studio .faq-list details :is(p,li) strong{color:var(--ink);font-weight:700}
 @media(max-width:480px){.studio .faq-topics{gap:7px}.studio .faq-topics button{font-size:12px;padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){.studio .faq-topics button{transition:none}}
