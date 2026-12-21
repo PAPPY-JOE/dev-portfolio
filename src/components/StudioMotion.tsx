@@ -1,4 +1,35 @@
 import { useEffect, useState, type RefObject } from 'react';
+import { flushSync } from 'react-dom';
+
+// Shared by the homepage and every public subpage. The animation origin is
+// the actual toggle so it works at any viewport size.
+export function useStudioTheme() {
+  const [theme, setTheme] = useState<'dark'|'light'>(() => { try { return localStorage.getItem('jf-portfolio-theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; } });
+  useEffect(() => { try { localStorage.setItem('jf-portfolio-theme', theme); } catch {} }, [theme]);
+  function switchTheme(button: HTMLButtonElement) {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const doc = document as Document & { startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> } };
+    if (document.documentElement.classList.contains('studio-theme-transition')) return;
+    if (!doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTheme(next);
+      return;
+    }
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
+    const html = document.documentElement;
+    html.classList.add('studio-theme-transition');
+    html.style.setProperty('--theme-x', x+'px'); html.style.setProperty('--theme-y', y+'px');
+    html.style.setProperty('--theme-radius', radius+'px');
+    const cleanup = () => { html.classList.remove('studio-theme-transition'); ['--theme-x','--theme-y','--theme-radius'].forEach(key=>html.style.removeProperty(key)); };
+    try {
+      const transition = doc.startViewTransition(() => flushSync(() => setTheme(next)));
+      void transition.ready.catch(() => {});
+      void transition.finished.then(cleanup, cleanup);
+    } catch { cleanup(); setTheme(next); }
+  }
+  return { theme, switchTheme };
+}
 
 export function useStudioHeader(ref: RefObject<HTMLDivElement>) {
   useEffect(() => {
