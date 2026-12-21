@@ -83,13 +83,18 @@
 .studio .quick-contact[open] .contact-path-arrow{transform:rotate(45deg)}
 .studio .quick-contact-description{color:#35432f}
 .studio .quick-contact .quick-form-shell{border-radius:0;padding:clamp(20px,3vw,34px)}
+.studio .quick-contact[open] .quick-form-shell:not(:focus-within){animation:studio-quick-form-arrive .38s cubic-bezier(.2,.75,.2,1)}
+@keyframes studio-quick-form-arrive{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
 .studio .quick-form-shell h3{font-size:clamp(24px,2.5vw,32px);margin-bottom:20px}
 .studio .quick-form-shell .studio-success p{margin:0 0 8px}
 .studio .services-planner-cta{display:flex;align-items:center;justify-content:flex-end;gap:20px;flex-wrap:wrap;margin-top:26px}
 .studio .services-planner-cta p{font-size:14px;color:var(--muted);max-width:33ch}
 .studio .work-footer-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 @media(max-width:700px){.studio .services-planner-cta{justify-content:flex-start;gap:12px}.studio .contact-path-arrow{height:38px}.studio .quick-contact{scroll-margin-top:135px}}
-@media(prefers-reduced-motion:reduce){.studio .contact-path-primary,.studio .quick-contact>summary{transition:none}.studio .contact-path-primary:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.studio .contact-path-primary,.studio .quick-contact>summary{transition:none}.studio .contact-path-primary:hover{transform:none}.studio .quick-contact[open] .quick-form-shell:not(:focus-within){animation:none}}
 @media(max-width:780px){
   .studio .planner-intro-grid,.studio .planner-layout{grid-template-columns:1fr;gap:22px}
   .studio .planner-intro-grid>div:last-child svg,.studio .planner-sidebar>p,.studio .planner-sidebar>.textlink{display:none}
