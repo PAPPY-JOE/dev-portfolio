@@ -10,7 +10,8 @@ import { ExperienceTimeline } from './ExperienceTimeline';
 import type { Project } from '../types';
 import './studio.css';
 import { LiquidTransition } from './LiquidTransition';
-import { ProjectArtwork, useContactArrival } from './ScrollScenes';
+import { useContactArrival } from './ScrollScenes';
+import { ProjectShowcase, type ShowcaseItem } from './ProjectShowcase';
 import './studio-motion.css';
 import { StudioCaseStudy } from './StudioCaseStudy';
 import { useStudioHeader, StudioOpening, useStudioReveals, useHeadlineMotion } from './StudioMotion';
@@ -71,27 +72,28 @@ function WorkSection({ projects, onOpen }: { projects: Project[]; onOpen: (proje
   const cards = projects.filter(project => projectKey(project.title) !== 'bxpense');
   const earlier = projects.filter(project => projectKey(project.title) === 'bxpense');
   const visible = cards.filter(project => filter === 'all' || getProjectInfo(project).category === filter);
-  return <section className="wrap section" id="work">
-    <SectionHeading label="01 / Selected work" description="A selection of client platforms, products and applied AI experiments. Each starts with a problem worth solving.">Ideas into <em>systems.</em></SectionHeading>
-    <article className="featured-aao forthcoming-project" data-reveal>
-      <div className="aao-image forthcoming-art" aria-hidden="true"><img src={assets + 'projects/forthcoming.svg'} width={1200} height={630} alt="" loading="lazy"/></div>
-      <div className="aao-description"><span className="featured-label"><span className="dot"/> 01 / FORTHCOMING PROJECT</span><h3>A personal brand<br/> with purpose.</h3><p>A considered digital identity, currently taking shape.</p><ul className="aao-scope" aria-label="Project services"><li>Brand direction</li><li>Website</li><li>Digital presence</li></ul><span className="forthcoming-status"><span className="forthcoming-dot" aria-hidden="true"/> Coming soon.</span></div>
-    </article>
-    <div className="work-caption"><span className="eyebrow">MORE SELECTED WORK</span><span>Products, platforms &amp; worthwhile experiments.</span></div>
-    <div className="work-filter" aria-label="Filter selected work">{[['all','All'],['website','Websites'],['product','Products'],['ai','Applied AI']].map(([key,label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}</div>
-    <p className="visually-hidden" role="status">{visible.length} matching projects.</p>
-    <div className="engine-work">{visible.map(project => {
-      const info = getProjectInfo(project), href = publicLink(project.links.demo) ?? publicLink(project.links.repo);
-      return <article key={project.id} data-reveal>
-        <button type="button" className={'project case-card ' + info.style} onClick={()=>onOpen(project)} data-cursor="View case" aria-label={'Open '+project.title+' case study'}>
-          {project.image && <ProjectArtwork image={project.image} title={project.title}/>}
-          <div className="project-meta"><div><p className="eyebrow">{info.label}</p><h3>{'name' in info ? info.name : project.title}</h3><p>{project.description}</p></div>{arrow}</div>
-        </button>
-        <div className="card-actions"><button className="textlink case-link" type="button" onClick={()=>onOpen(project)}>View case study {arrow}</button>{href && <a className="textlink" href={href} target="_blank" rel="noopener noreferrer">Visit project {arrow}</a>}</div>
-      </article>;
-    })}</div>
-    {!visible.length && <p className="empty-work">No projects in this category yet.</p>}
-    {earlier.length > 0 && <details className="studio-details earlier-projects"><summary>Earlier work <span aria-hidden="true">+</span></summary>{earlier.map(project => <article key={project.id}><h3>{project.title}</h3><p>{project.description}</p>{publicLink(project.links.demo) && <a className="textlink" href={project.links.demo} target="_blank" rel="noopener noreferrer">View project {arrow}</a>}<ProjectDetails project={project}/></article>)}</details>}
+  const items: ShowcaseItem[] = filter === 'all' ? [{
+    id: 'forthcoming', title: 'A personal brand with purpose.', label: 'Forthcoming project',
+    description: 'A considered digital identity, currently taking shape. Brand direction · Website · Digital presence.',
+    image: assets + 'projects/forthcoming.svg', tone: 'feature',
+  }] : [];
+  items.push(...visible.map(project => {
+    const info = getProjectInfo(project);
+    return { id: project.id, title: info.name ?? project.title, label: info.label,
+      description: project.description, image: project.image, tone: info.style || 'other',
+      project, href: publicLink(project.links.demo) ?? publicLink(project.links.repo) };
+  }));
+  return <section className="section" id="work">
+    <div className="wrap">
+      <SectionHeading label="01 / Selected work" description="A selection of client platforms, products and applied AI experiments. Each starts with a problem worth solving.">Ideas into <em>systems.</em></SectionHeading>
+      <div className="work-filter" aria-label="Filter selected work">{[['all','All'],['website','Websites'],['product','Products'],['ai','Applied AI']].map(([key,label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}</div>
+      <p className="visually-hidden" role="status">{visible.length} matching projects.</p>
+    </div>
+    {items.length > 0 && <ProjectShowcase items={items} onOpen={onOpen}/>}
+    <div className="wrap showcase-end" id="work-end">
+      {!visible.length && <p className="empty-work">No projects in this category yet.</p>}
+      {earlier.length > 0 && <details className="studio-details earlier-projects"><summary>Earlier work <span aria-hidden="true">+</span></summary>{earlier.map(project => <article key={project.id}><h3>{project.title}</h3><p>{project.description}</p>{publicLink(project.links.demo) && <a className="textlink" href={project.links.demo} target="_blank" rel="noopener noreferrer">View project {arrow}</a>}<ProjectDetails project={project}/></article>)}</details>}
+    </div>
   </section>;
 }
 
