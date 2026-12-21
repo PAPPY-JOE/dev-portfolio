@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, Check, Clipboard, Compass, Lightbulb, CalendarDays, UserRound, ClipboardCheck } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { isFirebaseConfigured, submitContactMessage } from '../services/firebase';
 import { briefMessage, briefSummary, emptyBrief, plannerBudgetStates, plannerServices, plannerStages, plannerSteps, plannerTimelines, validateBriefStep, type ProjectBrief } from '../data/planner';
@@ -18,7 +18,8 @@ const hints = [
 
 export function StudioPlanner() {
   const {content} = useContent();
-  const [brief, setBrief] = useState(emptyBrief);
+  const [params] = useSearchParams();
+  const [brief, setBrief] = useState(() => emptyBrief(params.get('service')));
   const [step, setStep] = useState(0);
   const [error, setError] = useState('');
   const [status, setStatus] = useState<'idle'|'sending'|'success'>('idle');
@@ -72,7 +73,7 @@ export function StudioPlanner() {
   }
   return <PageFrame title="Plan a project" description="Shape your idea into a project brief with Joseph Fatoye. Explore your goals, scope, timeline and budget." path="/plan">
     <section className="wrap planner-intro">
-      <Link to="/#contact" className="textlink work-back"><ArrowLeft size={17} aria-hidden="true"/> Quick enquiry</Link>
+      <Link to="/#say-hello" className="textlink work-back"><ArrowLeft size={17} aria-hidden="true"/> Quick enquiry</Link>
       <div className="planner-intro-grid">
         <div><p className="eyebrow">START SOMETHING / PROJECT PLANNER</p><h1>Good things<br/>start with <em>an idea.</em></h1></div>
         <div><Asterisk size={42} strokeWidth={1.4} aria-hidden="true"/><p>Let’s get a little clearer on what you have in mind. Tell me about the idea, what matters to you and where you'd like to go.</p><span className="eyebrow">01—05 / ABOUT 3–5 MINUTES</span></div>
@@ -83,7 +84,7 @@ export function StudioPlanner() {
         <p className="eyebrow">THE ROUTE</p>
         <ol>{plannerSteps.map((title,index)=><li key={title} className={index===step?'is-current':index<step?'is-complete':''} aria-current={index===step?'step':undefined}><span>{index<step?<Check size={15} aria-hidden="true"/>:String(index+1).padStart(2,'0')}</span><button type="button" disabled={index>=step || status!=='idle'} onClick={()=>go(index)}>{title}</button></li>)}</ol>
         <p className="planner-quiet">No commitment. No need to have all the answers.</p>
-        <Link to="/#contact" className="textlink">Prefer a quick message? <ArrowUpRight size={17} aria-hidden="true"/></Link>
+        <Link to="/#say-hello" className="textlink">Prefer a quick message? <ArrowUpRight size={17} aria-hidden="true"/></Link>
       </aside>
       <div className="planner-panel">
         <div className="planner-progress" role="progressbar" aria-label="Project brief progress" aria-valuemin={0} aria-valuemax={5} aria-valuenow={status==='success'?5:step+1}><span style={{width:((status==='success'?5:step+1)/5*100)+'%'}}/></div>
@@ -125,7 +126,7 @@ export function StudioPlanner() {
           </div>
           <div hidden aria-hidden="true"><label>Leave blank<input name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={event=>setHoneypot(event.target.value)}/></label></div>
           {error&&<p className="planner-error" role="alert">{error}</p>}
-          <div className="planner-actions">{step>0?<button type="button" className="planner-back" disabled={status==='sending'} onClick={()=>go(step-1)}><ArrowLeft size={18} aria-hidden="true"/> Back</button>:<Link className="planner-back" to="/#contact"><ArrowLeft size={18} aria-hidden="true"/> Quick enquiry</Link>}<button type="submit" className="pill" disabled={status==='sending'}>{status==='sending'?'Sending…':step===4?'Send my brief':'Continue'} <ArrowRight size={18} aria-hidden="true"/></button></div>
+          <div className="planner-actions">{step>0?<button type="button" className="planner-back" disabled={status==='sending'} onClick={()=>go(step-1)}><ArrowLeft size={18} aria-hidden="true"/> Back</button>:<Link className="planner-back" to="/#say-hello"><ArrowLeft size={18} aria-hidden="true"/> Quick enquiry</Link>}<button type="submit" className="pill" disabled={status==='sending'}>{status==='sending'?'Sending…':step===4?'Send my brief':'Continue'} <ArrowRight size={18} aria-hidden="true"/></button></div>
           {isPreview&&<p className="planner-note">Test mode · No message will be sent or saved.</p>}
         </form>}
       </div>
