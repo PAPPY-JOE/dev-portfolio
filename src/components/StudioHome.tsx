@@ -18,6 +18,9 @@ import { StudioFaq } from './StudioFaq';
 import { useStudioHeader, StudioOpening, useStudioReveals, useHeadlineMotion } from './StudioMotion';
 
 import { StudioInteractions } from './StudioInteractions';
+import { casePath } from '../data/work';
+import { useWorkPageMetadata } from './useWorkPageMetadata';
+import './studio-work.css';
 
 const assets = '/explorations/';
 const services = [
@@ -60,6 +63,7 @@ function ProjectDetails({ project }: { project: Project }) {
     <ul>{(notes?.decisions ?? project.features).map((text, i) => <li key={i}>{text}</li>)}</ul>
     {notes && <p>{notes.outcome}</p>}
     <p><strong>Built with:</strong> {project.tech.join(', ')}</p>
+    <Link className="textlink" to={casePath(project)}>Read the full case study {arrow}</Link>
     {publicLink(project.links.repo) && <a className="textlink" href={project.links.repo} target="_blank" rel="noopener noreferrer">Source code {arrow}</a>}
   </details>;
 }
@@ -83,11 +87,12 @@ function WorkSection({ projects, onOpen }: { projects: Project[]; onOpen: (proje
   return <section className="section" id="work">
     <div className="wrap">
       <SectionHeading label="01 / Selected work" description="A selection of client platforms, products and applied AI experiments. Each starts with a problem worth solving.">Ideas into <em>systems.</em></SectionHeading>
-      <div className="work-filter" aria-label="Filter selected work">{[['all','All'],['website','Websites'],['product','Products'],['ai','Applied AI']].map(([key,label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}</div>
+      <div className="work-archive-link-row"><div className="work-filter" aria-label="Filter selected work">{[['all','All'],['website','Websites'],['product','Products'],['ai','Applied AI']].map(([key,label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}</div><Link className="textlink" to="/work">View all work {arrow}</Link></div>
       <p className="visually-hidden" role="status">{visible.length} matching projects.</p>
     </div>
     {items.length > 0 && <ProjectShowcase items={items} onOpen={onOpen}/>}
     <div className="wrap showcase-end" id="work-end">
+      <div className="work-archive-link-bottom"><Link className="pill" to="/work">Explore the work archive {arrow}</Link></div>
       {!visible.length && <p className="empty-work">No projects in this category yet.</p>}
       {earlier.length > 0 && <details className="studio-details earlier-projects"><summary>Earlier work <span aria-hidden="true">+</span></summary>{earlier.map(project => <article key={project.id}><h3>{project.title}</h3><p>{project.description}</p>{publicLink(project.links.demo) && <a className="textlink" href={project.links.demo} target="_blank" rel="noopener noreferrer">View project {arrow}</a>}<ProjectDetails project={project}/></article>)}</details>}
     </div>
@@ -137,6 +142,13 @@ function EnquiryForm({ service, setService }: { service: string; setService: (va
 
 export function StudioHome() {
   const {content, isLoading} = useContent();
+  useEffect(()=>{
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const frame = requestAnimationFrame(()=>document.getElementById(hash)?.scrollIntoView({block:"start",behavior:"instant"}));
+    return()=>cancelAnimationFrame(frame);
+  },[]);
+  useWorkPageMetadata();
   const {isAuthenticated} = useAuth();
   const [theme, setTheme] = useState<'dark'|'light'>(() => { try { return localStorage.getItem('jf-portfolio-theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; } });
   const [filterService, setFilterService] = useState('');
@@ -195,7 +207,7 @@ export function StudioHome() {
       <LiquidTransition/>
       <EnquiryForm service={filterService} setService={setFilterService}/>
     </main>
-    <footer className="wrap studio-footer"><div className="footer-main"><div><Wordmark name={content.hero.name}/><p>Independent creative practice.<br/>Design, engineering and everything in between.</p></div><div><p className="eyebrow">Discover</p><a href="#work">Selected work</a><a href="#services">Services</a><a href="#process">My approach</a><a href="#about">About me</a></div><div><p className="eyebrow">Find me</p><div className="studio-socials"><a href="https://www.instagram.com/fatoyejoseph/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram size={20} aria-hidden="true"/></a><a href={content.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={20} aria-hidden="true"/></a><a href={content.social.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><Github size={20} aria-hidden="true"/></a></div><a href={researchUrl} target="_blank" rel="noopener noreferrer">Research</a><a href="#contact">Get in touch</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {content.hero.name}</span><span>Designed &amp; built with intention.</span><a href="#top">Back to top ↑</a></div></footer>
+    <footer className="wrap studio-footer"><div className="footer-main"><div><Wordmark name={content.hero.name}/><p>Independent creative practice.<br/>Design, engineering and everything in between.</p></div><div><p className="eyebrow">Discover</p><a href="#work">Selected work</a><Link to="/work">Work archive</Link><a href="#services">Services</a><a href="#process">My approach</a><a href="#about">About me</a></div><div><p className="eyebrow">Find me</p><div className="studio-socials"><a href="https://www.instagram.com/fatoyejoseph/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram size={20} aria-hidden="true"/></a><a href={content.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={20} aria-hidden="true"/></a><a href={content.social.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><Github size={20} aria-hidden="true"/></a></div><a href={researchUrl} target="_blank" rel="noopener noreferrer">Research</a><a href="#contact">Get in touch</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {content.hero.name}</span><span>Designed &amp; built with intention.</span><a href="#top">Back to top ↑</a></div></footer>
     <StudioInteractions root={root} blocked={Boolean(caseProject)}/>
     {caseProject && <StudioCaseStudy project={caseProject} onClose={()=>setCaseProject(null)}/>}
   </div>;

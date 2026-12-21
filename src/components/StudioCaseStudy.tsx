@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { casePath } from '../data/work';
 import type { Project } from '../types';
 import { projectKey, projectNotes } from '../data/portfolio';
 
@@ -45,13 +47,14 @@ export function StudioCaseStudy({ project, onClose }: { project: Project; onClos
       <p className="eyebrow">{notes ? notes.role + ' / ' + notes.status : 'Brand direction / Digital experience'}</p>
       <h2 id="case-title">{project.title}<span>.</span></h2>
       <p>{project.description}</p>
+      <Link className="textlink case-read-full" to={casePath(project)}>Read full case study <ArrowUpRight size={19} aria-hidden="true"/></Link>
     </div>
     {project.image && <figure className={'case-art case-art-'+key} style={{backgroundColor:accent}}><img src={project.image} alt={project.title + ' interface'}/></figure>}
     <div className="case-content">
       <div><p className="eyebrow">01 / OVERVIEW</p><h3>The idea.</h3><p>{notes?.problem ?? project.fullDescription}</p></div>
       <div><p className="eyebrow">02 / THE WORK</p><h3>Making it real.</h3><ul>{(notes?.decisions ?? project.features).map((item,i)=><li key={i}>{item}</li>)}</ul></div>
       {notes && <div><p className="eyebrow">03 / OUTCOME</p><h3>Where it stands.</h3><p>{notes.outcome}</p></div>}
-      <div><p className="eyebrow">TOOLS &amp; TECHNOLOGY</p><p>{project.tech.join(' · ')}</p><div className="case-actions">{safeLink(project.links.demo) && <a className="pill" href={project.links.demo} target="_blank" rel="noopener noreferrer">Visit project <ArrowUpRight size={19}/></a>}{safeLink(project.links.repo) && <a className="textlink" href={project.links.repo} target="_blank" rel="noopener noreferrer">Source code <ArrowUpRight size={19}/></a>}</div></div>
+      <div><p className="eyebrow">TOOLS &amp; TECHNOLOGY</p><p>{project.tech.join(' · ')}</p><div className="case-actions"><Link className="pill" to={casePath(project)}>Read full case study <ArrowUpRight size={19} aria-hidden="true"/></Link>{safeLink(project.links.demo) && <a className="textlink" href={project.links.demo} target="_blank" rel="noopener noreferrer">Visit project <ArrowUpRight size={19}/></a>}{safeLink(project.links.repo) && <a className="textlink" href={project.links.repo} target="_blank" rel="noopener noreferrer">Source code <ArrowUpRight size={19}/></a>}</div></div>
     </div>
     <div className="case-end"><button className="case-close" type="button" onClick={dismiss}>Back to selected work <X size={19}/></button></div>
     <div className="case-wipe" aria-hidden="true"/>

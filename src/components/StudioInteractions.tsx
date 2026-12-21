@@ -1,10 +1,12 @@
 import { useEffect, useId, useRef, type RefObject } from 'react';
 import { ArrowUpRight, Asterisk } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import './studio-interactions.css';
 
-type Props = { root: RefObject<HTMLDivElement>; blocked: boolean };
+type Props = { root: RefObject<HTMLDivElement>; blocked: boolean; contactHref?: string };
 
-export function StudioInteractions({ root, blocked }: Props) {
+export function StudioInteractions({ root, blocked, contactHref = "#contact" }: Props) {
+  const navigate = useNavigate();
   const pointer = useRef<HTMLDivElement>(null);
   const shortcut = useRef<HTMLAnchorElement>(null);
   const circleId = 'contact-circle-' + useId().replace(/[^a-zA-Z0-9_-]/g, '');
@@ -73,7 +75,7 @@ export function StudioInteractions({ root, blocked }: Props) {
   useEffect(() => {
     const link = shortcut.current, page = root.current;
     if (!link || !page || blocked) return;
-    const contact = page.querySelector('#contact');
+    const contact = page.querySelector('#contact, [data-contact-end]');
     const transition = page.querySelector('.liquid-transition') ?? contact;
     const hero = page.querySelector('#top');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -110,7 +112,7 @@ export function StudioInteractions({ root, blocked }: Props) {
     <div className="signature-pointer" ref={pointer} aria-hidden="true">
       <div className="signature-pointer-centre"><span className="signature-pointer-explore"><ArrowUpRight size={24} strokeWidth={1.8}/>Explore</span></div>
     </div>
-    <a className="contact-orbit" href="#contact" ref={shortcut} aria-label="Let's talk about your project" aria-hidden="true" tabIndex={-1}>
+    <a className="contact-orbit" href={contactHref} onClick={event=>{if(contactHref.startsWith("/") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button===0){event.preventDefault();navigate(contactHref);}}} ref={shortcut} aria-label="Let's talk about your project" aria-hidden="true" tabIndex={-1}>
       <svg viewBox="0 0 112 112" className="contact-orbit-lettering" aria-hidden="true" focusable="false">
         <defs><path id={circleId} d="M 56,56 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0"/></defs>
         <text><textPath href={'#'+circleId} textLength="249">GOOD IDEAS • LET’S MAKE THEM REAL • </textPath></text>

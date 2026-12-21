@@ -1,0 +1,25 @@
+/* eslint-env node */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const ts = require('typescript');
+require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText, filename);
+const { initialContent } = require('../src/data/initialContent.ts');
+const { orderedProjects } = require('../src/data/portfolio.ts');
+const { getWorkProfile, casePath, findPublicCase } = require('../src/data/work.ts');
+const projects=orderedProjects(initialContent.projects);
+assert.equal(new Set(projects.map(casePath)).size, projects.length);
+for(const project of projects) {
+  const profile=getWorkProfile(project);
+  assert.equal(findPublicCase(projects,profile.slug),project);
+  assert.equal(findPublicCase([{...project,published:false}],profile.slug),undefined);
+  assert(profile.approach.length>0);
+  const html=fs.readFileSync('dist'+casePath(project)+'/index.html','utf8');
+  assert(html.includes('https://josephfatoye.netlify.app'+casePath(project)));
+  assert(html.includes(profile.name));
+}
+const withheld={...projects[0],id:['anu','awotunde'].join('-'),title:'Unreleased brand',published:true};
+assert.equal(findPublicCase([...projects,withheld],getWorkProfile(withheld).slug),undefined);
+assert.equal(findPublicCase(projects,'missing'),undefined);
+const future={...projects[0],id:'later-id',title:'New project'};
+assert.equal(findPublicCase([...projects,future],getWorkProfile(future).slug),future);
+console.log('PASS: published case paths, unique routes, metadata and unpublished/withheld-project protection.');
