@@ -11,6 +11,7 @@ import { ContentProvider } from './context/ContentContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Loader2 } from 'lucide-react';
 import { StudioHome } from './components/StudioHome';
+import { StudioWorkArchive, StudioWorkCase } from './components/StudioWork';
 function LoadingScreen() {
   return (
     <div className="min-h-screen bg-terminal-black flex items-center justify-center">
@@ -37,6 +38,8 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<StudioHome />} />
+      <Route path="/work" element={<StudioWorkArchive />} />
+      <Route path="/work/:slug" element={<StudioWorkCase />} />
       <Route path="/login" element={<AdminLogin />} />
       <Route
         path="/admin"
