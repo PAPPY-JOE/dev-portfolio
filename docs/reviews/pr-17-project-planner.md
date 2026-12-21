@@ -10,6 +10,7 @@ The quick enquiry form is useful for short messages, but larger projects need a 
 - Turn the homepage contact section into two clear paths: Start a project (guided brief) and Say hello (expandable quick message for introductions, collaboration and general enquiries).
 - Link each service directly to the planner with that service preselected, with a prominent general planner CTA below the services list.
 - Connect the existing header and floating contact links to the contact choices, and offer direct quick-message links from About, FAQs and the planner.
+- Retain the signature paint pour and left-to-right scroll entrance; add a short contact glide for direct navigation and a subtle quick-form reveal, with reduced-motion and keyboard-focus support.
 - Add planner entry points from the approach section, footer, work archive and case studies.
 - Add route-specific page and social metadata.
 
@@ -20,3 +21,4 @@ No new infrastructure or dependencies. The existing inbox and prelaunch project 
 - TypeScript type check and production build
 - Planner validation, preselected services, brief formatting and route metadata
 - Existing work archive, gallery and forthcoming-project regression checks
+- Scroll-scene geometry regression check
