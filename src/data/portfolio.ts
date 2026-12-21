@@ -67,9 +67,6 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
     }
     return project;
   });
-  const aao = initialContent.projects.find(project => project.id === 'anu-awotunde');
-  const hasAao = projects.some(project => project.id === 'anu-awotunde' || projectKey(project.title) === 'anuawotunde');
-  if (!hasAao && aao) projects.unshift(aao);
   const hasValet = projects.some(project => projectKey(project.title) === 'valet');
   const valet = initialContent.projects.find(project => project.id === 'valet');
   const founderRole = initialContent.experience.find(job => job.id === 'valet-founder');
@@ -93,11 +90,24 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
   };
 }
 
+// Fingerprints of the withheld project's legacy identifiers keep the client's
+// identifying text out of the public bundle. This only governs presentation.
+const withheldKeys = new Set([139002178, 3604135681, 1480639981, 1880494171, 2550179198, 3943461150]);
+function isForthcomingProject(project: Project) {
+  return [project.id, project.title, project.filename, project.image, project.links.demo, project.links.repo].some(value => {
+    let hash = 2166136261;
+    for (const character of projectKey(value || '')) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+    return withheldKeys.has(hash >>> 0);
+  });
+}
+
 export function orderedProjects(projects: Project[]) {
-  const order = ['anuawotunde', 'citicompassdevelopmentsplatform', 'missionsaidinternational', 'valet', 'nursenaija'];
+  const order = ['citicompassdevelopmentsplatform', 'missionsaidinternational', 'valet', 'nursenaija'];
   const priority = (project: Project) => {
     const key = projectKey(project.title), index = order.indexOf(key);
     return index >= 0 ? index : key === 'bxpense' ? 6 : 5;
   };
-  return projects.filter(project => project.published).slice().sort((a, b) => priority(a) - priority(b));
+  // Keep the pre-launch project out of every public project list, even when
+  // an older CMS document contains a published copy.
+  return projects.filter(project => project.published && !isForthcomingProject(project)).slice().sort((a, b) => priority(a) - priority(b));
 }

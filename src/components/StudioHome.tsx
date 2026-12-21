@@ -34,7 +34,6 @@ const faqs = [
   ['Can you help after launch?', 'Yes. We can plan for handover, ongoing support, additional features or digital brand growth as separate parts of the engagement.'],
 ];
 const knownProjects: Record<string, {category: string; style: string; label: string; name?: string}> = {
-  anuawotunde: { category: 'website', style: 'aao', label: 'Brand direction · Website' },
   citicompassdevelopmentsplatform: { category: 'website', style: 'citi', label: 'Website · Business platform', name: 'CitiCompass' },
   missionsaidinternational: { category: 'website', style: 'mission', label: 'Website · Publishing tools' },
   valet: { category: 'product', style: 'valet', label: 'Independent product · Founder' },
@@ -68,19 +67,15 @@ function ProjectDetails({ project }: { project: Project }) {
 
 function WorkSection({ projects, onOpen }: { projects: Project[]; onOpen: (project: Project) => void }) {
   const [filter, setFilter] = useState('all');
-  const featured = projects.find(project => project.id === 'anu-awotunde' || projectKey(project.title) === 'anuawotunde');
-  const cards = projects.filter(project => project !== featured && projectKey(project.title) !== 'bxpense');
+  const cards = projects.filter(project => projectKey(project.title) !== 'bxpense');
   const earlier = projects.filter(project => projectKey(project.title) === 'bxpense');
   const visible = cards.filter(project => filter === 'all' || getProjectInfo(project).category === filter);
   return <section className="wrap section" id="work">
     <SectionHeading label="01 / Selected work" description="A selection of client platforms, products and applied AI experiments. Each starts with a problem worth solving.">Ideas into <em>systems.</em></SectionHeading>
-    {featured && <article className="featured-aao" data-reveal>
-      <button type="button" className="aao-image" data-frame-reveal data-cursor="View case" aria-label="Open Anu Awotunde case study" onClick={()=>onOpen(featured)}>
-        <div className="aao-browser"><span/><span/><span/><small>anuawotunde.netlify.app</small>{arrow}</div>
-        <img src={featured.image} width={1200} height={630} alt="Anu Awotunde's warm editorial website preview" loading="lazy"/>
-      </button>
-      <div className="aao-description"><span className="featured-label"><span className="dot"/> FEATURED / 2026</span><h3>{featured.title}</h3><p className="aao-subtitle">A personal brand with purpose.</p><p>{featured.description}</p><ul className="aao-scope" aria-label="Project services">{featured.features.map(feature => <li key={feature}>{feature}</li>)}</ul><button className="textlink case-link" type="button" onClick={()=>onOpen(featured)}>Explore case study {arrow}</button>{publicLink(featured.links.demo) && <a className="textlink" href={featured.links.demo} target="_blank" rel="noopener noreferrer">Visit the website {arrow}</a>}</div>
-    </article>}
+    <article className="featured-aao forthcoming-project" data-reveal>
+      <div className="aao-image forthcoming-art" aria-hidden="true"><img src={assets + 'projects/forthcoming.svg'} width={1200} height={630} alt="" loading="lazy"/></div>
+      <div className="aao-description"><span className="featured-label"><span className="dot"/> 01 / FORTHCOMING PROJECT</span><h3>A personal brand<br/> with purpose.</h3><p>A considered digital identity, currently taking shape.</p><ul className="aao-scope" aria-label="Project services"><li>Brand direction</li><li>Website</li><li>Digital presence</li></ul><span className="forthcoming-status"><span className="forthcoming-dot" aria-hidden="true"/> Coming soon.</span></div>
+    </article>
     <div className="work-caption"><span className="eyebrow">MORE SELECTED WORK</span><span>Products, platforms &amp; worthwhile experiments.</span></div>
     <div className="work-filter" aria-label="Filter selected work">{[['all','All'],['website','Websites'],['product','Products'],['ai','Applied AI']].map(([key,label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}</div>
     <p className="visually-hidden" role="status">{visible.length} matching projects.</p>

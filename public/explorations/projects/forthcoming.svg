@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#e9e4d8"/><stop offset="1" stop-color="#c5c0af"/></linearGradient>
+    <linearGradient id="arch" x2=".8" y2="1"><stop stop-color="#777d64"/><stop offset="1" stop-color="#485044"/></linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#554f43" stroke-opacity=".12"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#paper)"/>
+  <rect x="46" y="46" width="1108" height="538" fill="url(#grid)" stroke="#807c70" stroke-opacity=".65"/>
+  <g fill="none" stroke="#676753" stroke-opacity=".36"><path d="M600 46V584M46 315H1154"/><circle cx="600" cy="315" r="240"/><circle cx="600" cy="315" r="204"/></g>
+  <g>
+    <rect x="291" y="148" width="402" height="378" rx="3" fill="#494438" opacity=".13" transform="rotate(-9 492 337)"/>
+    <rect x="510" y="134" width="393" height="398" rx="3" fill="#494438" opacity=".12" transform="rotate(8 706 333)"/>
+    <rect x="291" y="130" width="402" height="378" rx="3" fill="#f4f0e7" transform="rotate(-9 492 319)"/>
+    <rect x="510" y="116" width="393" height="398" rx="3" fill="#b3ae9d" transform="rotate(8 706 315)"/>
+    <path d="M464 484V307a136 136 0 0 1 272 0v177z" fill="url(#arch)"/>
+    <circle cx="600" cy="307" r="94" fill="#d9c9b4"/>
+    <path d="M600 213a94 94 0 0 1 0 188z" fill="#b3ae97"/>
+    <path d="M464 466h272" stroke="#efeddf" stroke-opacity=".45"/>
+  </g>
+  <g fill="#535347" font-family="Arial,sans-serif" font-size="19" font-weight="600" letter-spacing="4"><text x="70" y="81">STUDIO / 01</text><text x="1130" y="558" text-anchor="end">IN THE MAKING</text></g>
+  <g stroke="#666752" stroke-width="1.5"><path d="M1090 69v50m-25-25h50m-43-18 36 36m0-36-36 36"/></g>
+</svg>

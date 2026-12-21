@@ -4,7 +4,6 @@ import type { Project } from '../types';
 import { projectKey, projectNotes } from '../data/portfolio';
 
 const palettes: Record<string, string> = {
-  anuawotunde: '#d7d0c0',
   citicompassdevelopmentsplatform: '#bfcbd2',
   missionsaidinternational: '#e4c9ae',
   valet: '#bdbdb6',

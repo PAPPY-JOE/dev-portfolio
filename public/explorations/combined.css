@@ -242,3 +242,14 @@ html[data-theme="light"] .theme-toggle .moon{display:block}
  .combined .engine-grid .signature-star{display:none}
 }
 @media(max-width:350px){.combined .engine-grid h1{font-size:11.9vw}}
+
+
+/* Anonymous, non-interactive pre-launch feature. */
+.forthcoming-project .forthcoming-art{position:relative;overflow:hidden;min-height:clamp(205px,25vw,346px);background:#d5cfc1;isolation:isolate}
+.forthcoming-project .forthcoming-art img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border:0;box-shadow:none;transform:none;transition:none;animation:forthcoming-drift 14s ease-in-out infinite alternate}
+.forthcoming-project .forthcoming-art:hover img{transform:none}
+.forthcoming-project .forthcoming-status{display:inline-flex;align-items:center;gap:10px;font:700 12px/1.5 DM,Arial,sans-serif;color:#414b39;letter-spacing:.03em;padding-top:8px}
+.forthcoming-project .forthcoming-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#657352;box-shadow:0 0 0 4px #65735222}
+@keyframes forthcoming-drift{from{transform:scale(1)}to{transform:scale(1.035) translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.forthcoming-project .forthcoming-art img{animation:none}}
+@media(max-width:700px){.forthcoming-project .forthcoming-art{min-height:0}}
