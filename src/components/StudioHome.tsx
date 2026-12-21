@@ -10,6 +10,8 @@ import { ExperienceTimeline } from './ExperienceTimeline';
 import type { Project } from '../types';
 import './studio.css';
 import { LiquidTransition } from './LiquidTransition';
+import { useContactArrival } from './ScrollScenes';
+import { ProjectShowcase, type ShowcaseItem } from './ProjectShowcase';
 import './studio-motion.css';
 import { StudioCaseStudy } from './StudioCaseStudy';
 import { useStudioHeader, StudioOpening, useStudioReveals, useHeadlineMotion } from './StudioMotion';
@@ -70,32 +72,35 @@ function WorkSection({ projects, onOpen }: { projects: Project[]; onOpen: (proje
   const cards = projects.filter(project => projectKey(project.title) !== 'bxpense');
   const earlier = projects.filter(project => projectKey(project.title) === 'bxpense');
   const visible = cards.filter(project => filter === 'all' || getProjectInfo(project).category === filter);
-  return <section className="wrap section" id="work">
-    <SectionHeading label="01 / Selected work" description="A selection of client platforms, products and applied AI experiments. Each starts with a problem worth solving.">Ideas into <em>systems.</em></SectionHeading>
-    <article className="featured-aao forthcoming-project" data-reveal>
-      <div className="aao-image forthcoming-art" aria-hidden="true"><img src={assets + 'projects/forthcoming.svg'} width={1200} height={630} alt="" loading="lazy"/></div>
-      <div className="aao-description"><span className="featured-label"><span className="dot"/> 01 / FORTHCOMING PROJECT</span><h3>A personal brand<br/> with purpose.</h3><p>A considered digital identity, currently taking shape.</p><ul className="aao-scope" aria-label="Project services"><li>Brand direction</li><li>Website</li><li>Digital presence</li></ul><span className="forthcoming-status"><span className="forthcoming-dot" aria-hidden="true"/> Coming soon.</span></div>
-    </article>
-    <div className="work-caption"><span className="eyebrow">MORE SELECTED WORK</span><span>Products, platforms &amp; worthwhile experiments.</span></div>
-    <div className="work-filter" aria-label="Filter selected work">{[['all','All'],['website','Websites'],['product','Products'],['ai','Applied AI']].map(([key,label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}</div>
-    <p className="visually-hidden" role="status">{visible.length} matching projects.</p>
-    <div className="engine-work">{visible.map(project => {
-      const info = getProjectInfo(project), href = publicLink(project.links.demo) ?? publicLink(project.links.repo);
-      return <article key={project.id} data-reveal>
-        <button type="button" className={'project case-card ' + info.style} onClick={()=>onOpen(project)} data-cursor="View case" aria-label={'Open '+project.title+' case study'}>
-          {project.image && <figure className="project-art" data-frame-reveal><img src={project.image} alt={project.title + ' interface'} loading="lazy" width={900} height={600}/></figure>}
-          <div className="project-meta"><div><p className="eyebrow">{info.label}</p><h3>{'name' in info ? info.name : project.title}</h3><p>{project.description}</p></div>{arrow}</div>
-        </button>
-        <div className="card-actions"><button className="textlink case-link" type="button" onClick={()=>onOpen(project)}>View case study {arrow}</button>{href && <a className="textlink" href={href} target="_blank" rel="noopener noreferrer">Visit project {arrow}</a>}</div>
-      </article>;
-    })}</div>
-    {!visible.length && <p className="empty-work">No projects in this category yet.</p>}
-    {earlier.length > 0 && <details className="studio-details earlier-projects"><summary>Earlier work <span aria-hidden="true">+</span></summary>{earlier.map(project => <article key={project.id}><h3>{project.title}</h3><p>{project.description}</p>{publicLink(project.links.demo) && <a className="textlink" href={project.links.demo} target="_blank" rel="noopener noreferrer">View project {arrow}</a>}<ProjectDetails project={project}/></article>)}</details>}
+  const items: ShowcaseItem[] = filter === 'all' ? [{
+    id: 'forthcoming', title: 'A personal brand with purpose.', label: 'Forthcoming project',
+    description: 'A considered digital identity, currently taking shape. Brand direction · Website · Digital presence.',
+    image: assets + 'projects/forthcoming.svg', tone: 'feature',
+  }] : [];
+  items.push(...visible.map(project => {
+    const info = getProjectInfo(project);
+    return { id: project.id, title: info.name ?? project.title, label: info.label,
+      description: project.description, image: project.image, tone: info.style || 'other',
+      project, href: publicLink(project.links.demo) ?? publicLink(project.links.repo) };
+  }));
+  return <section className="section" id="work">
+    <div className="wrap">
+      <SectionHeading label="01 / Selected work" description="A selection of client platforms, products and applied AI experiments. Each starts with a problem worth solving.">Ideas into <em>systems.</em></SectionHeading>
+      <div className="work-filter" aria-label="Filter selected work">{[['all','All'],['website','Websites'],['product','Products'],['ai','Applied AI']].map(([key,label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}</div>
+      <p className="visually-hidden" role="status">{visible.length} matching projects.</p>
+    </div>
+    {items.length > 0 && <ProjectShowcase items={items} onOpen={onOpen}/>}
+    <div className="wrap showcase-end" id="work-end">
+      {!visible.length && <p className="empty-work">No projects in this category yet.</p>}
+      {earlier.length > 0 && <details className="studio-details earlier-projects"><summary>Earlier work <span aria-hidden="true">+</span></summary>{earlier.map(project => <article key={project.id}><h3>{project.title}</h3><p>{project.description}</p>{publicLink(project.links.demo) && <a className="textlink" href={project.links.demo} target="_blank" rel="noopener noreferrer">View project {arrow}</a>}<ProjectDetails project={project}/></article>)}</details>}
+    </div>
   </section>;
 }
 
 function EnquiryForm({ service, setService }: { service: string; setService: (value: string) => void }) {
   const { content } = useContent();
+  const contact = useRef<HTMLElement>(null);
+  useContactArrival(contact);
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [preview, setPreview] = useState(false);
   const isPreview = /--[^.]+\.netlify\.app$/.test(window.location.hostname) || ['localhost','127.0.0.1'].includes(window.location.hostname);
@@ -115,7 +120,7 @@ function EnquiryForm({ service, setService }: { service: string; setService: (va
       setService('');
     } catch { setStatus('error'); }
   }
-  return <section id="contact" className="contact"><div className="wrap contact-grid">
+  return <section id="contact" className="contact" ref={contact}><div className="wrap contact-grid">
     <div className="contact-intro"><p className="eyebrow">07 / The next good thing starts here.</p><h2>Let’s make<br/><em>something good.</em></h2><p>Have something in mind? I’d love to hear about it, from a little idea to an ambitious new venture.</p><div className="contact-person"><Asterisk size={55} strokeWidth={1.3} aria-hidden="true"/><div><strong>Direct to {content.hero.name.split(' ')[0]}.</strong><span>Let’s figure it out together.</span></div></div><p className="direct-contact">Prefer email? <a href={'mailto:' + content.social.email}>{content.social.email}</a></p></div>
     <div className="form-shell"><p className="eyebrow">PROJECT ENQUIRY / 01</p><h3>Tell me a little about it.</h3>
       {status === 'success' ? <div className="studio-success" role="status"><h4>{preview ? 'Enquiry checked.' : 'Thank you. Message sent.'}</h4><p>{preview ? 'Test complete. No message was sent or saved.' : 'Your message has been saved. I look forward to hearing more about your idea.'}</p><button type="button" className="pill enquiry-button" onClick={() => {setStatus('idle'); setPreview(false);}}>Write another message {arrow}</button></div> :
@@ -238,3 +243,4 @@ export function StudioHome() {
     {caseProject && <StudioCaseStudy project={caseProject} onClose={()=>setCaseProject(null)}/>}
   </div>;
 }
+

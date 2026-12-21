@@ -1,0 +1,20 @@
+/* The artwork has a steady layout box; only the painted surface changes. */
+.studio .project-motion-window{position:relative;min-width:0;isolation:isolate}
+.studio .project-motion-art{transform-origin:center;transform:scale(var(--scene-scale,1))}
+.studio .project-resin{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:8px;pointer-events:none;visibility:hidden}
+.studio .project-motion-window[data-melting] .project-motion-art{clip-path:var(--project-clip)}
+.studio .project-motion-window[data-melting] .project-resin{visibility:visible}
+/* Keyboard focus restores the entire artwork immediately, including its hit area. */
+.studio .engine-work article:focus-within .project-motion-art{transform:none;clip-path:none}
+.studio .engine-work article:focus-within .project-resin{visibility:hidden}
+
+/* The lime surface is already present when the existing paint pour finishes.
+   Its content glides from the left; the section itself never moves or pins. */
+.studio .contact[data-contact-scene] .contact-grid{transform:translate3d(var(--contact-x,0px),0,0);opacity:var(--contact-opacity,1)}
+.studio .contact:focus-within .contact-grid,.studio .contact:target .contact-grid{transform:none;opacity:1}
+
+@media(prefers-reduced-motion:reduce){
+  .studio .project-motion-window .project-motion-art{transform:none;clip-path:none}
+  .studio .project-motion-window .project-resin{visibility:hidden}
+  .studio .contact[data-contact-scene] .contact-grid{transform:none;opacity:1}
+}
