@@ -59,11 +59,37 @@
 .studio .planner-copy{justify-self:start;display:flex;gap:8px;align-items:center}
 .studio .planner-confirmation{display:grid;justify-items:start;gap:14px;padding:24px 0}
 .studio .planner-confirmation>p:not(.eyebrow){color:var(--muted);max-width:48ch}
-.studio .planner-invite{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #627454;border-radius:8px;padding:12px 15px;margin-bottom:20px;color:var(--lime);transition:background .2s}
-.studio .planner-invite strong,.studio .planner-invite small{display:block}
-.studio .planner-invite strong{font-size:14px}
-.studio .planner-invite small{color:#c5d1c1;font-size:12px;margin-top:2px}
-.studio .planner-invite:hover{background:#293b29;text-decoration:none}
+/* The contact section presents a genuine choice before opening a form. */
+.studio .contact-paths{display:grid;gap:14px;min-width:0}
+.studio .contact-path-primary,.studio .quick-contact>summary{display:block;padding:clamp(20px,3vw,34px);border-radius:12px}
+.studio .contact-path-primary{background:#172019;color:#f3f5ed;border:1px solid #172019;transition:background .25s,transform .25s}
+.studio .contact-path-primary:hover{transform:translateY(-3px);background:#25322a;text-decoration:none}
+.studio .contact-path-primary:focus-visible{outline-color:#172019}
+.studio .contact-path-primary>.eyebrow{color:#b5c4b1}
+.studio .contact-path-primary>div,.studio .quick-contact-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.studio .contact-paths h3,.studio .quick-contact-title>span:first-child{font:400 clamp(29px,3.5vw,47px)/1.04 var(--display);letter-spacing:-.055em}
+.studio .contact-path-primary h3 span{color:var(--lime)}
+.studio .contact-path-primary>p:not(.eyebrow),.studio .quick-contact-description{display:block;font-size:15px;line-height:1.5;margin:0 0 17px;max-width:46ch}
+.studio .contact-path-primary>p:not(.eyebrow){color:#c5d1c1}
+.studio .contact-path-arrow{height:44px;aspect-ratio:1;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid currentColor;font-size:28px;line-height:1}
+.studio .contact-path-primary .contact-path-arrow,.studio .contact-path-primary .contact-path-cta{color:var(--lime)}
+.studio .contact-path-cta{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.studio .quick-contact{border:1px solid #465b35;border-radius:12px;scroll-margin-top:110px;overflow:hidden}
+.studio .quick-contact>summary{cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;transition:background .25s}
+.studio .quick-contact>summary::-webkit-details-marker{display:none}
+.studio .quick-contact>summary:hover{background:#1720190c}
+.studio .quick-contact>summary:focus-visible{outline-offset:-5px}
+.studio .quick-contact[open]>summary{border-radius:12px 12px 0 0}
+.studio .quick-contact[open] .contact-path-arrow{transform:rotate(45deg)}
+.studio .quick-contact-description{color:#35432f}
+.studio .quick-contact .quick-form-shell{border-radius:0;padding:clamp(20px,3vw,34px)}
+.studio .quick-form-shell h3{font-size:clamp(24px,2.5vw,32px);margin-bottom:20px}
+.studio .quick-form-shell .studio-success p{margin:0 0 8px}
+.studio .services-planner-cta{display:flex;align-items:center;justify-content:flex-end;gap:20px;flex-wrap:wrap;margin-top:26px}
+.studio .services-planner-cta p{font-size:14px;color:var(--muted);max-width:33ch}
+.studio .work-footer-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+@media(max-width:700px){.studio .services-planner-cta{justify-content:flex-start;gap:12px}.studio .contact-path-arrow{height:38px}.studio .quick-contact{scroll-margin-top:135px}}
+@media(prefers-reduced-motion:reduce){.studio .contact-path-primary,.studio .quick-contact>summary{transition:none}.studio .contact-path-primary:hover{transform:none}}
 @media(max-width:780px){
   .studio .planner-intro-grid,.studio .planner-layout{grid-template-columns:1fr;gap:22px}
   .studio .planner-intro-grid>div:last-child svg,.studio .planner-sidebar>p,.studio .planner-sidebar>.textlink{display:none}
