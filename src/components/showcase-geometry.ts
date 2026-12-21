@@ -2,8 +2,8 @@ const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const ease = (n: number) => { const p = clamp(n); return p * p * (3 - 2 * p); };
 
 // Each project gets a settled interval before the liquid transition starts.
-export const dwell = .47;
-export const stepHeight = .88;
+export const dwell = .41;
+export const stepHeight = 1.02;
 export const lastHold = .38;
 
 export function galleryFrame(top: number, height: number, count: number) {
@@ -15,9 +15,9 @@ export function galleryFrame(top: number, height: number, count: number) {
   const melt = next >= 0 ? clamp((fraction - dwell) / (1 - dwell)) : 0;
   return {
     current, next, melt,
-    active: next >= 0 && melt >= .72 ? next : current,
+    active: next >= 0 && melt >= .48 ? next : current,
     enter: ease(1 - top / Math.max(1, height * .75)),
-    incomingScale: .82 + .18 * ease(melt),
+    incomingScale: .82 + .18 * ease(melt / .82),
   };
 }
 
@@ -39,16 +39,24 @@ function liquidEdge(base: number, strength: number, reverse = false) {
 
 export function galleryLiquid(progress: number) {
   const p = clamp(progress);
-  const base = -300+p*1110;
-  const strength = .44 + .56*Math.sin(Math.PI*p);
-  const rim = `M 0 ${base}${liquidEdge(base, strength)}`;
-  const top = base - 94;
-  // A translucent film overlaps the unmasked scene; deeper liquid sits in
-  // the lobes below it, with the outgoing project still visible through it.
+  // The leading edge pours down first. The trailing edge remains above the
+  // viewport until the film has covered the entire scene, then follows it.
+  // Both edges are off screen at the endpoints, so the next scene settles cleanly.
+  const pour = clamp(p / .54);
+  const drain = clamp((p - .52) / .48);
+  const front = -300 + 1180 * ease(pour);
+  const back = -360 + 1190 * ease(drain);
+  const frontStrength = .44 + .56*Math.sin(Math.PI*pour);
+  const backStrength = .32 + .58*Math.sin(Math.PI*drain);
+  const rim = `M 0 ${front}${liquidEdge(front, frontStrength)}`;
+  const tail = `M 0 ${back}${liquidEdge(back, backStrength)}`;
   return {
-    clip: `M 0 ${base-44}${liquidEdge(base-44,strength*.82)} L 1000 860 H 0 Z`,
-    film: `M 0 ${top}${liquidEdge(top,strength*.32)} L 1000 ${base}${liquidEdge(base,strength,true)} Z`,
+    // The outgoing scene recedes under the advancing liquid; the incoming
+    // scene is visible through the full translucent sheet before it drains.
+    clip: `M 0 ${front-18}${liquidEdge(front-18,frontStrength*.88)} L 1000 1120 H 0 Z`,
+    film: `${tail} L 1000 ${front}${liquidEdge(front,frontStrength,true)} Z`,
     rim,
-    inner: `M 0 ${base-10}${liquidEdge(base-10,strength*.95)}`,
+    inner: `M 0 ${front-12}${liquidEdge(front-12,frontStrength*.96)}`,
+    tail,
   };
 }
