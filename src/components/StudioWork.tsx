@@ -15,7 +15,7 @@ import './studio-work.css';
 const arrow = <ArrowUpRight size={19} strokeWidth={1.6} aria-hidden="true"/>;
 const safeLink = (url: string) => /^https?:\/\//i.test(url);
 
-function PageFrame({ children, title, description, path }: { children: ReactNode; title: string; description: string; path: string }) {
+export function PageFrame({ children, title, description, path }: { children: ReactNode; title: string; description: string; path: string }) {
   const { content } = useContent();
   const root = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLDivElement>(null);
@@ -38,7 +38,7 @@ function PageFrame({ children, title, description, path }: { children: ReactNode
     </header></div>
     <main id="main" tabIndex={-1} ref={heading}>{children}</main>
     <footer className="wrap work-footer"><Link to="/#top" className="wordmark">{first}<span>.</span>{rest.length>0 && <> <span className="surname">{rest.join(' ')}</span></>}</Link><p>Independent creative practice.<br/>Design, engineering and everything in between.</p><Link to="/#contact" className="textlink">Get in touch {arrow}</Link></footer>
-    <StudioInteractions root={root} blocked={false} contactHref="/#contact"/>
+    <StudioInteractions root={root} blocked={path==='/plan'} contactHref="/#contact"/>
   </div>;
 }
 
@@ -76,7 +76,7 @@ export function StudioWorkArchive() {
 }
 
 function WorkContact() {
-  return <section className="work-contact" data-contact-end><div className="wrap"><div><p className="eyebrow">YOUR IDEA COULD BE NEXT.</p><h2>Let’s make<br/><em>something good.</em></h2></div><Link to="/#contact" className="work-contact-button" aria-label="Start a project"><ArrowUpRight size={42} strokeWidth={1.4} aria-hidden="true"/><span>Start a project</span></Link></div></section>;
+  return <section className="work-contact" data-contact-end><div className="wrap"><div><p className="eyebrow">YOUR IDEA COULD BE NEXT.</p><h2>Let’s make<br/><em>something good.</em></h2></div><Link to="/plan" className="work-contact-button" aria-label="Plan a project"><ArrowUpRight size={42} strokeWidth={1.4} aria-hidden="true"/><span>Plan a project</span></Link></div></section>;
 }
 
 export function StudioWorkCase() {
