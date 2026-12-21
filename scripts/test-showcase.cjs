@@ -32,15 +32,11 @@ for (const viewport of [620, 768, 929, 1080]) {
 for(let i=0;i<=100;i++) for(const path of Object.values(galleryLiquid(i/100))) assert(!/NaN|Infinity|undefined/.test(path));
 assert.deepEqual(galleryLiquid(-1),galleryLiquid(0));
 assert.deepEqual(galleryLiquid(2),galleryLiquid(1));
-assert.notEqual(galleryLiquid(.25).film,galleryLiquid(.75).film);
-// All SVG commands here are absolute coordinate pairs. Check the complete
-// control-point envelope, not merely the first point of each edge.
-const ys = path => (path.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi) || []).map(Number).filter((_,i)=>i%2===1);
-assert(Math.max(...ys(galleryLiquid(0).film)) < 0, 'paint starts above the viewport');
-for (const progress of [.44,.5,.58]) {
-  const liquid = galleryLiquid(progress);
-  assert(Math.min(...ys(liquid.rim)) > 600, 'front has passed the bottom');
-  assert(Math.max(...ys(liquid.tail)) < 0, 'back is still above the top');
-}
-assert(Math.min(...ys(galleryLiquid(1).film)) > 600, 'paint drains past the bottom');
-console.log('PASS: gallery dwell, forward/reverse transitions, last project, full viewport liquid coverage and clean endpoints.');
+// Check the actual silhouette (all coordinates before the closing polygon).
+const edgeY = p => galleryLiquid(p).clip.split(' L ')[0].match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi).map(Number).filter((_,i)=>i%2===1);
+assert(Math.max(...edgeY(0)) < 0, 'outgoing project starts fully visible');
+assert(Math.min(...edgeY(.01)) > 0, 'incoming project starts revealing immediately');
+assert(Math.max(...edgeY(.5)) > Math.min(...edgeY(.5)) + 100, 'middle retains the liquid silhouette');
+assert(Math.min(...edgeY(1)) > 600, 'outgoing project has completely melted away');
+for(let i=1;i<=100;i++) assert(Math.min(...edgeY(i/100)) >= Math.min(...edgeY((i-1)/100)), 'liquid baseline advances continuously');
+console.log('PASS: gallery navigation, immediate direct reveal, irregular liquid silhouette and clean endpoints.');
