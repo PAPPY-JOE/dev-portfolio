@@ -37,7 +37,7 @@ export function PageFrame({ children, title, description, path }: { children: Re
       <button type="button" className="theme-toggle" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' mode'}>{theme==='dark'?<Sun size={19} aria-hidden="true"/>:<Moon size={19} aria-hidden="true"/>}<span className="theme-text">{theme==='dark'?'Light':'Dark'}</span></button>
     </header></div>
     <main id="main" tabIndex={-1} ref={heading}>{children}</main>
-    <footer className="wrap work-footer"><Link to="/#top" className="wordmark">{first}<span>.</span>{rest.length>0 && <> <span className="surname">{rest.join(' ')}</span></>}</Link><p>Independent creative practice.<br/>Design, engineering and everything in between.</p><Link to="/#contact" className="textlink">Get in touch {arrow}</Link></footer>
+    <footer className="wrap work-footer"><Link to="/#top" className="wordmark">{first}<span>.</span>{rest.length>0 && <> <span className="surname">{rest.join(' ')}</span></>}</Link><p>Independent creative practice.<br/>Design, engineering and everything in between.</p><div className="work-footer-links"><Link to="/plan" className="textlink">Project planner {arrow}</Link><Link to="/#contact" className="textlink">Get in touch {arrow}</Link></div></footer>
     <StudioInteractions root={root} blocked={path==='/plan'} contactHref="/#contact"/>
   </div>;
 }
@@ -76,7 +76,7 @@ export function StudioWorkArchive() {
 }
 
 function WorkContact() {
-  return <section className="work-contact" data-contact-end><div className="wrap"><div><p className="eyebrow">YOUR IDEA COULD BE NEXT.</p><h2>Let’s make<br/><em>something good.</em></h2></div><Link to="/plan" className="work-contact-button" aria-label="Plan a project"><ArrowUpRight size={42} strokeWidth={1.4} aria-hidden="true"/><span>Plan a project</span></Link></div></section>;
+  return <section className="work-contact" data-contact-end><div className="wrap"><div><p className="eyebrow">HAVE SOMETHING SIMILAR IN MIND?</p><h2>Let’s make<br/><em>something good.</em></h2></div><Link to="/plan" className="work-contact-button" aria-label="Start a project"><ArrowUpRight size={42} strokeWidth={1.4} aria-hidden="true"/><span>Start a project</span></Link></div></section>;
 }
 
 export function StudioWorkCase() {
