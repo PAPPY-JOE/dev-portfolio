@@ -138,12 +138,8 @@ function clearProject(element: HTMLElement) {
 }
 
 function renderContact(element: HTMLElement, wide: boolean) {
-  const { top, bottom } = element.getBoundingClientRect();
-  const focused = element.contains(document.activeElement);
-  const direct = ['#contact', '#say-hello'].includes(location.hash) || focused;
-  // A direct jump skips the scroll-driven travel, but still gets a short
-  // arrival once the contact section is actually in the viewport.
-  element.toggleAttribute('data-contact-direct', location.hash === '#contact' && top < innerHeight * .65 && bottom > 0 && !focused);
+  const top = element.getBoundingClientRect().top;
+  const direct = ['#contact', '#say-hello'].includes(location.hash) || element.contains(document.activeElement);
   const p = direct ? 1 : contactProgress(top, innerHeight);
   const travel = wide ? Math.min(innerWidth * .58, 780) : 24;
   element.style.setProperty('--contact-x', `${-travel * (1 - p)}px`);
@@ -152,7 +148,6 @@ function renderContact(element: HTMLElement, wide: boolean) {
 }
 function clearContact(element: HTMLElement) {
   element.removeAttribute('data-contact-scene');
-  element.removeAttribute('data-contact-direct');
   element.style.removeProperty('--contact-x');
   element.style.removeProperty('--contact-opacity');
 }
