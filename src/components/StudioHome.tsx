@@ -16,6 +16,8 @@ import './studio-motion.css';
 import { StudioCaseStudy } from './StudioCaseStudy';
 import { useStudioHeader, StudioOpening, useStudioReveals, useHeadlineMotion } from './StudioMotion';
 
+import { StudioInteractions } from './StudioInteractions';
+
 const assets = '/explorations/';
 const services = [
   { num: '01 / DESIGN', title: 'Brand & digital presence', description: 'Helping people and businesses find their voice, shape an identity and build a coherent digital presence through websites and content strategy.', tags: ['Positioning', 'Visual identity', 'Web design', 'Content direction'] },
@@ -145,7 +147,6 @@ export function StudioHome() {
   const [filterService, setFilterService] = useState('');
   const [stripPaused, setStripPaused] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const cursor = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLDivElement>(null);
   const [caseProject, setCaseProject] = useState<Project | null>(null);
   useStudioHeader(header);
@@ -178,45 +179,6 @@ export function StudioHome() {
     } catch { cleanup(); setTheme(next); }
   }
 
-  // Carry over the approved motion, respecting the visitor's motion preference.
-  useEffect(() => {
-    const el = root.current, marker = cursor.current;
-    if (!el || !marker) return;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const fine = matchMedia('(hover: hover) and (pointer: fine)');
-    let frame = 0, x = 0, y = 0;
-    let spotlight: HTMLElement | null = null;
-    const hide = () => {
-      cancelAnimationFrame(frame); frame = 0; marker.classList.remove('is-active');
-      spotlight?.removeAttribute('data-lit'); spotlight = null;
-    };
-    const move = (event: PointerEvent) => {
-      if (!fine.matches || reduced.matches || event.pointerType === 'touch' || !(event.target instanceof Element)) {hide(); return;}
-      const target = event.target.closest<HTMLElement>('[data-cursor]');
-      const lit = event.target.closest<HTMLElement>('[data-spotlight]');
-      if (spotlight !== lit) {spotlight?.removeAttribute('data-lit'); spotlight = lit;}
-      if (!target && !lit) {hide(); return;}
-      if (target) marker.textContent = target.dataset.cursor ?? '';
-      x = event.clientX; y = event.clientY;
-      if (!frame) frame = requestAnimationFrame(() => {
-        if (target) {
-          marker.style.setProperty('--cx', Math.max(0,Math.min(x,innerWidth-105))+'px');
-          marker.style.setProperty('--cy',Math.max(0,Math.min(y,innerHeight-105))+'px');
-          marker.classList.add('is-active');
-        } else marker.classList.remove('is-active');
-        if (spotlight) {
-          const rect = spotlight.getBoundingClientRect();
-          spotlight.style.setProperty('--light-x', ((x-rect.left)/rect.width*100)+'%');
-          spotlight.style.setProperty('--light-y', ((y-rect.top)/rect.height*100)+'%');
-          spotlight.setAttribute('data-lit','true');
-        }
-        frame=0;
-      });
-    };
-    el.addEventListener('pointermove',move,{passive:true}); el.addEventListener('pointerleave',hide); window.addEventListener('scroll',hide,{passive:true}); window.addEventListener('blur',hide);
-    return () => {hide(); el.removeEventListener('pointermove',move); el.removeEventListener('pointerleave',hide); window.removeEventListener('scroll',hide); window.removeEventListener('blur',hide);};
-  }, [content]);
-
   return <div className="studio engineer combined" data-theme={theme} ref={root}>
     <a className="skip" href="#main">Skip to content</a>
     <div className="studio-header-shell" ref={header}><header className="header wrap"><Wordmark name={content.hero.name}/><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a className="nav-contact" href="#contact">Let’s talk {arrow}</a>{isAuthenticated && <Link to="/admin">Admin</Link>}</nav><button className="theme-toggle" type="button" aria-label={'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode'} onClick={event=>switchTheme(event.currentTarget)}>{theme==='dark'?<Sun size={19} aria-hidden="true"/>:<Moon size={19} aria-hidden="true"/>}<span className="theme-text">{theme==='dark'?'Light':'Dark'}</span></button></header></div>
@@ -239,7 +201,7 @@ export function StudioHome() {
       <EnquiryForm service={filterService} setService={setFilterService}/>
     </main>
     <footer className="wrap studio-footer"><div className="footer-main"><div><Wordmark name={content.hero.name}/><p>Independent creative practice.<br/>Design, engineering and everything in between.</p></div><div><p className="eyebrow">Discover</p><a href="#work">Selected work</a><a href="#services">Services</a><a href="#process">My approach</a><a href="#about">About me</a></div><div><p className="eyebrow">Find me</p><div className="studio-socials"><a href="https://www.instagram.com/fatoyejoseph/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram size={20} aria-hidden="true"/></a><a href={content.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={20} aria-hidden="true"/></a><a href={content.social.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><Github size={20} aria-hidden="true"/></a></div><a href={researchUrl} target="_blank" rel="noopener noreferrer">Research</a><a href="#contact">Get in touch</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {content.hero.name}</span><span>Designed &amp; built with intention.</span><a href="#top">Back to top ↑</a></div></footer>
-    <div className="studio-cursor" aria-hidden="true" ref={cursor}/>
+    <StudioInteractions root={root} blocked={Boolean(caseProject)}/>
     {caseProject && <StudioCaseStudy project={caseProject} onClose={()=>setCaseProject(null)}/>}
   </div>;
 }

@@ -122,9 +122,9 @@ export function ProjectShowcase({ items, onOpen }: { items: ShowcaseItem[]; onOp
       <div ref={stage} className="showcase-stage">
         {items.map((item,index)=><article key={item.id} data-showcase-panel className={'showcase-panel showcase-'+item.tone} aria-label={item.title}>
           <div className="showcase-panel-inner">
-            <div className="showcase-image">
-              {item.image ? <img src={item.image} alt={item.project ? item.project.title+' interface' : 'Abstract editorial identity in progress'} loading={enabled || index<2?'eager':'lazy'} decoding="async"/> : <div className="showcase-placeholder" aria-hidden="true">{item.title}<span>.</span></div>}
-            </div>
+            {item.project ? <button className="showcase-image showcase-art-button" type="button" data-cursor="explore" aria-label={'Explore ' + item.title + ' case study'} onClick={()=>open(item.project)}>
+              {item.image ? <img src={item.image} alt={item.project.title+' interface'} loading={enabled || index<2?'eager':'lazy'} decoding="async"/> : <span className="showcase-placeholder" aria-hidden="true">{item.title}<span>.</span></span>}
+            </button> : <div className="showcase-image">{item.image && <img src={item.image} alt="Abstract editorial identity in progress" loading={enabled || index<2?'eager':'lazy'} decoding="async"/>}</div>}
             <div className="showcase-copy">
               <div className="showcase-title"><p className="eyebrow">{format(index+1)} / {item.label}</p><h3>{item.title}</h3><p>{item.description}</p></div>
               <div className="showcase-actions">
