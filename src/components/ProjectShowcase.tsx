@@ -32,6 +32,7 @@ export function ProjectShowcase({ items, onOpen }: { items: ShowcaseItem[]; onOp
   const film = useRef<SVGPathElement>(null);
   const rim = useRef<SVGPathElement>(null);
   const inner = useRef<SVGPathElement>(null);
+  const tail = useRef<SVGPathElement>(null);
   const enabled = cinematic && !list && items.length > 0;
   const itemKeys = JSON.stringify(items.map(item=>item.id));
 
@@ -76,6 +77,7 @@ export function ProjectShowcase({ items, onOpen }: { items: ShowcaseItem[]; onOp
         film.current?.setAttribute('d', paths.film);
         rim.current?.setAttribute('d', paths.rim);
         inner.current?.setAttribute('d', paths.inner);
+        tail.current?.setAttribute('d', paths.tail);
       }
       surface.toggleAttribute('data-liquid', transitioning);
       if (currentActive !== state.active) {
@@ -146,12 +148,15 @@ export function ProjectShowcase({ items, onOpen }: { items: ShowcaseItem[]; onOp
             <defs>
               <clipPath id={uid+'-clip'} clipPathUnits="objectBoundingBox"><path ref={clip} d={initial.clip} transform="scale(.001 .0016666667)"/></clipPath>
               <path ref={film} id={uid+'-film'} d={initial.film}/>
-              <linearGradient id={uid+'-glass'} x1="0" y1="0" x2=".83" y2=".64">
-                <stop stopColor="#c4ffe7" stopOpacity=".16"/><stop offset=".13" stopColor="#e5ffce" stopOpacity=".7"/><stop offset=".24" stopColor="#72ba97" stopOpacity=".31"/><stop offset=".39" stopColor="#f8ffe9" stopOpacity=".82"/><stop offset=".53" stopColor="#bffc73" stopOpacity=".45"/><stop offset=".67" stopColor="#66a18b" stopOpacity=".26"/><stop offset=".8" stopColor="#e0ffd5" stopOpacity=".72"/><stop offset="1" stopColor="#e6f7d5" stopOpacity=".19"/>
+              <linearGradient id={uid+'-glass'} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="370">
+                <stop stopColor="#baf485" stopOpacity=".48"/><stop offset=".16" stopColor="#ddffbd" stopOpacity=".64"/><stop offset=".31" stopColor="#86bd9b" stopOpacity=".34"/><stop offset=".46" stopColor="#efffdc" stopOpacity=".61"/><stop offset=".64" stopColor="#a9ee71" stopOpacity=".48"/><stop offset=".82" stopColor="#72aa91" stopOpacity=".29"/><stop offset="1" stopColor="#d8ffbd" stopOpacity=".54"/>
               </linearGradient>
-              <linearGradient id={uid+'-gloss'} x1="0" y1="0" x2=".23" y2="1">
-                <stop stopColor="#ffffff" stopOpacity=".03"/><stop offset=".13" stopColor="#ffffff" stopOpacity=".52"/><stop offset=".23" stopColor="#ffffff" stopOpacity=".07"/><stop offset=".42" stopColor="#d1ffd2" stopOpacity=".19"/><stop offset=".66" stopColor="#1c5643" stopOpacity=".24"/><stop offset=".88" stopColor="#ffffff" stopOpacity=".38"/><stop offset="1" stopColor="#ffffff" stopOpacity=".08"/>
+              <linearGradient id={uid+'-gloss'} gradientUnits="userSpaceOnUse" x1="460" y1="-180" x2="680" y2="750">
+                <stop stopColor="#ffffff" stopOpacity=".08"/><stop offset=".18" stopColor="#ffffff" stopOpacity=".32"/><stop offset=".28" stopColor="#ffffff" stopOpacity=".04"/><stop offset=".43" stopColor="#eeffcb" stopOpacity=".24"/><stop offset=".53" stopColor="#22543a" stopOpacity=".13"/><stop offset=".67" stopColor="#ffffff" stopOpacity=".38"/><stop offset=".73" stopColor="#ffffff" stopOpacity=".09"/><stop offset="1" stopColor="#d3ffb7" stopOpacity=".2"/>
               </linearGradient>
+              <radialGradient id={uid+'-sheen'} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(350 205) rotate(-25) scale(590 90)">
+                <stop stopColor="#ffffff" stopOpacity=".43"/><stop offset=".38" stopColor="#f6ffe7" stopOpacity=".24"/><stop offset="1" stopColor="#ffffff" stopOpacity="0"/>
+              </radialGradient>
               <pattern id={uid+'-dust'} width="173" height="127" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
                 <g fill="#fff" opacity=".75"><circle cx="8" cy="24" r=".7"/><circle cx="42" cy="15" r="1.1"/><circle cx="84" cy="62" r=".8"/><circle cx="137" cy="20" r="1.3"/><circle cx="151" cy="89" r=".8"/><circle cx="97" cy="116" r="1.4"/><circle cx="27" cy="97" r=".8"/><circle cx="63" cy="49" r=".6"/><circle cx="120" cy="82" r=".65"/></g>
                 <g fill="#e7ffc6" opacity=".6"><circle cx="19" cy="60" r="1"/><circle cx="119" cy="42" r=".85"/><circle cx="57" cy="103" r="1.2"/><circle cx="166" cy="12" r=".65"/></g>
@@ -160,9 +165,11 @@ export function ProjectShowcase({ items, onOpen }: { items: ShowcaseItem[]; onOp
             </defs>
             <use href={'#'+uid+'-film'} fill={`url(#${uid}-glass)`}/>
             <use href={'#'+uid+'-film'} fill={`url(#${uid}-gloss)`}/>
+            <use href={'#'+uid+'-film'} fill={`url(#${uid}-sheen)`}/>
             <use href={'#'+uid+'-film'} fill={`url(#${uid}-dust)`}/>
             <path ref={inner} d={initial.inner} fill="none" stroke="#193b2b" strokeOpacity=".21" strokeWidth="4"/>
             <path ref={rim} d={initial.rim} fill="none" stroke="#efffe4" strokeOpacity=".85" strokeWidth="1.6"/>
+            <path ref={tail} d={initial.tail} fill="none" stroke="#eaffdc" strokeOpacity=".78" strokeWidth="2.2"/>
           </svg>
           <div className="showcase-navigation" ref={navigation} tabIndex={-1} role="group" aria-label="Project showcase navigation">
             <div className="showcase-count"><span>SELECTED WORK</span><strong>{format(Math.min(active,items.length-1)+1)} <span>/ {format(items.length)}</span></strong></div>
