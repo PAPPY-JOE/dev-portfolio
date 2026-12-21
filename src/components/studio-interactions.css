@@ -1,0 +1,39 @@
+/* Pointer enhancement: the ordinary native cursor stays available on controls,
+   selectable text and forms. Only clickable project art uses the Explore cursor. */
+.studio .signature-pointer{position:fixed;top:0;left:0;z-index:70;pointer-events:none;opacity:0;transform:translate3d(-120px,-120px,0);transition:opacity .14s ease}
+.studio .signature-pointer[data-mode]{opacity:1}
+.studio .signature-pointer-centre{position:absolute;display:grid;place-items:center;width:28px;height:28px;left:0;top:0;transform:translate(-50%,-50%);border:1px solid #bffc73;border-radius:50%;box-shadow:0 0 0 1px #10131a88;transition:width .23s,height .23s,background .23s,border-color .23s;mix-blend-mode:normal}
+.studio .signature-pointer[data-mode="link"] .signature-pointer-centre{width:39px;height:39px;border-color:#bffc73aa;background:#bffc7316}
+.studio .signature-pointer-explore{display:none;gap:2px;place-items:center;font:700 11px/1 var(--body);color:#172019}
+.studio .signature-pointer[data-mode="explore"] .signature-pointer-centre{width:76px;height:76px;background:#bffc73;border-color:#bffc73;box-shadow:0 4px 30px #10131a40}
+.studio .signature-pointer[data-mode="explore"] .signature-pointer-explore{display:grid}
+.studio .showcase-art-button{font:inherit;color:inherit;background:none;border:0;padding:0;width:100%;cursor:pointer}
+.studio .showcase-art-button:focus-visible{outline:3px solid #bffc73;outline-offset:4px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .studio[data-custom-pointer="explore"] .showcase-art-button,.studio[data-custom-pointer="explore"] .showcase-art-button *{cursor:none}
+}
+.studio .contact-orbit{position:fixed;right:max(23px,env(safe-area-inset-right));bottom:max(23px,env(safe-area-inset-bottom));width:106px;height:106px;z-index:33;display:grid;place-items:center;border-radius:50%;background:#bffc73;color:#172019;box-shadow:0 5px 28px #10131a45;border:1px solid #17201935;opacity:0;visibility:hidden;transform:translateY(12px) scale(.92);transition:opacity .25s,transform .25s,visibility .25s;text-decoration:none}
+.studio .contact-orbit[data-visible]{opacity:1;visibility:visible;transform:none}
+.studio .contact-orbit:focus-visible{outline:3px solid #bffc73;outline-offset:5px;box-shadow:0 0 0 4px #172019,0 5px 28px #10131a45}
+.studio .contact-orbit:hover{text-decoration:none;transform:scale(1.06)}
+.studio .contact-orbit-lettering{position:absolute;inset:0;width:100%;height:100%;transform:rotate(var(--contact-rotation,0deg));pointer-events:none;overflow:visible}
+.studio .contact-orbit-lettering text{fill:currentColor;font:700 9.4px var(--body);letter-spacing:1px}
+.studio .contact-orbit-core{width:47px;height:47px;border:1px solid #17201966;border-radius:50%;display:grid;place-items:center}
+.studio .contact-orbit-core svg{grid-area:1/1;transition:transform .3s,opacity .23s}
+.studio .contact-orbit-core svg:last-child{opacity:0;transform:scale(.6)}
+.studio .contact-orbit:is(:hover,:focus-visible) .contact-orbit-core svg:first-child{opacity:0;transform:rotate(50deg) scale(.6)}
+.studio .contact-orbit:is(:hover,:focus-visible) .contact-orbit-core svg:last-child{opacity:1;transform:none}
+@media(max-width:850px),(max-height:619px),(pointer:coarse){
+  .studio .contact-orbit{width:52px;height:52px;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
+  .studio .contact-orbit-lettering{display:none}
+  .studio .contact-orbit-core{border:0;width:100%;height:100%}
+  .studio .contact-orbit-core svg:first-child{display:none}
+  .studio .contact-orbit-core svg:last-child{opacity:1;transform:none}
+}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+  .studio .signature-pointer{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .studio .contact-orbit,.studio .contact-orbit-core svg{transition:none}
+  .studio .contact-orbit-lettering,.studio .contact-orbit:hover{transform:none}
+}
