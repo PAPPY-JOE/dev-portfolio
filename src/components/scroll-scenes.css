@@ -12,9 +12,15 @@
    Its content glides from the left; the section itself never moves or pins. */
 .studio .contact[data-contact-scene] .contact-grid{transform:translate3d(var(--contact-x,0px),0,0);opacity:var(--contact-opacity,1)}
 .studio .contact:focus-within .contact-grid,.studio .contact:target .contact-grid{transform:none;opacity:1}
+.studio .contact[data-contact-direct]:not(:focus-within) .contact-grid{animation:studio-contact-arrive .65s cubic-bezier(.2,.75,.2,1)}
+@keyframes studio-contact-arrive{
+  from{transform:translate3d(calc(-1 * var(--contact-direct-travel, min(18vw,220px))),0,0);opacity:.72}
+  to{transform:none;opacity:1}
+}
+@media(max-width:850px),(pointer:coarse){.studio .contact{--contact-direct-travel:24px}}
 
 @media(prefers-reduced-motion:reduce){
   .studio .project-motion-window .project-motion-art{transform:none;clip-path:none}
   .studio .project-motion-window .project-resin{visibility:hidden}
-  .studio .contact[data-contact-scene] .contact-grid{transform:none;opacity:1}
+  .studio .contact[data-contact-scene] .contact-grid{transform:none;opacity:1;animation:none}
 }
