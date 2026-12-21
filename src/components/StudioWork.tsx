@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, Moon, Sun } from 'lucide-react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
@@ -7,7 +7,7 @@ import { casePath, findPublicCase, getWorkProfile, workCategories } from '../dat
 import type { Project } from '../types';
 import { StudioInteractions } from './StudioInteractions';
 import { useWorkPageMetadata } from './useWorkPageMetadata';
-import { useStudioHeader } from './StudioMotion';
+import { useStudioHeader, useStudioTheme } from './StudioMotion';
 import './studio.css';
 import './studio-motion.css';
 import './studio-work.css';
@@ -20,9 +20,8 @@ export function PageFrame({ children, title, description, path }: { children: Re
   const root = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLElement>(null);
-  const [theme,setTheme] = useState<'dark'|'light'>(()=>{try{return localStorage.getItem('jf-portfolio-theme')==='light'?'light':'dark';}catch{return 'dark';}});
+  const { theme, switchTheme } = useStudioTheme();
   useStudioHeader(header);
-  useEffect(()=>{try{localStorage.setItem('jf-portfolio-theme',theme);}catch{}},[theme]);
   useLayoutEffect(()=>{
     window.scrollTo({top:0,behavior:'instant'});
     heading.current?.focus({preventScroll:true});
@@ -34,7 +33,7 @@ export function PageFrame({ children, title, description, path }: { children: Re
     <div className="studio-header-shell" ref={header}><header className="header wrap">
       <Link to="/#top" className="wordmark">{first}<span>.</span>{rest.length>0 && <> <span className="surname">{rest.join(' ')}</span></>}</Link>
       <nav aria-label="Main navigation"><Link to="/work" aria-current={path==='/work'?'page':undefined}>Work</Link><Link to="/#services">Services</Link><Link to="/#about">About</Link><Link className="nav-contact" to="/#contact">Let’s talk {arrow}</Link></nav>
-      <button type="button" className="theme-toggle" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' mode'}>{theme==='dark'?<Sun size={19} aria-hidden="true"/>:<Moon size={19} aria-hidden="true"/>}<span className="theme-text">{theme==='dark'?'Light':'Dark'}</span></button>
+      <button type="button" className="theme-toggle" onClick={event=>switchTheme(event.currentTarget)} aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' mode'}>{theme==='dark'?<Sun size={19} aria-hidden="true"/>:<Moon size={19} aria-hidden="true"/>}<span className="theme-text">{theme==='dark'?'Light':'Dark'}</span></button>
     </header></div>
     <main id="main" tabIndex={-1} ref={heading}>{children}</main>
     <footer className="wrap work-footer"><Link to="/#top" className="wordmark">{first}<span>.</span>{rest.length>0 && <> <span className="surname">{rest.join(' ')}</span></>}</Link><p>Independent creative practice.<br/>Design, engineering and everything in between.</p><div className="work-footer-links"><Link to="/plan" className="textlink">Project planner {arrow}</Link><Link to="/#contact" className="textlink">Get in touch {arrow}</Link></div></footer>

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { flushSync } from 'react-dom';
 import { ArrowUpRight, Sun, Moon, Search, Layout, Box, Rocket, Asterisk, Instagram, Github, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
@@ -15,7 +14,7 @@ import { ProjectShowcase, type ShowcaseItem } from './ProjectShowcase';
 import './studio-motion.css';
 import { StudioCaseStudy } from './StudioCaseStudy';
 import { StudioFaq } from './StudioFaq';
-import { useStudioHeader, StudioOpening, useStudioReveals, useHeadlineMotion } from './StudioMotion';
+import { useStudioHeader, StudioOpening, useStudioReveals, useHeadlineMotion, useStudioTheme } from './StudioMotion';
 
 import { StudioInteractions } from './StudioInteractions';
 import { casePath } from '../data/work';
@@ -175,7 +174,7 @@ export function StudioHome() {
   },[]);
   useWorkPageMetadata();
   const {isAuthenticated} = useAuth();
-  const [theme, setTheme] = useState<'dark'|'light'>(() => { try { return localStorage.getItem('jf-portfolio-theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; } });
+  const { theme, switchTheme } = useStudioTheme();
   const [stripPaused, setStripPaused] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLDivElement>(null);
@@ -186,29 +185,7 @@ export function StudioHome() {
   const projects = orderedProjects(content.projects);
   const valet = projects.find(project => projectKey(project.title) === 'valet');
   const heroLines = content.hero.subtitle === 'Built to work. Made to feel.';
-  useEffect(() => { try { localStorage.setItem('jf-portfolio-theme', theme); } catch {} }, [theme]);
-  function switchTheme(button: HTMLButtonElement) {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    const doc = document as Document & { startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> } };
-    if (document.documentElement.classList.contains('studio-theme-transition')) return;
-    if (!doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setTheme(next);
-      return;
-    }
-    const rect = button.getBoundingClientRect();
-    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
-    const html = document.documentElement;
-    html.classList.add('studio-theme-transition');
-    html.style.setProperty('--theme-x', x+'px'); html.style.setProperty('--theme-y', y+'px');
-    html.style.setProperty('--theme-radius', radius+'px');
-    const cleanup = () => { html.classList.remove('studio-theme-transition'); ['--theme-x','--theme-y','--theme-radius'].forEach(key=>html.style.removeProperty(key)); };
-    try {
-      const transition = doc.startViewTransition(() => flushSync(() => setTheme(next)));
-      void transition.ready.catch(() => {});
-      void transition.finished.then(cleanup, cleanup);
-    } catch { cleanup(); setTheme(next); }
-  }
+
 
   return <div className="studio engineer combined" data-theme={theme} ref={root}>
     <a className="skip" href="#main">Skip to content</a>
