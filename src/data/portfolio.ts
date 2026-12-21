@@ -9,7 +9,7 @@ export const projectNotes: Record<string, ProjectNotes> = {
     role: 'Solo founder and developer', status: 'Working pilot',
     problem: 'Help people plan a working week from the clothes they already own, including what is actually ready to wear.',
     decisions: ['Made photos and editable reference pieces two ways to build a usable wardrobe.', 'Kept outfit plans separate from actual wear, with availability and laundry represented explicitly.', 'Used dressing preferences and a deterministic planner, then simplified swapping and mobile day editing.'],
-    outcome: 'A working web pilot for wardrobe entry, planning, editing and wear recording. The current focus is making setup easier and testing repeat use.',
+    outcome: 'A working web pilot for wardrobe entry, planning, editing and wear recording.',
   },
   citicompassdevelopmentsplatform: {
     role: 'Software engineer, contract', status: 'Client platform',
@@ -48,6 +48,10 @@ const legacyHero = [
 export function refreshPortfolioContent(saved: SiteContent): SiteContent {
   const projects = saved.projects.map(project => {
     const key = projectKey(project.title);
+    if (key === 'valet' && project.fullDescription === 'Valet helps people add a usable wardrobe, plan outfits for the week, make swaps and record what they actually wore. I lead the product and technical development as a solo founder, using AI coding tools for implementation and review.') {
+      const current = initialContent.projects.find(p => p.id === 'valet');
+      return current ? { ...project, fullDescription: current.fullDescription } : project;
+    }
     if (key === 'citicompassdevelopmentsplatform') {
       const current = initialContent.projects.find(p => projectKey(p.title) === key);
       const oldSummary = project.description === 'Full-stack luxury real estate website with integrated CRM, lead pipeline, analytics dashboard, content management, and media administration.';
@@ -70,6 +74,14 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
   const hasValet = projects.some(project => projectKey(project.title) === 'valet');
   const valet = initialContent.projects.find(project => project.id === 'valet');
   const founderRole = initialContent.experience.find(job => job.id === 'valet-founder');
+  const experience = saved.experience.map(job => {
+    if (job.id !== 'valet-founder' || !founderRole) return job;
+    return {
+      ...job,
+      description: job.description === 'Leading the product and technical development of a wardrobe-planning web pilot.' ? founderRole.description : job.description,
+      achievements: job.achievements.map(text => text === 'Iterating on setup, mobile interactions and recommendation quality using feedback and testing.' ? 'Refined setup, mobile interactions and recommendation quality through feedback and testing.' : text),
+    };
+  });
   return {
     ...saved,
     hero: {
@@ -86,7 +98,7 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
       bio: (saved.about.bio.startsWith('I am a Frontend Engineer with 5+ years') || saved.about.bio.startsWith('I’m a software engineer with a mechatronics background. I work across interfaces')) ? initialContent.about.bio : saved.about.bio,
     },
     projects: hasValet || !valet ? projects : [valet, ...projects],
-    experience: !founderRole || saved.experience.some(job => projectKey(job.company) === 'valet') ? saved.experience : [founderRole, ...saved.experience],
+    experience: !founderRole || experience.some(job => projectKey(job.company) === 'valet') ? experience : [founderRole, ...experience],
   };
 }
 

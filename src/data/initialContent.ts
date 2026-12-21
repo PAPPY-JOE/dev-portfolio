@@ -7,7 +7,7 @@ export const initialContent: SiteContent = {
       "title": "Valet",
       "filename": "valet.tsx",
       "description": "A wardrobe planner built around the clothes you own and the days ahead.",
-      "fullDescription": "Valet helps people add a usable wardrobe, plan outfits for the week, make swaps and record what they actually wore. I lead the product and technical development as a solo founder, using AI coding tools for implementation and review.",
+      "fullDescription": "Valet helps people add a usable wardrobe, plan outfits for the week, make swaps and record what they actually wore. I designed and developed the pilot as a solo founder, using AI coding tools for implementation and review.",
       "tech": [
         "Next.js",
         "TypeScript",
@@ -393,10 +393,10 @@ export const initialContent: SiteContent = {
       "role": "Founder and software engineer",
       "period": "Sep 2026 to present",
       "location": "Independent product, part-time",
-      "description": "Leading the product and technical development of a wardrobe-planning web pilot.",
+      "description": "Designed and developed a wardrobe-planning web pilot.",
       "achievements": [
         "Turned the initial idea into a working product with accounts, wardrobe entry, outfit planning and wear recording.",
-        "Iterating on setup, mobile interactions and recommendation quality using feedback and testing."
+        "Refined setup, mobile interactions and recommendation quality through feedback and testing."
       ]
     },
     {
