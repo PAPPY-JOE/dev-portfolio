@@ -139,7 +139,7 @@ function clearProject(element: HTMLElement) {
 
 function renderContact(element: HTMLElement, wide: boolean) {
   const top = element.getBoundingClientRect().top;
-  const direct = location.hash === '#contact' || element.contains(document.activeElement);
+  const direct = ['#contact', '#say-hello'].includes(location.hash) || element.contains(document.activeElement);
   const p = direct ? 1 : contactProgress(top, innerHeight);
   const travel = wide ? Math.min(innerWidth * .58, 780) : 24;
   element.style.setProperty('--contact-x', `${-travel * (1 - p)}px`);
