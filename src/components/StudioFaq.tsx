@@ -46,7 +46,7 @@ export function StudioFaq() {
       <p className="eyebrow">06 / A few things you might ask</p>
       <h2 id="faq-title">Good to <em>know.</em></h2>
       <p>From the first conversation to life after launch, here are answers to the questions that matter when choosing a creative and technical partner.</p>
-      <a className="textlink faq-contact" href="#contact">Have another question? <ArrowUpRight size={19} strokeWidth={1.6} aria-hidden="true"/></a>
+      <a className="textlink faq-contact" href="#say-hello">Have another question? <ArrowUpRight size={19} strokeWidth={1.6} aria-hidden="true"/></a>
     </div>
     <div>
       <div className="faq-topics" role="group" aria-label="Question topics">

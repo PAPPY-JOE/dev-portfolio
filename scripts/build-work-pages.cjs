@@ -29,6 +29,7 @@ function writePage(route, title, description) {
   fs.mkdirSync(dir, { recursive:true });
   fs.writeFileSync(path.join(dir, 'index.html'), content);
 }
+writePage('/plan', 'Plan a project', 'Shape your idea into a project brief with Joseph Fatoye. Explore your goals, scope, timeline and budget.');
 writePage('/work', 'Selected work', 'Explore client websites, digital products and applied AI case studies by Joseph Fatoye.');
 for (const project of orderedProjects(initialContent.projects)) {
   const route=casePath(project);
