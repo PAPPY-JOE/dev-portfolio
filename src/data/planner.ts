@@ -24,8 +24,12 @@ export type ProjectBrief = {
   name: string;
   email: string;
 };
-export const emptyBrief = (): ProjectBrief => ({
-  services: [], stage: '', organisation: '', goal: '', audience: '', reference: '',
+export function plannerHref(service?: string) {
+  return service && plannerServices.some(item => item.title === service) ? '/plan?' + new URLSearchParams({service}).toString() : '/plan';
+}
+
+export const emptyBrief = (service?: string | null): ProjectBrief => ({
+  services: service && plannerServices.some(item => item.title === service) ? [service] : [], stage: '', organisation: '', goal: '', audience: '', reference: '',
   timeline: '', budgetState: '', budget: '', name: '', email: '',
 });
 
