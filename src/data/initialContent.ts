@@ -3,28 +3,6 @@ import type { SiteContent } from '../types';
 export const initialContent: SiteContent = {
   "projects": [
     {
-      "id": "anu-awotunde",
-      "title": "Anu Awotunde",
-      "filename": "anu-awotunde.tsx",
-      "description": "A warm editorial digital home bringing healthcare, leadership, mentorship and speaking together.",
-      "fullDescription": "Brand direction, experience design and website development for a personal brand.",
-      "tech": [
-        "Next.js",
-        "TypeScript"
-      ],
-      "features": [
-        "Brand direction",
-        "Experience design",
-        "Website development"
-      ],
-      "image": "/explorations/projects/anu-awotunde-preview.jpg",
-      "links": {
-        "demo": "https://anuawotunde.netlify.app/",
-        "repo": ""
-      },
-      "published": true
-    },
-    {
       "id": "valet",
       "title": "Valet",
       "filename": "valet.tsx",
