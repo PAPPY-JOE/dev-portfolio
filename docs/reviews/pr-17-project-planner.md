@@ -7,13 +7,16 @@ The quick enquiry form is useful for short messages, but larger projects need a 
 - Edit previous answers, review and copy the completed brief before sending.
 - Send through the existing Firebase contact inbox in production; preview submissions are simulated and never persisted.
 - Inherit the existing visual language, theme preference, keyboard navigation and responsive layout.
-- Add entry points from the homepage contact area, approach section, footer, archive and case studies.
+- Turn the homepage contact section into two clear paths: Start a project (guided brief) and Say hello (expandable quick message for introductions, collaboration and general enquiries).
+- Link each service directly to the planner with that service preselected, with a prominent general planner CTA below the services list.
+- Connect the existing header and floating contact links to the contact choices, and offer direct quick-message links from About, FAQs and the planner.
+- Add planner entry points from the approach section, footer, work archive and case studies.
 - Add route-specific page and social metadata.
 
-No new infrastructure or dependencies. The existing quick form, contact schema and prelaunch project protection are preserved.
+No new infrastructure or dependencies. The existing inbox and prelaunch project protection are preserved; quick messages use a shorter form in the same inbox.
 
 ## Validation
 
 - TypeScript type check and production build
-- Planner validation, brief formatting and route metadata
+- Planner validation, preselected services, brief formatting and route metadata
 - Existing work archive, gallery and forthcoming-project regression checks
