@@ -33,4 +33,14 @@ for(let i=0;i<=100;i++) for(const path of Object.values(galleryLiquid(i/100))) a
 assert.deepEqual(galleryLiquid(-1),galleryLiquid(0));
 assert.deepEqual(galleryLiquid(2),galleryLiquid(1));
 assert.notEqual(galleryLiquid(.25).film,galleryLiquid(.75).film);
-console.log('PASS: gallery dwell, forward/reverse transitions, last project and liquid paths.');
+// All SVG commands here are absolute coordinate pairs. Check the complete
+// control-point envelope, not merely the first point of each edge.
+const ys = path => (path.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi) || []).map(Number).filter((_,i)=>i%2===1);
+assert(Math.max(...ys(galleryLiquid(0).film)) < 0, 'paint starts above the viewport');
+for (const progress of [.44,.5,.58]) {
+  const liquid = galleryLiquid(progress);
+  assert(Math.min(...ys(liquid.rim)) > 600, 'front has passed the bottom');
+  assert(Math.max(...ys(liquid.tail)) < 0, 'back is still above the top');
+}
+assert(Math.min(...ys(galleryLiquid(1).film)) > 600, 'paint drains past the bottom');
+console.log('PASS: gallery dwell, forward/reverse transitions, last project, full viewport liquid coverage and clean endpoints.');
