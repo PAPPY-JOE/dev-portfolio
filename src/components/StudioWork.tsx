@@ -16,7 +16,6 @@ const arrow = <ArrowUpRight size={19} strokeWidth={1.6} aria-hidden="true"/>;
 const safeLink = (url: string) => /^https?:\/\//i.test(url);
 
 export function PageFrame({ children, title, description, path }: { children: ReactNode; title: string; description: string; path: string }) {
-  const { content } = useContent();
   const root = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLElement>(null);
@@ -27,16 +26,15 @@ export function PageFrame({ children, title, description, path }: { children: Re
     heading.current?.focus({preventScroll:true});
   },[path]);
   useWorkPageMetadata(title,description,path);
-  const [first,...rest] = content.hero.name.split(' ');
   return <div ref={root} className="studio engineer combined work-pages" data-theme={theme}>
     <a className="skip" href="#main">Skip to content</a>
     <div className="studio-header-shell" ref={header}><header className="header wrap">
-      <Link to="/#top" className="wordmark">{first}<span>.</span>{rest.length>0 && <> <span className="surname">{rest.join(' ')}</span></>}</Link>
+      <Link to="/#top" className="wordmark">JF22 <span className="surname">Studios</span></Link>
       <nav aria-label="Main navigation"><Link to="/work" aria-current={path==='/work'?'page':undefined}>Work</Link><Link to="/#services">Services</Link><Link to="/#about">About</Link><Link className="nav-contact" to="/#contact">Let’s talk {arrow}</Link></nav>
       <button type="button" className="theme-toggle" onClick={event=>switchTheme(event.currentTarget)} aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' mode'}>{theme==='dark'?<Sun size={19} aria-hidden="true"/>:<Moon size={19} aria-hidden="true"/>}<span className="theme-text">{theme==='dark'?'Light':'Dark'}</span></button>
     </header></div>
     <main id="main" tabIndex={-1} ref={heading}>{children}</main>
-    <footer className="wrap work-footer"><Link to="/#top" className="wordmark">{first}<span>.</span>{rest.length>0 && <> <span className="surname">{rest.join(' ')}</span></>}</Link><p>Independent creative practice.<br/>Design, engineering and everything in between.</p><div className="work-footer-links"><Link to="/plan" className="textlink">Project planner {arrow}</Link><Link to="/#contact" className="textlink">Get in touch {arrow}</Link></div></footer>
+    <footer className="wrap work-footer"><Link to="/#top" className="wordmark">JF22 <span className="surname">Studios</span></Link><p>Brand strategy, identity and websites.<br/>Founded by Joseph Fatoye in Lagos.</p><div className="work-footer-links"><Link to="/plan" className="textlink">Project planner {arrow}</Link><Link to="/#contact" className="textlink">Get in touch {arrow}</Link></div></footer>
     <StudioInteractions root={root} blocked={path==='/plan'} contactHref="/#contact"/>
   </div>;
 }
@@ -60,7 +58,7 @@ export function StudioWorkArchive() {
   const requested=params.get('category');
   const filter=categories.some(([key])=>key===requested)?requested:'all';
   const visible=projects.filter(project=>filter==='all'||getWorkProfile(project).category===filter);
-  return <PageFrame title="Selected work" description="Explore client websites, digital products and applied AI case studies by Joseph Fatoye." path="/work">
+  return <PageFrame title="Selected work" description="Explore client websites and independent projects by Joseph Fatoye, founder of JF22 Studios." path="/work">
     <section className="wrap archive-intro" id="top">
       <div><Link className="textlink work-back" to="/#work"><ArrowLeft size={17} aria-hidden="true"/> Home / selected work</Link><p className="eyebrow">THE WORK ARCHIVE / 01</p><h1>Good ideas.<br/><em>Made real.</em></h1></div>
       <div className="archive-intro-side"><Asterisk size={64} strokeWidth={1} aria-hidden="true"/><p>From the first spark of an idea to the systems behind it. A collection of projects, experiments and the decisions that brought them to life.</p><span className="eyebrow">{String(projects.length).padStart(2,'0')} PUBLISHED PROJECTS</span></div>
