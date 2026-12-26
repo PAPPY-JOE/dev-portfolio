@@ -22,6 +22,6 @@ assert.doesNotMatch(briefMessage(brief),/NGN 900000/);
 assert.equal(briefSummary(brief).find(row=>row.label==='Audience / users').value,'Not provided');
 assert.ok(validateBriefStep({...brief,email:'invalid'},3));
 const html=fs.readFileSync('dist/plan/index.html','utf8');
-assert.match(html,/<title>Plan a project \| Joseph Fatoye<\/title>/);
+assert.match(html,/<title>Plan a project \| JF22 Studios<\/title>/);
 assert.match(html,/https:\/\/josephfatoye\.netlify\.app\/plan/);
 console.log('Planner validation, summary, budget handling and route metadata passed.');

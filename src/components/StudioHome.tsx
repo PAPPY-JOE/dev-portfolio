@@ -20,6 +20,7 @@ import { StudioInteractions } from './StudioInteractions';
 import { casePath } from '../data/work';
 import { plannerHref } from '../data/planner';
 import { useWorkPageMetadata } from './useWorkPageMetadata';
+import { personalDescription } from '../data/siteBrand';
 import './studio-work.css';
 import './studio-planner.css';
 
@@ -172,7 +173,7 @@ export function StudioHome() {
     const frame = requestAnimationFrame(()=>document.getElementById(hash)?.scrollIntoView({block:"start",behavior:"instant"}));
     return()=>cancelAnimationFrame(frame);
   },[]);
-  useWorkPageMetadata();
+  useWorkPageMetadata(undefined, personalDescription, '/joseph');
   const {isAuthenticated} = useAuth();
   const { theme, switchTheme } = useStudioTheme();
   const [stripPaused, setStripPaused] = useState(false);
