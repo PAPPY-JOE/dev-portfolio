@@ -15,8 +15,8 @@ import './jf22-home.css';
 const arrow = <ArrowUpRight size={20} strokeWidth={1.6} aria-hidden="true" />;
 
 const cases = [
-  { slug: 'citicompass', name: 'CitiCompass', scope: 'Property website and staff tools', description: 'A public property site connected to the team’s listings, content and enquiries.', still: '/brand/jf22-citicompass-property.webp', cover: '/brand/jf22-citicompass-site.webp', imageAlt: 'Architectural rendering from CitiCompass’s property project' },
-  { slug: 'missions-aid-international', name: 'Missions Aid International', scope: 'Website and publishing tools', description: 'An organisation site with a publishing workflow the staff can use themselves.', still: '/brand/jf22-missions-aid.webp', cover: '/brand/jf22-missions-aid.webp', imageAlt: 'Missions Aid International’s public website' },
+  { slug: 'citicompass', name: 'CitiCompass', scope: 'Property website and staff tools', description: 'A public property site connected to the team’s listings, content and enquiries.', still: '/brand/jf22-citicompass-property.webp', screen: '/brand/jf22-citicompass-home.webp', cover: '/brand/jf22-citicompass-site.webp' },
+  { slug: 'missions-aid-international', name: 'Missions Aid International', scope: 'Website and publishing tools', description: 'An organisation site with a publishing workflow the staff can use themselves.', still: null, screen: '/brand/jf22-missions-aid.webp', cover: '/brand/jf22-missions-aid.webp' },
 ];
 
 function QuickEnquiry() {
@@ -113,12 +113,9 @@ export function JF22Home() {
       <main id="main">
         <section className="jf22-wrap jf22-hero" aria-labelledby="studio-heading">
           <div className="jf22-stage">
-            {featuredProject && <img className="jf22-stage-image" src={featuredProject.still} alt={featuredProject.imageAlt}
-              fetchPriority="high" width={1200} height={1000} />}
-            <div className="jf22-stage-shade" />
             <div className="jf22-hero-copy">
               <p className="jf22-kicker">Independent design studio in Lagos</p>
-              <h1 id="studio-heading">Brand and web design<br className="jf22-desktop-break" /> for specialist firms.</h1>
+              <h1 id="studio-heading">Brand and web<br className="jf22-desktop-break" /> design for<br className="jf22-desktop-break" /> specialist firms.</h1>
               <p>Positioning, identity and websites for people with expertise worth sharing.</p>
               <div className="jf22-hero-actions">
                 <a className="jf22-button" href="#work">Explore the work <ArrowDown size={16} aria-hidden="true" /></a>
@@ -126,16 +123,26 @@ export function JF22Home() {
               </div>
             </div>
             {featuredProject && (
-              <div className="jf22-feature-credit">
-                <Link to={`/work/${featuredProject.slug}`} aria-label={`Read the ${featuredProject.name} case study`}>
-                  <strong>{featuredProject.name}</strong><span>{featuredProject.scope}</span>
-                </Link>
-                {featured.length > 1 && <div className="jf22-feature-controls" aria-label="Featured work">
-                  <button type="button" aria-label="Previous project"
-                    onClick={() => setFeatureIndex((featureIndex - 1 + featured.length) % featured.length)}><ArrowLeft size={17} aria-hidden="true" /></button>
-                  <button type="button" aria-label="Next project"
-                    onClick={() => setFeatureIndex((featureIndex + 1) % featured.length)}><ArrowRight size={17} aria-hidden="true" /></button>
-                </div>}
+              <div className={'jf22-feature-media' + (featuredProject.still ? '' : ' jf22-feature-media-single')}>
+                {featuredProject.still && <img className="jf22-stage-backdrop" src={featuredProject.still} alt=""
+                  width={1200} height={1000} fetchPriority="high" />}
+                <div className="jf22-stage-frame">
+                  <img className="jf22-stage-image" src={featuredProject.screen} alt={`${featuredProject.name} public website`}
+                    width={1160} height={685} fetchPriority={featuredProject.still ? 'auto' : 'high'} />
+                </div>
+                <div className="jf22-feature-credit">
+                  <div aria-live="polite">
+                    <Link to={`/work/${featuredProject.slug}`} aria-label={`Read the ${featuredProject.name} case study`}>
+                      <strong>{featuredProject.name}</strong><span>{featuredProject.scope}</span>
+                    </Link>
+                  </div>
+                  {featured.length > 1 && <div className="jf22-feature-controls" aria-label="Featured work">
+                    <button type="button" aria-label="Previous project"
+                      onClick={() => setFeatureIndex((featureIndex - 1 + featured.length) % featured.length)}><ArrowLeft size={17} aria-hidden="true" /></button>
+                    <button type="button" aria-label="Next project"
+                      onClick={() => setFeatureIndex((featureIndex + 1) % featured.length)}><ArrowRight size={17} aria-hidden="true" /></button>
+                  </div>}
+                </div>
               </div>
             )}
           </div>
@@ -159,6 +166,9 @@ export function JF22Home() {
                 <div><div><span>{item.scope}</span><h3>{item.name}</h3><p>{item.description}</p></div>{arrow}</div>
               </Link>
             ))}
+          </div>
+          <div className="jf22-work-invite">
+            <p>Have a site in mind?</p><Link className="jf22-textlink" to="/plan">Tell me about it {arrow}</Link>
           </div>
         </section>
 
