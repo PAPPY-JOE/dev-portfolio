@@ -5,7 +5,7 @@ import { flushSync } from 'react-dom';
 // the actual toggle so it works at any viewport size.
 export function useStudioTheme() {
   const [theme, setTheme] = useState<'dark'|'light'>(() => { try { return localStorage.getItem('jf-portfolio-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; } });
-  useEffect(() => { try { localStorage.setItem('jf-portfolio-theme', theme); } catch {} }, [theme]);
+  useEffect(() => { try { localStorage.setItem('jf-portfolio-theme', theme); } catch { /* Keep the theme in memory if storage is unavailable. */ } }, [theme]);
   function switchTheme(button: HTMLButtonElement) {
     const next = theme === 'dark' ? 'light' : 'dark';
     const doc = document as Document & { startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> } };
@@ -24,7 +24,7 @@ export function useStudioTheme() {
     const cleanup = () => { html.classList.remove('studio-theme-transition'); ['--theme-x','--theme-y','--theme-radius'].forEach(key=>html.style.removeProperty(key)); };
     try {
       const transition = doc.startViewTransition(() => flushSync(() => setTheme(next)));
-      void transition.ready.catch(() => {});
+      void transition.ready.catch(() => { /* The finished promise still performs cleanup. */ });
       void transition.finished.then(cleanup, cleanup);
     } catch { cleanup(); setTheme(next); }
   }
@@ -74,7 +74,7 @@ export function StudioOpening({name}:{name:string}) {
   useEffect(() => {
     if (!visible) return;
     openedDuringVisit=true;
-    try {sessionStorage.setItem('jf-studio-opening','seen');} catch {}
+    try {sessionStorage.setItem('jf-studio-opening','seen');} catch { /* Fall back to openedDuringVisit. */ }
     const stop = () => setVisible(false);
     const timer=window.setTimeout(stop,1200);
     const key=(event:KeyboardEvent)=>{if(event.key==='Tab'||event.key==='Escape')stop();};
@@ -87,41 +87,33 @@ export function StudioOpening({name}:{name:string}) {
   return visible ? <div className="studio-opening" aria-hidden="true"><div className="opening-mark">{name}<span>.</span><small>DESIGN / ENGINEERING / PRODUCTS</small></div><div className="opening-rule"/></div> : null;
 }
 
-export function useStudioReveals(ref: RefObject<HTMLDivElement>, content: unknown) {
+export function useStudioReveals(ref: RefObject<HTMLElement>, path: string) {
   useEffect(() => {
-    const root=ref.current;
-    if(!root || !('IntersectionObserver' in window))return;
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    let observer:IntersectionObserver|undefined;
-    const selectors='[data-frame-reveal], [data-process-step]';
-    const reset=()=>{observer?.disconnect();observer=undefined;root.querySelectorAll(selectors).forEach(el=>el.classList.remove('is-revealing'));root.querySelector('.process-rail')?.classList.remove('is-drawn');};
-    const configure=()=>{
-      reset();
-      if(reduced.matches)return;
-      observer=new IntersectionObserver(entries=>{
-        for(const entry of entries){
-          const target=entry.target;
-          const rail=root.querySelector('.process-rail');
-          if(!entry.isIntersecting){
-            target.classList.remove('is-revealing');
-            if(target===root.querySelector('[data-process-step]'))rail?.classList.remove('is-drawn');
-          }else if(entry.intersectionRatio>=.32 && !target.contains(document.activeElement)){
-            target.classList.add('is-revealing');
-            if(target===root.querySelector('[data-process-step]'))rail?.classList.add('is-drawn');
-          }
+    const root = ref.current;
+    if (!root || !('IntersectionObserver' in window)) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduced.matches) return;
+
+    // Content is visible by default. Only animate its first approach from below.
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        const enteringFromBelow = boundingClientRect.top > window.innerHeight / 2;
+        if (enteringFromBelow && !reduced.matches && !target.contains(document.activeElement)) {
+          target.classList.add('jf-arrive');
         }
-      },{threshold:[0,.32,.6]});
-      root.querySelectorAll(selectors).forEach(el=>observer?.observe(el));
+      }
+    }, { rootMargin: '0px 0px 24px' });
+    const items = root.querySelectorAll(
+      'h2:not(.archive-card h2), .jf-feature, .jf-founder > img, .jf-process li, .archive-card, .jf-walk > .jf-demo'
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => {
+      observer.disconnect();
+      items.forEach((item) => item.classList.remove('jf-arrive'));
     };
-    const grid=root.querySelector('.engine-work');
-    const mutation=new MutationObserver(configure);
-    if(grid)mutation.observe(grid,{childList:true});
-    const focus=(event:FocusEvent)=>{if(event.target instanceof Element)event.target.closest(selectors)?.classList.remove('is-revealing');};
-    configure();
-    root.addEventListener('focusin',focus);
-    reduced.addEventListener('change',configure);
-    return()=>{reset();mutation.disconnect();reduced.removeEventListener('change',configure);root.removeEventListener('focusin',focus);};
-  },[ref,content]);
+  }, [ref, path]);
 }
 
 export function useHeadlineMotion(ref: RefObject<HTMLDivElement>) {

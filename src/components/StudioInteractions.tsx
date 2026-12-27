@@ -31,7 +31,7 @@ export function StudioInteractions({ root, blocked, contactHref = "#contact" }: 
     };
     const move = (event: PointerEvent) => {
       if (!media.matches || event.pointerType !== 'mouse' || !(event.target instanceof Element) ||
-        event.buttons || event.target.closest('input, textarea, select, label, [contenteditable], dialog, .studio-opening')) {
+        event.buttons || event.target.closest('.jf-action, input, textarea, select, label, [contenteditable], dialog, .studio-opening')) {
         clear(); return;
       }
       const art = event.target.closest<HTMLButtonElement>('[data-cursor="explore"]:not(:disabled)');

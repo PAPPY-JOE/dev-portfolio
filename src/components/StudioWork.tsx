@@ -5,7 +5,7 @@ import { useContent } from '../context/ContentContext';
 import { orderedProjects, projectKey, projectNotes } from '../data/portfolio';
 import { casePath, findPublicCase, getWorkProfile, workCategories } from '../data/work';
 import type { Project } from '../types';
-import { PageFrame } from './StudioFrame';
+import { ActionContent, PageFrame } from './StudioFrame';
 import './studio-work.css';
 
 const arrow = <ArrowUpRight size={19} strokeWidth={1.6} aria-hidden="true"/>;
@@ -63,7 +63,7 @@ export function StudioWorkCase() {
         <Link to="/work" className="textlink work-back"><ArrowLeft size={17} aria-hidden="true"/> All work</Link>
         <div className="case-intro-grid"><div><p className="eyebrow">{profile.label} / CASE STUDY</p><h1>{profile.name}<span>.</span></h1><p className="work-case-lead">{profile.headline}</p></div>
         <dl className="case-facts"><div><dt>Joseph’s role</dt><dd>{notes?.role??'Project contribution'}</dd></div><div><dt>Project status</dt><dd>{notes?.status??'Published work'}</dd></div><div><dt>Focus</dt><dd>{profile.label}</dd></div></dl></div>
-        <div className="work-case-actions">{safeLink(project.links.demo)&&<a className="pill" href={project.links.demo} target="_blank" rel="noopener noreferrer">Visit project {arrow}</a>}{safeLink(project.links.repo)&&<a className="textlink" href={project.links.repo} target="_blank" rel="noopener noreferrer">Source code {arrow}</a>}<a className="textlink" href="#case-story">Explore the story <ArrowDown size={18} aria-hidden="true"/></a></div>
+        <div className="work-case-actions">{safeLink(project.links.demo)&&<a className="jf-action lime" href={project.links.demo} target="_blank" rel="noopener noreferrer"><ActionContent>Visit project</ActionContent></a>}{safeLink(project.links.repo)&&<a className="textlink" href={project.links.repo} target="_blank" rel="noopener noreferrer">Source code {arrow}</a>}<a className="textlink" href="#case-story">Explore the story <ArrowDown size={18} aria-hidden="true"/></a></div>
       </div>
       {project.image&&<figure className={'work-case-art archive-'+profile.tone} style={{backgroundColor:profile.colour}}><img src={project.image} alt={profile.name+' interface'}/><figcaption>01 / PROJECT INTERFACE <span>{profile.name}</span></figcaption></figure>}
       <section className="wrap case-story" id="case-story"><div><p className="eyebrow">01 / THE CHALLENGE</p><h2>The brief.</h2></div><div><p className="case-story-copy">{profile.context}</p>{profile.scope&&<p className="case-scope"><span className="eyebrow">PROJECT SCOPE</span><br/>{profile.scope}</p>}</div></section>

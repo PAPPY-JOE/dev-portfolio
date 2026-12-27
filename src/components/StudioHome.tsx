@@ -6,7 +6,7 @@ import { orderedProjects, researchUrl } from '../data/portfolio';
 import { services } from '../data/studio';
 import { plannerHref } from '../data/planner';
 import { isFirebaseConfigured, submitContactMessage } from '../services/firebase';
-import { Action, PageFrame } from './StudioFrame';
+import { Action, ActionContent, PageFrame } from './StudioFrame';
 import { ProjectReel } from './ProjectReel';
 import { StudioProjects } from './StudioProjects';
 import { ExperienceTimeline } from './ExperienceTimeline';
@@ -227,13 +227,13 @@ function EnquiryForm() {
                 </p>
                 <button
                   type="button"
-                  className="pill enquiry-button"
+                  className="jf-action lime enquiry-button"
                   onClick={() => {
                     setStatus('idle');
                     setPreview(false);
                   }}
                 >
-                  Write another message <ArrowUpRight size={18} />
+                  <ActionContent>Write another message</ActionContent>
                 </button>
               </div>
             ) : (
@@ -301,8 +301,8 @@ function EnquiryForm() {
                     directly.
                   </p>
                 )}
-                <button className="pill enquiry-button" type="submit" disabled={status === 'sending'}>
-                  {status === 'sending' ? 'Sending…' : 'Send message'} <ArrowUpRight size={18} />
+                <button className="jf-action lime enquiry-button" type="submit" disabled={status === 'sending'}>
+                  <ActionContent>{status === 'sending' ? 'Sending…' : 'Send message'}</ActionContent>
                 </button>
                 {isPreview && <p className="form-note">Test mode · No message will be sent or saved.</p>}
               </form>

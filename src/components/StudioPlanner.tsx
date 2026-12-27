@@ -1,10 +1,10 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, Check, Clipboard, Compass, Lightbulb, CalendarDays, UserRound, ClipboardCheck } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Asterisk, Check, Clipboard, Compass, Lightbulb, CalendarDays, UserRound, ClipboardCheck } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { isFirebaseConfigured, submitContactMessage } from '../services/firebase';
 import { briefMessage, briefSummary, emptyBrief, plannerBudgetStates, plannerServices, plannerStages, plannerSteps, plannerTimelines, validateBriefStep, type ProjectBrief } from '../data/planner';
-import { PageFrame } from './StudioFrame';
+import { ActionContent, PageFrame } from './StudioFrame';
 import './studio-planner.css';
 
 const icons = [Compass, Lightbulb, CalendarDays, UserRound, ClipboardCheck];
@@ -93,7 +93,7 @@ export function StudioPlanner() {
           <p className="eyebrow">BRIEF COMPLETE / 05</p>
           <h2 ref={heading} tabIndex={-1}>{isPreview?'Your brief is ready.':'Good things ahead.'}</h2>
           <p role="status">{isPreview?'Test complete. No enquiry was sent or saved.':'Your project brief has been sent. I’ll read through it and be in touch using the email you provided.'}</p>
-          <button type="button" className="pill" onClick={reset}>Start another brief <ArrowRight size={18} aria-hidden="true"/></button>
+          <button type="button" className="jf-action lime" onClick={reset}><ActionContent>Start another brief</ActionContent></button>
           <Link to="/work" className="textlink">Explore our work <ArrowUpRight size={18} aria-hidden="true"/></Link>
         </div>:<form onSubmit={submit}>
           <div className="planner-step-header"><span className="planner-icon"><StepIcon size={29} strokeWidth={1.5} aria-hidden="true"/></span><div><p className="eyebrow">STEP {String(step+1).padStart(2,'0')} / 05</p><h2 ref={heading} tabIndex={-1}>{['What are we making?', 'What’s the big idea?', 'Let’s talk practicalities.', 'Who’s behind the idea?', 'Your project, at a glance.'][step]}</h2><p>{hints[step]}</p></div></div>
@@ -126,7 +126,7 @@ export function StudioPlanner() {
           </div>
           <div hidden aria-hidden="true"><label>Leave blank<input name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={event=>setHoneypot(event.target.value)}/></label></div>
           {error&&<p className="planner-error" role="alert">{error}</p>}
-          <div className="planner-actions">{step>0?<button type="button" className="planner-back" disabled={status==='sending'} onClick={()=>go(step-1)}><ArrowLeft size={18} aria-hidden="true"/> Back</button>:<Link className="planner-back" to="/#say-hello"><ArrowLeft size={18} aria-hidden="true"/> Quick enquiry</Link>}<button type="submit" className="pill" disabled={status==='sending'}>{status==='sending'?'Sending…':step===4?'Send my brief':'Continue'} <ArrowRight size={18} aria-hidden="true"/></button></div>
+          <div className="planner-actions">{step>0?<button type="button" className="planner-back" disabled={status==='sending'} onClick={()=>go(step-1)}><ArrowLeft size={18} aria-hidden="true"/> Back</button>:<Link className="planner-back" to="/#say-hello"><ArrowLeft size={18} aria-hidden="true"/> Quick enquiry</Link>}<button type="submit" className="jf-action lime" disabled={status==='sending'}><ActionContent>{status==='sending'?'Sending…':step===4?'Send my brief':'Continue'}</ActionContent></button></div>
           {isPreview&&<p className="planner-note">Test mode · No message will be sent or saved.</p>}
         </form>}
       </div>

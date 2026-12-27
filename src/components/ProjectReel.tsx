@@ -11,6 +11,8 @@ import { artwork } from '../data/studio';
 
 function ProjectFilm({ projects }: { projects: Project[] }) {
   const holder = useRef<HTMLDivElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
+  const clock = useRef<Animation | null>(null);
   const [current, setCurrent] = useState(0);
   const [running, setRunning] = useState(
     () =>
@@ -18,8 +20,11 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
       !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
   );
   const [visible, setVisible] = useState(true);
+  const [foreground, setForeground] = useState(!document.hidden);
+  const playing = running && visible && foreground && projects.length > 1;
   const index = current % projects.length;
   const project = projects[index];
+  const slideId = projects.length > 1 ? project.id : null;
   const { tone, name } = getWorkProfile(project);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
@@ -28,21 +33,37 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
     const stop = () => {
       if (motion.matches) setRunning(false);
     };
+    const visibility = () => setForeground(!document.hidden);
+    document.addEventListener('visibilitychange', visibility);
     motion.addEventListener('change', stop);
     return () => {
       observer.disconnect();
+      document.removeEventListener('visibilitychange', visibility);
       motion.removeEventListener('change', stop);
     };
   }, []);
+  // The active bar is the slide clock. Pausing keeps the remaining time,
+  // including when the reel leaves the viewport or the tab is in the background.
   useEffect(() => {
-    if (!running || !visible || projects.length < 2) return;
-    const timer = setInterval(() => {
-      if (!document.hidden) setCurrent((i) => i + 1);
-    }, 10500);
-    return () => clearInterval(timer);
-  }, [running, visible, projects.length]);
+    if (slideId === null || !progress.current) return;
+    const timer = progress.current.animate(
+      { transform: ['scaleX(0)', 'scaleX(1)'] },
+      { duration: 10500, fill: 'both' }
+    );
+    timer.pause();
+    timer.onfinish = () => setCurrent((i) => i + 1);
+    clock.current = timer;
+    return () => {
+      timer.cancel();
+      clock.current = null;
+    };
+  }, [slideId]);
+  useEffect(() => {
+    if (playing) clock.current?.play();
+    else clock.current?.pause();
+  }, [playing, slideId]);
   return (
-    <div className="jf-film" ref={holder} data-playing={running && visible}>
+    <div className="jf-film" ref={holder} data-playing={playing}>
       <ProjectLink
         key={project.id}
         onFocus={() => setRunning(false)}
@@ -61,25 +82,29 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
         )}
         {tone === 'valet' && <span className="jf-valet">Valet</span>}
       </ProjectLink>
-      <div className="jf-controls">
-        <button
-          aria-label={running ? 'Pause showcase' : 'Play showcase'}
-          onClick={() => setRunning(!running)}
-        >
-          {running ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
-        </button>
-        {projects.map((item, i) => (
+      {projects.length > 1 && (
+        <div className="jf-controls">
           <button
-            key={item.id}
-            aria-label={'Show ' + getWorkProfile(item).name}
-            aria-pressed={index === i}
-            onClick={() => {
-              setCurrent(i);
-              setRunning(false);
-            }}
-          />
-        ))}
-      </div>
+            aria-label={running ? 'Pause showcase' : 'Play showcase'}
+            onClick={() => setRunning(!running)}
+          >
+            {running ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
+          </button>
+          {projects.map((item, i) => (
+            <button
+              key={item.id}
+              aria-label={'Show ' + getWorkProfile(item).name}
+              aria-pressed={index === i}
+              onClick={() => {
+                setCurrent(i);
+                setRunning(false);
+              }}
+            >
+              {index === i && <span ref={progress} aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -97,7 +122,7 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
         <path d="M-1 -1H501 Q481 0 481 20 V77 Q481 92 466 92 H425 Q410 92 410 107 V143 Q410 155 398 155 Q386 155 386 170 V247 Q386 265 368 265 H90 Q72 265 72 247 V163 Q72 144 53 144 H19 Q0 144 -1 163Z" />
       </svg>
       <svg className="jf-cut mobile-cut" viewBox="0 0 1000 680" aria-hidden="true">
-        <path d="M-1 -1H1001V300Q1000 260 960 260H770Q730 260 730 300V368Q730 405 693 405H540Q500 405 500 445V550Q500 590 460 590H40Q0 590 -1 630Z" />
+        <path d="M-1 -1H1001V300Q1000 260 960 260H770Q730 260 730 300V368Q730 405 693 405H580Q540 405 540 445V575Q540 615 500 615H40Q0 615 -1 655Z" />
       </svg>
       <div className="jf-copy">
         <p className="jf-label">

@@ -3,7 +3,7 @@ import { ArrowUpRight, Menu, Moon, Sun, X, ArrowUp } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { useAuth } from '../context/AuthContext';
-import { useStudioHeader, useStudioTheme } from './StudioMotion';
+import { useStudioHeader, useStudioReveals, useStudioTheme } from './StudioMotion';
 import { StudioInteractions } from './StudioInteractions';
 import { useWorkPageMetadata } from './useWorkPageMetadata';
 import './studio.css';
@@ -13,22 +13,22 @@ import './j22.css';
 import { Logo } from './StudioBrand';
 import { services } from '../data/studio';
 
+export function ActionContent({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <span className="jf-liquid" aria-hidden="true" />
+      <span className="jf-action-label">{children}</span>
+      <span className="jf-action-icon">
+        <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden />
+      </span>
+    </>
+  );
+}
+
 export function Action({ to, children, lime = false }: { to: string; children: ReactNode; lime?: boolean }) {
   return (
-    <Link
-      to={to}
-      className={'jf-action' + (lime ? ' lime' : '')}
-      onPointerMove={(e) => {
-        if (e.pointerType !== 'mouse') return;
-        const box = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty('--pull', (e.clientX - box.left - box.width / 2) * 0.07 + 'px');
-      }}
-      onPointerLeave={(e) => e.currentTarget.style.removeProperty('--pull')}
-    >
-      <span>{children}</span>
-      <span>
-        <ArrowUpRight size={17} strokeWidth={2.2} aria-hidden />
-      </span>
+    <Link to={to} className={'jf-action' + (lime ? ' lime' : '')}>
+      <ActionContent>{children}</ActionContent>
     </Link>
   );
 }
@@ -183,6 +183,7 @@ export function PageFrame({
   const theme = useStudioTheme();
   const { hash, key } = useLocation();
   const anchorKey = hash ? key : null;
+  useStudioReveals(main, path);
   useWorkPageMetadata(title, description, path);
   useEffect(() => {
     const tag = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -203,6 +204,21 @@ export function PageFrame({
       <a className="skip" href="#main">
         Skip to content
       </a>
+      <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+        <defs>
+          <filter
+            id="j22-liquid"
+            x="-20%"
+            y="-60%"
+            width="150%"
+            height="220%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feGaussianBlur stdDeviation="4" />
+            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" />
+          </filter>
+        </defs>
+      </svg>
       <Header {...theme} />
       <main key={path} ref={main} id="main" tabIndex={-1}>
         {children}
