@@ -47,8 +47,9 @@
 .jf a.studio-seal { position:absolute; top:54%; left:-10.5%; width:25.5%; color:#111210; border-radius:50%; rotate:-12deg; transition:transform .44s cubic-bezier(.14,.67,.25,1.45) }
 .studio-seal>svg { width:100%; fill:currentColor; display:block; overflow:visible }
 .studio-seal text { font:700 12px DM,sans-serif; letter-spacing:.085em }
-.studio-seal ellipse { transform-box:fill-box; transform-origin:center; animation:seal-blink 6.4s 2s infinite }
-@keyframes seal-blink { 0%,4%,100% { scale:1 } 2% { scale:1 .08 } }
+/* Keep the Threshold upright while the lettering turns. */
+.studio-seal .seal-mark { transform-origin:center; rotate:12deg; transition:rotate .44s cubic-bezier(.14,.67,.25,1.45) }
+.studio-seal:is(:hover,:focus-visible) .seal-mark { rotate:-14deg }
 .studio-seal:is(:hover,:focus-visible) { transform:rotate(26deg) scale(1.09) }
 .jf-controls { margin-top:10px; gap:5px; font-size:clamp(14px,1.24cqw,19px) }
 .reel-count { font-size:.82em; letter-spacing:.04em; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--muted); margin-right:.7em }

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ArrowUpRight, ArrowRight, Check, Image, RotateCcw, Send } from 'lucide-react';
 import { casePath, getWorkProfile } from '../data/work';
 import type { Project } from '../types';
+import { StudioMascot } from './StudioBrand';
 import { Action } from './StudioFrame';
 import { artwork } from '../data/studio';
 
@@ -177,10 +178,9 @@ export function StudioProjects({ projects }: { projects: Project[] }) {
         <div className="jf-work-title">
           <p className="jf-label">Selected work</p>
           <h2>
-            Made by
-            <br />
-            <em>J22.</em>
+            Made by <span className="sr-only">J22.</span>
           </h2>
+          <StudioMascot wordmark />
           <Action to="/work">View all work</Action>
         </div>
         {featured.map(({ project, tone }) => (

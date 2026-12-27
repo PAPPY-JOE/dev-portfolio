@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type DOMAttributes, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { letterJ, two } from './studioGlyphs';
 
@@ -22,7 +22,7 @@ const rest = Array.from(threshold.matchAll(values), ([n]) => Number(n));
 const liquid = Array.from(flow.matchAll(values), ([n]) => Number(n));
 const parts = threshold.split(values);
 
-export function Logo() {
+function useFlowMark() {
   const stroke = useRef<SVGPathElement>(null);
   const amount = useRef(0);
   const frame = useRef(0);
@@ -57,30 +57,35 @@ export function Logo() {
     }
     frame.current = requestAnimationFrame(draw);
   }
+  const events: DOMAttributes<HTMLAnchorElement> = {
+    onPointerEnter(e) {
+      if (e.pointerType === 'mouse') move(1);
+    },
+    onPointerLeave(e) {
+      if (e.pointerType === 'mouse' && !e.currentTarget.matches(':focus-visible')) move(0);
+    },
+    onPointerDown(e) {
+      if (e.pointerType !== 'mouse') {
+        move(1);
+        hold.current = window.setTimeout(() => move(0), 660);
+      }
+    },
+    onFocus(e) {
+      if (e.currentTarget.matches(':focus-visible')) move(1);
+    },
+    onBlur() {
+      move(0);
+    },
+  };
+  return { mark: <path ref={stroke} d={threshold} />, events };
+}
+
+export function Logo() {
+  const { mark, events } = useFlowMark();
   return (
-    <Link
-      className="jf-logo"
-      to="/#top"
-      aria-label="J22 Studios home"
-      onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') move(1);
-      }}
-      onPointerLeave={(e) => {
-        if (e.pointerType === 'mouse' && !e.currentTarget.matches(':focus-visible')) move(0);
-      }}
-      onPointerDown={(e) => {
-        if (e.pointerType !== 'mouse') {
-          move(1);
-          hold.current = window.setTimeout(() => move(0), 660);
-        }
-      }}
-      onFocus={(e) => {
-        if (e.currentTarget.matches(':focus-visible')) move(1);
-      }}
-      onBlur={() => move(0)}
-    >
+    <Link {...events} className="jf-logo" to="/#top" aria-label="J22 Studios home">
       <svg className="j22-symbol" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
-        <path ref={stroke} d={threshold} />
+        {mark}
       </svg>
       <Monogram />
       <span aria-hidden="true">Studios</span>
@@ -88,7 +93,34 @@ export function Logo() {
   );
 }
 
-export function StudioMascot() {
+export function StudioSeal() {
+  const { mark, events } = useFlowMark();
+  return (
+    <Link {...events} className="studio-seal" to="/#services" aria-label="Explore our design services">
+      <svg viewBox="0 0 140 140" aria-hidden="true">
+        <defs>
+          <path id="seal-track" d="M70 70m-48 0a48 48 0 1 1 96 0a48 48 0 1 1 -96 0" />
+        </defs>
+        <circle cx="70" cy="70" r="68" fill="var(--lime)" />
+        <text>
+          <textPath href="#seal-track" startOffset="15" textLength="98">
+            J22 STUDIOS
+          </textPath>
+          <textPath href="#seal-track" startOffset="135" textLength="160">
+            BRAND &amp; WEB DESIGN
+          </textPath>
+        </text>
+        <StudioSpark x={109} y={37} size={10} />
+        <StudioSpark x={13} y={60} size={10} />
+        <g className="seal-mark">
+          <g transform="translate(70 70) scale(.63) translate(-60 -56)">{mark}</g>
+        </g>
+      </svg>
+    </Link>
+  );
+}
+
+export function StudioMascot({ wordmark = false }: { wordmark?: boolean }) {
   const [guides, setGuides] = useState(false);
   return (
     <button
@@ -108,7 +140,13 @@ export function StudioMascot() {
         event.currentTarget.style.removeProperty('--look-y');
       }}
     >
-      <svg viewBox="0 0 232 168" aria-hidden="true">
+      <svg viewBox={wordmark ? '-80 0 330 168' : '0 0 232 168'} aria-hidden="true">
+        {wordmark && (
+          <g fill="currentColor">
+            <path d={letterJ} transform="translate(-79 23)" />
+            <circle cx="236" cy="113" r="12" />
+          </g>
+        )}
         {guides && (
           <g stroke="currentColor" strokeWidth="1" fill="none">
             <path

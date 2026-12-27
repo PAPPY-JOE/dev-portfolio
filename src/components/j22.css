@@ -99,7 +99,9 @@ html:has(.jf) { background:#f8f8f3; scrollbar-color:#989898 transparent }
 .jf .jf-bound { --space:clamp(74px,9vw,170px) }
 /* Offset the second project beneath the heading, alongside the two landscape cards. */
 .jf .jf-work { display:grid; gap:clamp(32px,3vw,54px) min(2.25vw,38px); align-items:start; padding-block:var(--space) }
-.jf-work-title h2 { margin:.26em 0 .53em }
+.jf-work-title h2 { margin:.26em 0 0 }
+.jf-work-title .j22-twins { display:block; width:clamp(136px,15vw,220px); margin:0 0 clamp(15px,1.4vw,24px) }
+.jf-work-title .j22-twins svg { display:block }
 .jf .jf-art { aspect-ratio:1.21 }
 .jf .feature-mission .jf-art { aspect-ratio:1.25; background:linear-gradient(35deg,#154d38,#81a77d) }
 @media(min-width:761px) {
@@ -115,7 +117,7 @@ html:has(.jf) { background:#f8f8f3; scrollbar-color:#989898 transparent }
   .jf-feature:nth-child(3) { margin-top:-8vw }
 }
 .demo-title { display:flex; align-items:center; justify-content:space-between; gap:22px; margin-bottom:1.5vw }
-.jf :is(.jf-work-title,.demo-title,.jf-contact,.jf-founder) em { font-family:Lora,serif; letter-spacing:-.075em }
+.jf :is(.demo-title,.jf-contact,.jf-founder) em { font-family:Lora,serif; letter-spacing:-.075em }
 .jf .demo-title .jf-picker { margin-bottom:0 }
 @media(max-width:1000px) {
   .demo-title { flex-direction:column; align-items:start; margin-bottom:24px }
