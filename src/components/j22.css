@@ -115,7 +115,7 @@ html:has(.jf) { background:#f8f8f3; scrollbar-color:#989898 transparent }
   .jf-feature:nth-child(3) { margin-top:-8vw }
 }
 .demo-title { display:flex; align-items:center; justify-content:space-between; gap:22px; margin-bottom:1.5vw }
-.jf :is(.jf-work-title,.demo-title,.jf-contact) em { font-family:Lora,serif; letter-spacing:-.075em }
+.jf :is(.jf-work-title,.demo-title,.jf-contact,.jf-founder) em { font-family:Lora,serif; letter-spacing:-.075em }
 .jf .demo-title .jf-picker { margin-bottom:0 }
 @media(max-width:1000px) {
   .demo-title { flex-direction:column; align-items:start; margin-bottom:24px }
@@ -193,7 +193,12 @@ html:has(.jf) { background:#f8f8f3; scrollbar-color:#989898 transparent }
 .jf .jf-founder img { border-radius:var(--radius); aspect-ratio:1/1.12; object-fit:cover }
 .jf .jf-founder h1 { margin:.22em 0 .35em; font-size:clamp(54px,7vw,114px) }
 .jf-founder p:not(.jf-label) { margin-bottom:1.35em }
-.jf .founder-socials { flex-wrap:wrap }
+.jf .jf-founder :is(h1,h2) + p {
+  color:var(--ink); font-size:clamp(21px,2vw,32px); line-height:1.28; max-width:35ch;
+  letter-spacing:-.045em; margin-bottom:1em; text-wrap:pretty;
+}
+.jf .founder-actions,.jf .founder-socials { flex-wrap:wrap }
+.jf .founder-socials a:hover { text-decoration:underline; text-underline-offset:.22em }
 .founder-socials a,.foot-social { display:inline-flex; align-items:center; gap:.2em }
 .jf .jf-background { padding-bottom:5vw }
 .jf-background>p,.jf-background .jf-links { margin:1.5em 0; flex-wrap:wrap }

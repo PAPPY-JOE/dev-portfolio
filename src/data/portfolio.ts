@@ -39,7 +39,8 @@ export const projectNotes: Record<string, ProjectNotes> = {
 
 function refreshAboutBio(bio: string) {
   const previousBio = "I’m Joseph Fatoye, a mechatronics engineering graduate, independent builder and lifelong learner. I like making the complicated feel simple, whether that means a digital product, a website or an intelligent system.\n\nWhat connects my work is a curiosity about people, technology and the things we can make possible when the two meet.";
-  if (bio === previousBio || bio.startsWith('I am a Frontend Engineer with 5+ years') ||
+  const previousStudioBio = "I’m the founder of J22 Studios and a mechatronics engineer. I lead brand and website projects in Lagos. I work directly with clients to define the brief, guide design decisions and see each project through to launch.\n\nI’m interested in what happens on both sides of a website. For CitiCompass, that meant making it easy to explore a property and giving the team a way to follow up on each enquiry.";
+  if (bio === previousStudioBio || bio === previousBio || bio.startsWith('I am a Frontend Engineer with 5+ years') ||
       bio.startsWith('I’m a software engineer with a mechatronics background. I work across interfaces')) {
     return initialContent.about.bio;
   }

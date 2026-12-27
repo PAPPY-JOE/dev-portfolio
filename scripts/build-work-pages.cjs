@@ -5,7 +5,7 @@ const ts = require('typescript');
 // Reuse the same initial published content and route definitions as the app.
 require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText, filename);
 const { initialContent } = require('../src/data/initialContent.ts');
-const { shareCard } = require('../src/data/studio.ts');
+const { founderDescription, shareCard } = require('../src/data/studio.ts');
 const { orderedProjects } = require('../src/data/portfolio.ts');
 const { getWorkProfile, casePath } = require('../src/data/work.ts');
 
@@ -40,7 +40,7 @@ function writePage(route, title, description) {
 const missing = renderPage('/404', '404 – Page not found', 'Return to J22 Studios or explore our work.')
   .replace(/<noscript>.*?<\/noscript>/, '<noscript>404 – Page not found. <a href="/">Back home</a> or <a href="/work">explore our work</a>.</noscript>');
 fs.writeFileSync(path.join(dist, '404.html'), missing);
-writePage('/joseph', 'Joseph Fatoye, Founder', 'Meet Joseph Fatoye, founder of J22 Studios and a mechatronics engineer based in Lagos, Nigeria.');
+writePage('/joseph', 'Joseph Fatoye, Founder', founderDescription);
 writePage('/plan', 'Plan a project', 'Shape your idea into a project brief with Joseph Fatoye. Explore your goals, scope, timeline and budget.');
 writePage('/work', 'Selected work', 'Explore client websites, digital products and applied AI case studies by Joseph Fatoye.');
 for (const project of orderedProjects(initialContent.projects)) {

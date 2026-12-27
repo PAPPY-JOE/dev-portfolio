@@ -3,7 +3,7 @@ import { ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { orderedProjects, researchUrl } from '../data/portfolio';
-import { services } from '../data/studio';
+import { founderDescription, services } from '../data/studio';
 import { plannerHref } from '../data/planner';
 import { isFirebaseConfigured, submitContactMessage } from '../services/firebase';
 import { Action, ActionContent, PageFrame } from './StudioFrame';
@@ -68,7 +68,7 @@ function Expertise() {
 
 function Founder({ full = false }: { full?: boolean }) {
   const {
-    content: { about, social },
+    content: { about },
   } = useContent();
   return (
     <section id={full ? 'top' : 'about'} className="jf-bound jf-founder">
@@ -81,32 +81,34 @@ function Founder({ full = false }: { full?: boolean }) {
       />
       <div>
         <p className="jf-label">Founder of J22 Studios</p>
-        {full ? <h1>Joseph Fatoye.</h1> : <h2>Meet Joseph.</h2>}
-        {!full && (
-          <p>
-            I’m a mechatronics engineer. I started J22 Studios in Lagos to bring design and engineering into
-            the same conversation. I’ll be your point of contact from the first brief to launch.
-          </p>
-        )}
         {full ? (
           <>
+            <h1>
+              Joseph <em>Fatoye.</em>
+            </h1>
             {about.bio.split('\n\n').map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <div className="jf-links founder-socials">
-              <a href={social.linkedin}>
-                LinkedIn <ArrowUpRight size="1em" aria-hidden />
-              </a>
-              <a href={social.github}>
-                GitHub <ArrowUpRight size="1em" aria-hidden />
-              </a>
-              <a href="https://www.instagram.com/fatoyejoseph/">
-                Instagram <ArrowUpRight size="1em" aria-hidden />
-              </a>
+            <div className="jf-links founder-actions">
+              <Action to="/plan" lime>
+                Discuss your project
+              </Action>
+              <Link className="jf-quiet" to="/work">
+                See our work <ArrowUpRight aria-hidden />
+              </Link>
             </div>
           </>
         ) : (
-          <Action to="/joseph">More about Joseph</Action>
+          <>
+            <h2>
+              Meet <em>Joseph.</em>
+            </h2>
+            <p>
+              I lead every project at J22. From our first conversation to launch, you’ll work directly with
+              me on the decisions that shape your brand and website.
+            </p>
+            <Action to="/joseph">More about Joseph</Action>
+          </>
         )}
       </div>
     </section>
@@ -116,25 +118,27 @@ function Founder({ full = false }: { full?: boolean }) {
 export function StudioFounder() {
   const { content } = useContent();
   return (
-    <PageFrame
-      path="/joseph"
-      title="Joseph Fatoye, Founder"
-      description="Meet Joseph Fatoye, founder of J22 Studios and a mechatronics engineer based in Lagos, Nigeria."
-    >
+    <PageFrame path="/joseph" title="Joseph Fatoye, Founder" description={founderDescription}>
       <Founder full />
       <div className="jf-bound jf-background" id="research">
         <h2>Beyond the studio.</h2>
         <p>
-          My engineering work explores robotics, computer vision and applied AI. I also build independent
-          products like Valet, a wardrobe planner.
+          I’m a mechatronics engineer. My research explores robotics, computer vision and applied AI. I also
+          build products of my own, including Valet, a wardrobe planner.
         </p>
-        <div className="jf-links">
+        <div className="jf-links founder-socials">
           <a className="jf-quiet" href={researchUrl}>
             Engineering research <ArrowUpRight />
           </a>
-          <Link className="jf-quiet" to="/work">
-            Project archive <ArrowUpRight size="1em" aria-hidden />
-          </Link>
+          <a href={content.social.linkedin}>
+            LinkedIn <ArrowUpRight size="1em" aria-hidden />
+          </a>
+          <a href={content.social.github}>
+            GitHub <ArrowUpRight size="1em" aria-hidden />
+          </a>
+          <a href="https://www.instagram.com/fatoyejoseph/">
+            Instagram <ArrowUpRight size="1em" aria-hidden />
+          </a>
         </div>
         <section className="wrap studio-background">
           <details className="studio-details">
