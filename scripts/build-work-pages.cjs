@@ -13,7 +13,7 @@ const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const escapeHtml = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const origin = 'https://josephfatoye.netlify.app';
 function writePage(route, title, description) {
-  const fullTitle = escapeHtml(title + ' | JF22 Studios');
+  const fullTitle = escapeHtml(title + ' | J22 Studios');
   const desc = escapeHtml(description);
   const canonical = origin + route;
   const content = template
@@ -29,7 +29,7 @@ function writePage(route, title, description) {
   fs.mkdirSync(dir, { recursive:true });
   fs.writeFileSync(path.join(dir, 'index.html'), content);
 }
-writePage('/joseph', 'Joseph Fatoye, Founder', 'Meet Joseph Fatoye, founder of JF22 Studios and a mechatronics engineer based in Lagos, Nigeria.');
+writePage('/joseph', 'Joseph Fatoye, Founder', 'Meet Joseph Fatoye, founder of J22 Studios and a mechatronics engineer based in Lagos, Nigeria.');
 writePage('/plan', 'Plan a project', 'Shape your idea into a project brief with Joseph Fatoye. Explore your goals, scope, timeline and budget.');
 writePage('/work', 'Selected work', 'Explore client websites, digital products and applied AI case studies by Joseph Fatoye.');
 for (const project of orderedProjects(initialContent.projects)) {

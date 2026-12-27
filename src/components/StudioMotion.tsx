@@ -44,13 +44,19 @@ export function useStudioHeader(ref: RefObject<HTMLDivElement>) {
       const y = Math.max(0, window.scrollY);
       const delta = y-last;
       last=y;
-      if (y < header.offsetHeight || header.contains(document.activeElement) && document.activeElement?.matches(':focus-visible')) {show();return;}
+      header.toggleAttribute('data-compact', y > 32);
+      if (y < Math.max(220, header.offsetHeight * 2) || header.dataset.open === 'true' ||
+          header.querySelector(':focus-visible')) {
+        show();
+        return;
+      }
       if (!delta) return;
       travel = Math.sign(delta) === Math.sign(travel) ? travel+delta : delta;
       if (travel > 20) header.setAttribute('data-hidden','true');
       if (travel < -10) show();
     };
     const schedule = () => {if (!frame) frame=requestAnimationFrame(update);};
+    update();
     // Keyboard navigation always brings the controls back into view.
     header.addEventListener('focusin',show);
     window.addEventListener('scroll',schedule,{passive:true});

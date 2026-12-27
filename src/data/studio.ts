@@ -23,6 +23,6 @@ export const services = [
 
 export const artwork: Record<string, string> = {
   valet: '/brand/valet-campaign.webp',
-  citi: '/brand/jf22-citicompass-property.webp',
-  mission: '/brand/jf22-missions-aid.webp',
+  citi: '/brand/j22-citicompass-property.webp',
+  mission: '/brand/j22-missions-aid.webp',
 };

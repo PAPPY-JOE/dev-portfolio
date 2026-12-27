@@ -9,7 +9,7 @@ const { getWorkProfile, casePath, findPublicCase } = require('../src/data/work.t
 const {artwork}=require('../src/data/studio.ts');
 for (const image of Object.values(artwork)) assert(fs.existsSync('dist'+image), image);
 const founder=fs.readFileSync('dist/joseph/index.html','utf8');
-assert(founder.includes('Joseph Fatoye, Founder | JF22 Studios'));
+assert(founder.includes('Joseph Fatoye, Founder | J22 Studios'));
 assert(founder.includes('mechatronics engineer'));
 assert(!/graduate/i.test(founder));
 assert(founder.includes('https://josephfatoye.netlify.app/joseph'));

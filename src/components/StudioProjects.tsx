@@ -43,7 +43,7 @@ function Feature({ project, tone }: { project: Project; tone: Story }) {
       <div className="jf-art">
         <img src={artwork[tone]} alt="" loading="lazy" />
         {tone === 'citi' && (
-          <img className="jf-screen" src="/brand/jf22-citicompass-home.webp" loading="lazy" alt="" />
+          <img className="jf-screen" src="/brand/j22-citicompass-home.webp" loading="lazy" alt="" />
         )}
         {tone === 'valet' && <img className="jf-screen" src={project.image} loading="lazy" alt="" />}
         <div>
@@ -117,7 +117,7 @@ function DemoScreen({
     </div>
   ) : (
     <div className="jf-property">
-      <img src="/brand/jf22-citicompass-site.webp" alt="" loading="lazy" />
+      <img src="/brand/j22-citicompass-site.webp" alt="" loading="lazy" />
       {step === 1 && (
         <>
           <small>Viewing request</small>
@@ -179,7 +179,7 @@ export function StudioProjects({ projects }: { projects: Project[] }) {
           <h2>
             Made by
             <br />
-            JF22 Studios.
+            J22.
           </h2>
           <Action to="/work">View all work</Action>
         </div>

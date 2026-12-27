@@ -8,8 +8,9 @@ import { StudioInteractions } from './StudioInteractions';
 import { useWorkPageMetadata } from './useWorkPageMetadata';
 import './studio.css';
 import './studio-motion.css';
-import './jf22.css';
+import './j22.css';
 
+import { Monogram } from './StudioBrand';
 import { services } from '../data/studio';
 
 export function Action({ to, children, lime = false }: { to: string; children: ReactNode; lime?: boolean }) {
@@ -34,8 +35,8 @@ export function Action({ to, children, lime = false }: { to: string; children: R
 
 function Logo() {
   return (
-    <Link className="jf-logo" to="/#top" aria-label="JF22 Studios home">
-      <b>JF22</b>Studios<span>.</span>
+    <Link className="jf-logo" to="/#top" aria-label="J22 Studios home">
+      <Monogram /><span aria-hidden="true">Studios</span>
     </Link>
   );
 }
@@ -149,7 +150,7 @@ function Footer() {
         <div>
           <Logo />
           <p>
-            Independent brand and web design
+            Built to work. Made to feel.
             <br />
             Lagos, Nigeria
           </p>
@@ -168,7 +169,7 @@ function Footer() {
         <button onClick={() => window.scrollTo({ top: 0 })} aria-label="Back to top">
           <ArrowUp />
         </button>
-        <small>© {new Date().getFullYear()} JF22 Studios</small>
+        <small>© {new Date().getFullYear()} J22 Studios</small>
       </div>
     </footer>
   );

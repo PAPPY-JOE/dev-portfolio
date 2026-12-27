@@ -28,7 +28,8 @@ custom.projects.push({ ...custom.projects[0], id: 'other', title: 'Another proje
 const formerBio = structuredClone(current);
 formerBio.about.bio = 'I’m a Mechatronics Engineering graduate building tools in Lagos.';
 assert.equal(refreshPortfolioContent(formerBio).about.bio, 'I’m a mechatronics engineer building tools in Lagos.');
-assert.match(current.about.bio, /founder of JF22 Studios and a mechatronics engineer/);
+assert.equal(refreshPortfolioContent({...current, about:{...current.about,bio:'Founder of JF22 Studios.'}}).about.bio, 'Founder of J22 Studios.');
+assert.match(current.about.bio, /founder of J22 Studios and a mechatronics engineer/);
 const preserved = refreshPortfolioContent(custom);
 assert.equal(preserved.hero.bio, custom.hero.bio); assert.equal(preserved.hero.subtitle, custom.hero.subtitle); assert.equal(preserved.about.bio, custom.about.bio);
 assert.equal(preserved.projects.filter(project => project.title === 'Valet').length, 1); assert(!orderedProjects(preserved.projects).some(project => project.title === 'Valet'));

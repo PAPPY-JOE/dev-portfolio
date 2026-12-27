@@ -136,7 +136,7 @@ export const initialContent: SiteContent = {
     }
   ],
   "about": {
-    "bio": "I’m the founder of JF22 Studios and a mechatronics engineer. I design brands and build websites in Lagos, working directly with clients from the first sketch to launch.\n\nI’m interested in what happens on both sides of a website. For CitiCompass, that meant making it easy to explore a property and giving the team a way to follow up on each enquiry.",
+    "bio": "I’m the founder of J22 Studios and a mechatronics engineer. I design brands and build websites in Lagos, working directly with clients from the first sketch to launch.\n\nI’m interested in what happens on both sides of a website. For CitiCompass, that meant making it easy to explore a property and giving the team a way to follow up on each enquiry.",
     "profileImage": "/explorations/portraits/joseph-studio.webp",
     "education": {
       "gpa": "4.89/5.00",

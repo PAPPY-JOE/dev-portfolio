@@ -8,7 +8,7 @@ html:has(.jf) { background:white; scrollbar-color:#989898 transparent }
 .studio.jf.combined[data-theme] {
   --lime:#d0ff60; --display:DM,Arial,sans-serif; --ink:#111210; --bg:#fff;
   --panel:#f5f5f1; --muted:#5b5c58; --line:#dedfd8; --accent:#385509;
-  --surface:#f3f4f0; --radius:clamp(17px,1.8vw,32px); color-scheme:light;
+  --surface:#f3f4f0; --radius:clamp(16px,3.2vw,22px); color-scheme:light;
   font:400 clamp(15px,1.22vw,20px)/1.42 var(--body); letter-spacing:-.035em;
 }
 .studio.jf.combined[data-theme=dark] {
@@ -20,12 +20,11 @@ html:has(.jf) { background:white; scrollbar-color:#989898 transparent }
 .jf a:hover { text-decoration:none }
 .jf .jf-nav,.jf .jf-hero { width:min(94%,1760px); margin-inline:auto }
 .jf .jf-nav,.jf-nav nav,.jf-tools,.jf-logo,.jf-links,.jf-quiet,.jf-action,.jf-bio,.jf-controls,.jf-label { display:flex; align-items:center }
-.jf .jf-nav { height:clamp(85px,8.6vw,139px); justify-content:space-between; position:relative; font-size:clamp(15px,1.27vw,21px) }
+.jf .jf-nav { justify-content:space-between; position:relative; font-size:clamp(15px,1.27vw,21px) }
 .jf .studio-header-shell[data-open=true] { transform:none!important }
-.jf-logo { font-size:clamp(24px,2.36vw,44px); font-weight:700; letter-spacing:-.084em; line-height:1; width:fit-content }
-.jf-logo b { font-weight:700; margin-right:.13em; letter-spacing:-.098em }
-.jf-logo span { margin-left:.015em }
-.jf-nav nav { gap:2.5vw; position:absolute; left:50%; transform:translateX(-50%) }
+.jf-logo { font-size:clamp(24px,2.36vw,44px); font-weight:700; gap:.17em; white-space:nowrap; letter-spacing:-.065em; line-height:1; width:fit-content }
+
+.jf-nav nav { gap:min(2.5vw,48px); position:absolute; left:50%; transform:translateX(-50%) }
 .jf-nav nav a:hover,.jf-quiet:hover,.jf-footer a:hover { text-decoration:underline; text-underline-offset:.22em }
 .jf-tools { gap:clamp(10px,1.25vw,23px) }
 .jf-tools button { width:35px; height:40px; display:grid; place-items:center }
@@ -110,7 +109,7 @@ html:has(.jf) { background:white; scrollbar-color:#989898 transparent }
 }
 @media(max-width:700px){
   .jf .jf-bound,.jf .jf-hero,.jf .jf-nav { width:92% }
-  .jf .jf-nav { height:76px; font-size:clamp(12px,3.2vw,16px) }
+  .jf .jf-nav { font-size:clamp(12px,3.2vw,16px) }
   .jf-logo { font-size:clamp(19px,5.65vw,28px) }
   .jf .jf-action span:first-child { padding-inline:1em }
   .jf-tools { gap:1vw }
@@ -144,7 +143,7 @@ html:has(.jf) { background:white; scrollbar-color:#989898 transparent }
 .jf .jf-bound { --space:clamp(74px,9vw,170px) }
 .jf .jf-intro { display:grid; grid-template-columns:1fr 3.5fr; align-items:start; padding-block:var(--space) }
 .jf .jf-intro .jf-label { margin-top:.8em }
-.jf .jf-intro h2 { font-size:clamp(34px,4.35vw,76px); line-height:1.06; margin-bottom:.65em; text-wrap:pretty }
+.jf .jf-intro h2 { font-size:clamp(50px,7.2vw,122px); line-height:.99; letter-spacing:-.075em; margin-bottom:.32em }
 .jf .jf-work { display:grid; grid-template-columns:1fr 1fr; gap:3vw 2.25vw; align-items:start; padding-bottom:var(--space) }
 .jf-work-title { grid-column:2; grid-row:1; padding:4% 0 0 12% }
 .jf-work-title h2,.jf-services h2,.jf-process h2,.jf-founder h2,.jf .faq h2 { margin:.26em 0 .53em }
@@ -198,7 +197,7 @@ html:has(.jf) { background:white; scrollbar-color:#989898 transparent }
 .jf-clothes span:nth-child(2) { animation-delay:.08s }
 .jf-clothes span:nth-child(3) { animation-delay:.16s }
 .jf-services { background:#191a17; color:#fff; --accent:var(--lime) }
- .jf-services .jf-bound,.jf-founder,.jf .faq { display:grid; grid-template-columns:1fr 1.2fr; gap:6vw; padding-block:var(--space) }
+.jf-services .jf-bound,.jf-founder,.jf .faq { display:grid; grid-template-columns:1fr 1.2fr; gap:6vw; padding-block:var(--space) }
 .jf .jf-services details,.jf .jf-contact details { border-top:1px solid #fff4; scroll-margin-top:130px }
 .jf-services details:last-child { border-bottom:1px solid #fff4 }
 .jf-services summary,.jf-contact summary { display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:clamp(26px,3vw,55px); letter-spacing:-.055em; padding:.65em 0 }
@@ -259,9 +258,9 @@ html:has(.jf) { background:white; scrollbar-color:#989898 transparent }
 }
 @media(max-width:760px) {
   .jf .jf-intro,.jf .jf-work,.jf-services .jf-bound,.jf .jf-founder,.jf .faq,.jf-walk { grid-template-columns:1fr; gap:32px }
-  .jf .jf-intro .jf-label { margin-top:0 }
+  .jf .jf-intro .jf-label { margin:0 }
   .jf .jf-intro { gap:20px }
-  .jf .jf-intro h2 { font-size:8vw }
+  .jf .jf-intro h2 { font-size:13vw }
   .jf .jf-work>* { grid-area:auto; padding:0; margin:0 }
   .jf .jf-work { gap:42px }
   .jf .jf-feature:nth-child(3) { margin-top:0 }
@@ -301,4 +300,77 @@ html:has(.jf) { background:white; scrollbar-color:#989898 transparent }
   .jf-tools button { width:23px }
   .jf .jf-nav { width:94% }
   .jf .jf-tools .jf-action span:first-child { padding-inline:.8em }
+}
+
+/* Preserve the header's space while the navigation floats above the page. */
+.jf .studio-header-shell {
+  --nav-height:clamp(85px,8.6vw,139px);
+  --glass:rgb(255 255 255 / .79);
+  height:var(--nav-height);
+  pointer-events:none;
+  background:transparent;
+}
+.jf[data-theme=dark] .studio-header-shell { --glass:rgb(22 23 20 / .83) }
+.jf .jf-nav {
+  height:var(--nav-height);
+  pointer-events:auto;
+  top:0;
+  border-radius:60px;
+  transition:width .43s, padding .43s, height .43s, top .43s, background .27s, box-shadow .27s;
+}
+.jf [data-compact] .jf-nav {
+  top:12px;
+  height:clamp(66px,6.67vw,80px);
+  width:clamp(min(94%,820px),80%,1280px);
+  padding:0 clamp(18px,2.4vw,38px);
+  background:var(--bg);
+  box-shadow:inset 0 0 0 1px #92948732, 0 6px 24px #0c100b0d;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .jf [data-compact] .jf-nav {
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(22px) saturate(145%);
+    backdrop-filter:blur(22px) saturate(145%);
+  }
+}
+.jf-logo .j22-type { width:2.08em; height:auto; display:block; overflow:visible }
+.jf-logo span { max-width:4em; transition:max-width .35s, opacity .24s }
+[data-compact] .jf-logo span { opacity:0; overflow:hidden; max-width:0 }
+.jf-logo:hover { text-decoration:none!important }
+@keyframes j22-hop {
+  0%,100% { translate:0 0 }
+  46% { translate:0 -16px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .jf-logo:is(:hover,:focus-visible) path,
+  [data-compact] .jf-logo path { animation:j22-hop .46s cubic-bezier(.35,0,.35,1) }
+  .jf-logo path:nth-child(2) { animation-delay:.08s }
+  .jf-logo path:nth-child(3) { animation-delay:.16s }
+}
+.jf .jf-intro>div>p:not(.jf-label) { max-width:38ch; font-size:clamp(19px,1.9vw,31px); line-height:1.32; margin-bottom:1.6em }
+.j22-story { display:flex; flex-direction:column; gap:2.6vw; align-items:start }
+.j22-twins { width:min(82%,190px); border-radius:22px }
+.j22-twins svg { width:100%; overflow:visible }
+.j22-twin { transform-origin:40px 124px; transition:transform .32s cubic-bezier(.4,0,.2,1) }
+.j22-twins[aria-pressed=false] .twin-0 { transform:rotate(-7deg) }
+.j22-twins[aria-pressed=false] .twin-1 { transform:rotate(6deg) }
+.j22-twins[aria-pressed=false]:hover .twin-1 { transform:rotate(-4deg) translateY(-12px) }
+.j22-twins[aria-pressed=true] .j22-twin>path:nth-child(2) { fill:var(--panel); stroke-width:2 }
+.j22-pupil { transition:transform .13s ease-out }
+@media(prefers-reduced-motion:no-preference) {
+  .j22-pupil { transform:translate(var(--look-x,0),var(--look-y,0)) }
+}
+@media(max-width:850px) {
+  .jf [data-compact] nav.is-open { top:calc(100% + 7px); border-radius:22px }
+  .jf [data-compact] .jf-nav { top:8px; width:90%; height:60px; padding-inline:18px 12px }
+}
+@media(max-width:700px) {
+  .jf .studio-header-shell { --nav-height:76px }
+}
+@media(max-width:760px) {
+  .j22-story { flex-direction:row; align-items:center; justify-content:space-between }
+  .j22-twins { width:24vw }
+}
+@media(prefers-reduced-transparency:reduce) {
+  .jf [data-compact] .jf-nav { background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none }
 }

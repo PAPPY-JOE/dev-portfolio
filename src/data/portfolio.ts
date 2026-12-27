@@ -43,7 +43,7 @@ function refreshAboutBio(bio: string) {
       bio.startsWith('I’m a software engineer with a mechatronics background. I work across interfaces')) {
     return initialContent.about.bio;
   }
-  return bio.replace(/mechatronics (?:engineering )?graduate\b/gi, 'mechatronics engineer');
+  return bio.replace(/\bJF22 Studios\b/g, 'J22 Studios').replace(/mechatronics (?:engineering )?graduate\b/gi, 'mechatronics engineer');
 }
 
 const legacyHero = [

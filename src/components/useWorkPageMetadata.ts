@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 
 const origin = 'https://josephfatoye.netlify.app';
-const homeTitle = 'JF22 Studios | Brand and Web Design in Lagos';
+const homeTitle = 'J22 Studios | Brand and Web Design in Lagos';
 const homeDescription =
   'An independent brand and web design studio in Lagos, Nigeria. Founded by Joseph Fatoye. Explore our work or start a project.';
 
 export function useWorkPageMetadata(title?: string, description = homeDescription, path = '/') {
   useEffect(() => {
-    const fullTitle = title ? title + ' | JF22 Studios' : homeTitle;
+    const fullTitle = title ? title + ' | J22 Studios' : homeTitle;
     document.title = fullTitle;
     const set = (selector: string, value: string) => {
       const element = document.querySelector<HTMLMetaElement>(selector);

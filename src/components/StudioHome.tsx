@@ -10,6 +10,7 @@ import { Action, PageFrame } from './StudioFrame';
 import { ProjectReel } from './ProjectReel';
 import { StudioProjects } from './StudioProjects';
 import { ExperienceTimeline } from './ExperienceTimeline';
+import { StudioMascot } from './StudioBrand';
 import { StudioFaq } from './StudioFaq';
 
 const stages = [
@@ -80,11 +81,11 @@ function Founder({ full = false }: { full?: boolean }) {
         height="682"
       />
       <div>
-        <p className="jf-label">Founder of JF22 Studios</p>
+        <p className="jf-label">Founder of J22 Studios</p>
         {full ? <h1>Joseph Fatoye.</h1> : <h2>Meet Joseph.</h2>}
         {!full && (
           <p>
-            I’m a mechatronics engineer. I started JF22 Studios in Lagos to bring design and engineering into
+            I’m a mechatronics engineer. I started J22 Studios in Lagos to bring design and engineering into
             the same conversation. You’ll work directly with me from the first sketch to launch.
           </p>
         )}
@@ -113,7 +114,7 @@ export function StudioFounder() {
     <PageFrame
       path="/joseph"
       title="Joseph Fatoye, Founder"
-      description="Meet Joseph Fatoye, founder of JF22 Studios and a mechatronics engineer based in Lagos, Nigeria."
+      description="Meet Joseph Fatoye, founder of J22 Studios and a mechatronics engineer based in Lagos, Nigeria."
     >
       <Founder full />
       <div className="jf-bound jf-background" id="research">
@@ -320,11 +321,13 @@ export function StudioHome() {
     <PageFrame>
       <ProjectReel projects={projects} />
       <section className="jf-bound jf-intro">
-        <p className="jf-label">Who we are</p>
+        <div className="j22-story">
+          <p className="jf-label">Who we are</p>
+          <StudioMascot />
+        </div>
         <div>
-          <h2>
-            We design brands and websites that make businesses easier to understand and harder to forget.
-          </h2>
+          <h2>Built to work.<br />Made to feel.</h2>
+          <p>At J22, we design brands and websites that make businesses easier to understand and harder to forget.</p>
           <div className="jf-links">
             <Action to="/#services">Our services</Action>
             <Link className="jf-quiet" to="/joseph">

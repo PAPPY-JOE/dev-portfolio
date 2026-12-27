@@ -50,7 +50,7 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
         aria-label={'View ' + name + ' project'}
       >
         <img src={artwork[tone]} alt="" fetchPriority="high" />
-        {tone === 'citi' && <img className="jf-site" src="/brand/jf22-citicompass-home.webp" alt="" />}
+        {tone === 'citi' && <img className="jf-site" src="/brand/j22-citicompass-home.webp" alt="" />}
         {tone === 'mission' && (
           <span className="jf-missions">
             Missions Aid
@@ -100,7 +100,7 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
       </svg>
       <div className="jf-copy">
         <p className="jf-label">
-          Hey, we’re JF22 Studios <span className="jf-wave">👋</span>
+          Hey, we’re J22 Studios <span className="jf-wave">👋</span>
         </p>
         <h1>
           <span>A brand and web</span> <span>design studio</span> <span>in Lagos.</span>
@@ -115,7 +115,7 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
       <Link className="jf-bio" to="/joseph">
         <img src={content.hero.profileImage} width="54" height="54" alt="" />
         <span>
-          Meet Joseph<small>Founder of JF22 Studios</small>
+          Meet Joseph<small>Founder of J22 Studios</small>
         </span>
         <ArrowUpRight size={17} />
       </Link>
