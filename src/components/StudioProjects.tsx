@@ -175,8 +175,11 @@ export function StudioProjects({ projects }: { projects: Project[] }) {
     <>
       <section className="jf-bound jf-work" id="work">
         <div className="jf-work-title">
+          <p className="jf-label">Selected work</p>
           <h2>
-            Selected <em>work.</em>
+            Made by
+            <br />
+            <em>J22.</em>
           </h2>
           <Action to="/work">View all work</Action>
         </div>

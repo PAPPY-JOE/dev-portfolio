@@ -6,6 +6,7 @@ import { orderedProjects, projectKey, projectNotes } from '../data/portfolio';
 import { casePath, findPublicCase, getWorkProfile, workCategories } from '../data/work';
 import type { Project } from '../types';
 import { ActionContent, PageFrame } from './StudioFrame';
+import { StudioNotFound } from './StudioNotFound';
 import './studio-work.css';
 
 const arrow = <ArrowUpRight size={19} strokeWidth={1.6} aria-hidden="true"/>;
@@ -54,7 +55,15 @@ export function StudioWorkCase() {
   const location=useLocation();
   const projects=orderedProjects(content.projects);
   const project=findPublicCase(content.projects,slug);
-  if(!project) return <PageFrame title={isLoading?'Loading project':'Project unavailable'} description="Explore published work by Joseph Fatoye." path={location.pathname}><section className="wrap archive-empty"><p className="eyebrow">SELECTED WORK</p><h1>{isLoading?'Finding the project…':'This project isn’t available.'}</h1>{!isLoading&&<p>Explore the published work in the archive.</p>}<Link className="pill" to="/work"><ArrowLeft size={18} aria-hidden="true"/> All work</Link></section></PageFrame>;
+  if (!project) {
+    if (!isLoading) return <StudioNotFound project />;
+    return <PageFrame title="Loading project" path={location.pathname}>
+      <section className="wrap archive-empty">
+        <h1 role="status">Finding the project…</h1>
+        <Link className="pill" to="/work"><ArrowLeft size={18} aria-hidden="true"/> All work</Link>
+      </section>
+    </PageFrame>;
+  }
   const profile=getWorkProfile(project), notes=projectNotes[projectKey(project.title)];
   const next=projects.length>1?projects[(projects.findIndex(item=>item.id===project.id)+1)%projects.length]:undefined;
   return <PageFrame title={profile.name+' – Case study'} description={project.description} path={casePath(project)}>

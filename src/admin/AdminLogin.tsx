@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Lock, Terminal, ArrowLeft, Loader2 } from 'lucide-react';
+import { Lock, Terminal, ArrowLeft, Loader2, TriangleAlert } from 'lucide-react';
 import { isFirebaseConfigured } from '../services/firebase';
 export function AdminLogin() {
   const [email, setEmail] = useState('');
@@ -47,7 +47,7 @@ export function AdminLogin() {
           {isDemo &&
           <div className="mt-4 bg-accent-yellow/10 border border-accent-yellow/30 rounded-lg p-3 text-left">
               <p className="text-accent-yellow text-xs font-mono font-bold mb-1">
-                ⚠️ Demo Mode
+                <TriangleAlert size={14} className="inline-block" aria-hidden /> Demo Mode
               </p>
               <p className="text-terminal-muted text-xs">
                 Firebase not configured. Using local storage.

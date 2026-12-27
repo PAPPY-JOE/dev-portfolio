@@ -8,7 +8,7 @@ import type { Project } from '../types';
 import { Action } from './StudioFrame';
 
 import { artwork, services } from '../data/studio';
-import { StudioMascot } from './StudioBrand';
+import { StudioMascot, StudioSpark } from './StudioBrand';
 import './project-reel.css';
 
 function ProjectFilm({ projects }: { projects: Project[] }) {
@@ -141,10 +141,15 @@ function StudioSeal() {
         </defs>
         <circle cx="70" cy="70" r="68" fill="var(--lime)" />
         <text>
-          <textPath href="#seal-track" textLength="300">
-            J22 STUDIOS ✳ BRAND &amp; WEB DESIGN ✳{' '}
+          <textPath href="#seal-track" startOffset="15" textLength="98">
+            J22 STUDIOS
+          </textPath>
+          <textPath href="#seal-track" startOffset="135" textLength="160">
+            BRAND &amp; WEB DESIGN
           </textPath>
         </text>
+        <StudioSpark x={109} y={37} size={10} />
+        <StudioSpark x={13} y={60} size={10} />
         <g transform="rotate(-13 70 70)">
           <ellipse cx="59" cy="60" rx="5" ry="10" />
           <ellipse cx="81" cy="60" rx="5" ry="10" />
@@ -212,11 +217,7 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
       <nav className="studio-ribbon" aria-label="Design services">
         {services.map(({ id, name }) => (
           <Link key={id} to={'/' + search + '#' + id}>
-            <svg viewBox="0 0 40 40" aria-hidden>
-              {[0, 45, 90, 135].map((angle) => (
-                <path key={angle} transform={'rotate(' + angle + ' 20 20)'} d="M17 0h6v40h-6Z" />
-              ))}
-            </svg>
+            <StudioSpark />
             {name}
           </Link>
         ))}

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import './studio-faq.css';
 
 const topics: { name: string; questions: [string, ReactNode][] }[] = [
@@ -54,7 +54,7 @@ export function StudioFaq() {
       </div>
       <p className="faq-topic-count" role="status">{topic.name} · {topic.questions.length} questions</p>
       <div className="faq-list" id="faq-questions" aria-label={topic.name}>
-        {topic.questions.map(([question,answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary>{typeof answer === 'string' ? <p>{answer}</p> : answer}</details>)}
+        {topic.questions.map(([question,answer]) => <details key={question}><summary>{question}<span aria-hidden="true"><Plus size="1em" /></span></summary>{typeof answer === 'string' ? <p>{answer}</p> : answer}</details>)}
       </div>
     </div>
   </section>;

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowUpRight, Menu, Moon, Sun, X, ArrowUp, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X, ArrowUp, ChevronDown, Copyright } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { useAuth } from '../context/AuthContext';
@@ -158,7 +158,9 @@ function Footer() {
           <div>
             <Link to="/plan">Start a project</Link>
             <a href={'mailto:' + content.social.email}>{content.social.email}</a>
-            <a href="https://www.instagram.com/j22studios/">Instagram ↗</a>
+            <a className="foot-social" href="https://www.instagram.com/j22studios/">
+              Instagram <ArrowUpRight size="1em" aria-hidden />
+            </a>
           </div>
           <button
             className="foot-up"
@@ -173,7 +175,10 @@ function Footer() {
         </div>
         <FooterPlay />
         <small>
-          © {new Date().getFullYear()} J22 Studios<span>Designed in Lagos, Nigeria</span>
+          <span className="foot-credit">
+            <Copyright size="1em" aria-label="Copyright" /> {new Date().getFullYear()} J22 Studios
+          </span>
+          <span>Designed in Lagos, Nigeria</span>
         </small>
       </div>
     </footer>

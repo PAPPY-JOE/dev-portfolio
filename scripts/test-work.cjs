@@ -37,3 +37,15 @@ assert.equal(findPublicCase(projects,'missing'),undefined);
 const future={...projects[0],id:'later-id',title:'New project'};
 assert.equal(findPublicCase([...projects,future],getWorkProfile(future).slug),future);
 console.log('PASS: published case paths, unique routes, metadata and unpublished/withheld-project protection.');
+
+const missing = fs.readFileSync('dist/404.html', 'utf8');
+assert(missing.includes('<title>404 – Page not found | J22 Studios</title>'));
+assert(missing.includes('id="root"'));
+assert(missing.includes('href="/work"'));
+assert.match(missing, /<script[^>]+src="\/assets\//);
+const redirects = fs.readFileSync('dist/_redirects', 'utf8');
+assert.doesNotMatch(redirects, /^\/\*\s+\/index\.html\s+200/m);
+for (const route of ['/login', '/admin']) {
+  assert(redirects.split('\n').some(line => line.trim().split(/\s+/).join(' ') === route + ' /index.html 200'));
+}
+console.log('PASS: standalone Netlify error document and admin routes.');

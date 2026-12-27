@@ -4,6 +4,7 @@
 .foot-nav .jf-logo { font-size:clamp(23px,2.1vw,36px); margin-bottom:10px }
 .foot-nav p,.jf-footer small { color:#bdbeb8 }
 .jf-footer small { display:flex; justify-content:space-between; gap:12px; border-top:1px solid #fff3; padding-top:22px; font-size:14px }
+.foot-credit { display:inline-flex; align-items:center; gap:.24em }
 .foot-up { display:flex; align-items:center; gap:.8em }
 .foot-up svg { background:var(--lime); color:#141512; width:44px; height:44px; padding:11px; border-radius:50%; transition:translate .28s }
 .foot-up:hover svg { translate:0 -6px }
@@ -28,6 +29,7 @@
 }
 .foot-confetti { position:absolute; inset:0; pointer-events:none; overflow:visible }
 .foot-confetti span { position:absolute; top:10%; color:var(--lime); font-size:5cqw; font-weight:700; animation:foot-fall 1.9s ease-in both }
+.foot-confetti svg { width:1em; height:1em }
 .foot-confetti span:nth-child(even) { color:#ff7046 }
 .foot-confetti span:nth-child(3n) { color:#a8a1ff }
 @keyframes foot-fall { from { transform:translateY(-180%) rotate(30deg) } to { transform:translateY(600%) rotate(540deg); opacity:0 } }

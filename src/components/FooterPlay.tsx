@@ -1,5 +1,6 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { letterJ, two } from './studioGlyphs';
+import { StudioSpark } from './StudioBrand';
 import './footer-play.css';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -122,7 +123,7 @@ export function FooterPlay() {
               key={i}
               style={{ left: ((i + 0.5) * 100) / 22 + '%', animationDelay: ((i * 7) % 11) * 0.045 + 's' }}
             >
-              {i % 2 ? '✳' : '2'}
+              {i % 2 ? <StudioSpark /> : '2'}
             </span>
           ))}
         </div>

@@ -93,10 +93,16 @@ function Founder({ full = false }: { full?: boolean }) {
             {about.bio.split('\n\n').map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <div className="jf-links">
-              <a href={social.linkedin}>LinkedIn ↗</a>
-              <a href={social.github}>GitHub ↗</a>
-              <a href="https://www.instagram.com/fatoyejoseph/">Instagram ↗</a>
+            <div className="jf-links founder-socials">
+              <a href={social.linkedin}>
+                LinkedIn <ArrowUpRight size="1em" aria-hidden />
+              </a>
+              <a href={social.github}>
+                GitHub <ArrowUpRight size="1em" aria-hidden />
+              </a>
+              <a href="https://www.instagram.com/fatoyejoseph/">
+                Instagram <ArrowUpRight size="1em" aria-hidden />
+              </a>
             </div>
           </>
         ) : (
@@ -126,12 +132,17 @@ export function StudioFounder() {
           <a className="jf-quiet" href={researchUrl}>
             Engineering research <ArrowUpRight />
           </a>
-          <Link to="/work">Project archive ↗</Link>
+          <Link className="jf-quiet" to="/work">
+            Project archive <ArrowUpRight size="1em" aria-hidden />
+          </Link>
         </div>
         <section className="wrap studio-background">
           <details className="studio-details">
             <summary>
-              Education, experience &amp; technical toolkit <span aria-hidden="true">+</span>
+              Education, experience &amp; technical toolkit{' '}
+              <span aria-hidden="true">
+                <Plus size="1em" />
+              </span>
             </summary>
             <div className="academic-summary">
               <h3>{content.about.education.school}</h3>

@@ -150,3 +150,13 @@ export function StudioMascot() {
     </button>
   );
 }
+
+export function StudioSpark({ x, y, size = '1em' }: { x?: number; y?: number; size?: number | string }) {
+  return (
+    <svg x={x} y={y} width={size} height={size} viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+      {[0, 45, 90, 135].map((angle) => (
+        <path key={angle} transform={'rotate(' + angle + ' 20 20)'} d="M17 0h6v40h-6Z" />
+      ))}
+    </svg>
+  );
+}

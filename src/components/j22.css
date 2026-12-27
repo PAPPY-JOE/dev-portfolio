@@ -97,21 +97,31 @@ html:has(.jf) { background:#f8f8f3; scrollbar-color:#989898 transparent }
 
 /* Editorial sections */
 .jf .jf-bound { --space:clamp(74px,9vw,170px) }
-.jf .jf-work { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2vw; padding-block:var(--space) }
-.jf-work-title,.demo-title { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:22px; margin-bottom:1.5vw }
+/* Offset the second project beneath the heading, alongside the two landscape cards. */
+.jf .jf-work { display:grid; gap:clamp(32px,3vw,54px) min(2.25vw,38px); align-items:start; padding-block:var(--space) }
+.jf-work-title h2 { margin:.26em 0 .53em }
+.jf .jf-art { aspect-ratio:1.21 }
+.jf .feature-mission .jf-art { aspect-ratio:1.25; background:linear-gradient(35deg,#154d38,#81a77d) }
+@media(min-width:761px) {
+  .jf .jf-work { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .jf-work-title { grid-area:1/2; padding:4% 0 0 12% }
+  .jf-feature:nth-child(2) { grid-area:1/1 }
+  .jf-feature:nth-child(3) { grid-area:2/2; margin-top:max(-13vw,-216px) }
+  .jf-feature:nth-child(4) { grid-area:2/1 }
+  .jf .feature-mission .jf-art { aspect-ratio:.89 }
+}
+@media(min-width:761px) and (max-width:1000px) {
+  .jf-work-title { padding:0 0 0 4% }
+  .jf-feature:nth-child(3) { margin-top:-8vw }
+}
+.demo-title { display:flex; align-items:center; justify-content:space-between; gap:22px; margin-bottom:1.5vw }
 .jf :is(.jf-work-title,.demo-title,.jf-contact) em { font-family:Lora,serif; letter-spacing:-.075em }
-.jf .jf-art { aspect-ratio:.95 }
-.jf .feature-mission .jf-art { background:linear-gradient(35deg,#154d38,#81a77d) }
 .jf .demo-title .jf-picker { margin-bottom:0 }
 @media(max-width:1000px) {
   .demo-title { flex-direction:column; align-items:start; margin-bottom:24px }
 }
 @media(max-width:760px) {
-  .jf .jf-work { grid-template-columns:1fr; gap:32px }
-  .jf .jf-art { aspect-ratio:1.16 }
-  .jf .jf-work-title { gap:10px; flex-wrap:wrap }
-  .jf .jf-work-title h2 { font-size:clamp(30px,8vw,56px) }
-  .jf .jf-work-title .jf-action { min-height:38px; font-size:13px }
+  .jf .jf-work { grid-template-columns:1fr; gap:42px }
 }
 .jf-services h2,.jf-process h2,.jf-founder h2,.jf .faq h2 { margin:.26em 0 .53em }
 .jf .jf-feature { display:block; min-width:0 }
@@ -183,6 +193,8 @@ html:has(.jf) { background:#f8f8f3; scrollbar-color:#989898 transparent }
 .jf .jf-founder img { border-radius:var(--radius); aspect-ratio:1/1.12; object-fit:cover }
 .jf .jf-founder h1 { margin:.22em 0 .35em; font-size:clamp(54px,7vw,114px) }
 .jf-founder p:not(.jf-label) { margin-bottom:1.35em }
+.jf .founder-socials { flex-wrap:wrap }
+.founder-socials a,.foot-social { display:inline-flex; align-items:center; gap:.2em }
 .jf .jf-background { padding-bottom:5vw }
 .jf-background>p,.jf-background .jf-links { margin:1.5em 0; flex-wrap:wrap }
 .studio.jf .jf-background .wrap { width:100% }
@@ -249,7 +261,7 @@ html:has(.jf) { background:#f8f8f3; scrollbar-color:#989898 transparent }
   .jf .jf-contact details { margin-top:2em }
 }
 .jf .jf-demo .jf-swap { padding:.3em; background:none; color:var(--brand); text-decoration:underline }
-.jf #work { scroll-margin-top:clamp(98px,10vw,159px) }
+.jf #work { scroll-margin-top:12px }
 .jf .jf-contact .form-note { color:#eee }
 .jf .jf-services details { min-width:0 }
 .jf .jf-feature .jf-art { width:100% }

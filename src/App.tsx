@@ -12,6 +12,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { Loader2 } from 'lucide-react';
 import { StudioHome, StudioFounder } from './components/StudioHome';
 import { StudioWorkArchive, StudioWorkCase } from './components/StudioWork';
+import { StudioNotFound } from './components/StudioNotFound';
 import { StudioPlanner } from './components/StudioPlanner';
 function LoadingScreen() {
   return (
@@ -43,6 +44,7 @@ function AppRoutes() {
       <Route path="/work" element={<StudioWorkArchive />} />
       <Route path="/plan" element={<StudioPlanner />} />
       <Route path="/work/:slug" element={<StudioWorkCase />} />
+      <Route path="*" element={<StudioNotFound />} />
       <Route path="/login" element={<AdminLogin />} />
       <Route
         path="/admin"
