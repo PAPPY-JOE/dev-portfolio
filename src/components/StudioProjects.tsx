@@ -175,11 +175,8 @@ export function StudioProjects({ projects }: { projects: Project[] }) {
     <>
       <section className="jf-bound jf-work" id="work">
         <div className="jf-work-title">
-          <p className="jf-label">Selected work</p>
           <h2>
-            Made by
-            <br />
-            J22.
+            Selected <em>work.</em>
           </h2>
           <Action to="/work">View all work</Action>
         </div>
@@ -189,12 +186,17 @@ export function StudioProjects({ projects }: { projects: Project[] }) {
       </section>
       {current && (
         <section className="jf-bound jf-examples" aria-label="Project demonstrations">
-          <div className="jf-picker" role="group" aria-label="Choose a demo">
-            {featured.map(({ project, tone }) => (
-              <button key={tone} aria-pressed={current.tone === tone} onClick={() => setSelected(tone)}>
-                {getWorkProfile(project).name}
-              </button>
-            ))}
+          <div className="demo-title">
+            <h2>
+              Try it <em>yourself.</em>
+            </h2>
+            <div className="jf-picker" role="group" aria-label="Choose a demo">
+              {featured.map(({ project, tone }) => (
+                <button key={tone} aria-pressed={current.tone === tone} onClick={() => setSelected(tone)}>
+                  {getWorkProfile(project).name}
+                </button>
+              ))}
+            </div>
           </div>
           <Walkthrough key={current.tone} tone={current.tone} />
         </section>

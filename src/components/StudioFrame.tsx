@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowUpRight, Menu, Moon, Sun, X, ArrowUp } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X, ArrowUp, ChevronDown } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { useAuth } from '../context/AuthContext';
@@ -10,13 +10,13 @@ import './studio.css';
 import './studio-motion.css';
 import './j22.css';
 
+import { FooterPlay } from './FooterPlay';
 import { Logo } from './StudioBrand';
 import { services } from '../data/studio';
 
 export function ActionContent({ children }: { children: ReactNode }) {
   return (
     <>
-      <span className="jf-liquid" aria-hidden="true" />
       <span className="jf-action-label">{children}</span>
       <span className="jf-action-icon">
         <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden />
@@ -36,12 +36,13 @@ export function Action({ to, children, lime = false }: { to: string; children: R
 function Header({ theme, switchTheme }: ReturnType<typeof useStudioTheme>) {
   const header = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const firstLink = useRef<HTMLAnchorElement>(null);
   const dropdown = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   useStudioHeader(header);
   useEffect(() => {
-    if (open) dropdown.current?.focus({ preventScroll: true });
+    if (open) firstLink.current?.focus({ preventScroll: true });
   }, [open]);
   const close = () => {
     setExpanded(false);
@@ -78,6 +79,10 @@ function Header({ theme, switchTheme }: ReturnType<typeof useStudioTheme>) {
       <header className="jf-nav">
         <Logo />
         <nav id="jf-menu" className={open ? 'is-open' : ''} aria-label="Main navigation">
+          <Link ref={firstLink} to="/work">
+            Work
+          </Link>
+          <Link to="/joseph">Studio</Link>
           <div className="jf-drop">
             <button
               ref={dropdown}
@@ -85,7 +90,7 @@ function Header({ theme, switchTheme }: ReturnType<typeof useStudioTheme>) {
               aria-controls="jf-options"
               onClick={() => setExpanded(!expanded)}
             >
-              Services<sup aria-hidden="true">{services.length}</sup>
+              Services <ChevronDown size={15} aria-hidden />
             </button>
             <div id="jf-options" hidden={!expanded}>
               {services.map((s) => (
@@ -99,9 +104,6 @@ function Header({ theme, switchTheme }: ReturnType<typeof useStudioTheme>) {
               </Link>
             </div>
           </div>
-          <Link to="/work">Work</Link>
-          <Link to="/joseph">Studio</Link>
-          <Link to="/#faq">FAQs</Link>
           <Link to="/#contact">Contact</Link>
         </nav>
         <div className="jf-tools">
@@ -111,9 +113,7 @@ function Header({ theme, switchTheme }: ReturnType<typeof useStudioTheme>) {
           >
             {theme === 'dark' ? <Sun size={19} /> : <Moon size={18} fill="currentColor" />}
           </button>
-          <Action to="/plan" lime>
-            Start a project
-          </Action>
+          <Action to="/plan">Start a project</Action>
           <button
             ref={toggle}
             className="jf-toggle"
@@ -137,31 +137,44 @@ function Footer() {
   const { content } = useContent();
   const { isAuthenticated } = useAuth();
   return (
-    <footer className="jf-footer">
+    <footer id="footer" className="jf-footer">
       <div className="jf-bound">
-        <div>
-          <Logo />
-          <p>
-            Built to work. Made to feel.
-            <br />
-            Lagos, Nigeria
-          </p>
+        <div className="foot-nav">
+          <div>
+            <Logo />
+            <p>
+              Built to work. Made to feel.
+              <br />
+              Lagos, Nigeria
+            </p>
+          </div>
+          <div>
+            <Link to="/work">All work</Link>
+            <Link to="/#services">Services</Link>
+            <Link to="/joseph">Meet Joseph</Link>
+            <Link to="/#faq">FAQs</Link>
+            {isAuthenticated && <Link to="/admin">Admin</Link>}
+          </div>
+          <div>
+            <Link to="/plan">Start a project</Link>
+            <a href={'mailto:' + content.social.email}>{content.social.email}</a>
+            <a href="https://www.instagram.com/j22studios/">Instagram ↗</a>
+          </div>
+          <button
+            className="foot-up"
+            onClick={() => {
+              window.scrollTo({ top: 0 });
+              document.querySelector<HTMLElement>('.jf-nav .jf-logo')?.focus({ preventScroll: true });
+            }}
+            aria-label="Back to top"
+          >
+            One more lap? <ArrowUp aria-hidden />
+          </button>
         </div>
-        <div>
-          <Link to="/work">All work</Link>
-          <Link to="/#services">Services</Link>
-          <Link to="/joseph">Meet Joseph</Link>
-          {isAuthenticated && <Link to="/admin">Admin</Link>}
-        </div>
-        <div>
-          <Link to="/plan">Start a project</Link>
-          <a href={'mailto:' + content.social.email}>{content.social.email}</a>
-          <a href="https://www.instagram.com/j22studios/">Instagram ↗</a>
-        </div>
-        <button onClick={() => window.scrollTo({ top: 0 })} aria-label="Back to top">
-          <ArrowUp />
-        </button>
-        <small>© {new Date().getFullYear()} J22 Studios</small>
+        <FooterPlay />
+        <small>
+          © {new Date().getFullYear()} J22 Studios<span>Designed in Lagos, Nigeria</span>
+        </small>
       </div>
     </footer>
   );
@@ -187,7 +200,7 @@ export function PageFrame({
   useWorkPageMetadata(title, description, path);
   useEffect(() => {
     const tag = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (tag) tag.content = theme.theme === 'dark' ? '#161714' : '#ffffff';
+    if (tag) tag.content = theme.theme === 'dark' ? '#161714' : '#f8f8f3';
   }, [theme.theme]);
   useLayoutEffect(() => {
     const target = hash === '#top' ? null : document.getElementById(hash.slice(1));
@@ -204,21 +217,6 @@ export function PageFrame({
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
-        <defs>
-          <filter
-            id="j22-liquid"
-            x="-20%"
-            y="-60%"
-            width="150%"
-            height="220%"
-            colorInterpolationFilters="sRGB"
-          >
-            <feGaussianBlur stdDeviation="4" />
-            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" />
-          </filter>
-        </defs>
-      </svg>
       <Header {...theme} />
       <main key={path} ref={main} id="main" tabIndex={-1}>
         {children}

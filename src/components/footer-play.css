@@ -1,0 +1,45 @@
+.jf-footer { background:#151614; color:#fafaf7; padding:clamp(54px,6vw,108px) 0 32px; overflow:hidden; --accent:var(--lime) }
+.jf-footer .foot-nav { display:grid; grid-template-columns:1.7fr 1fr 1.5fr auto; gap:3vw; align-items:start }
+.foot-nav>div { display:grid; justify-items:start; gap:10px }
+.foot-nav .jf-logo { font-size:clamp(23px,2.1vw,36px); margin-bottom:10px }
+.foot-nav p,.jf-footer small { color:#bdbeb8 }
+.jf-footer small { display:flex; justify-content:space-between; gap:12px; border-top:1px solid #fff3; padding-top:22px; font-size:14px }
+.foot-up { display:flex; align-items:center; gap:.8em }
+.foot-up svg { background:var(--lime); color:#141512; width:44px; height:44px; padding:11px; border-radius:50%; transition:translate .28s }
+.foot-up:hover svg { translate:0 -6px }
+.foot-play {
+  width:min(92%,106vh,1120px); margin:clamp(58px,6.5vw,126px) auto clamp(40px,5vw,80px);
+  display:grid; grid-template-columns:repeat(3,1fr); gap:2%; position:relative; container-type:inline-size;
+}
+.foot-hint { position:absolute; top:12%; left:1%; font:italic 4cqw/1 Lora,serif; letter-spacing:-.08em; rotate:-9deg; pointer-events:none }
+.foot-hint svg { width:10cqw; margin:.2em 0 0 1.5em; display:block; color:var(--lime); rotate:32deg }
+.foot-glyph { width:100%; height:auto; fill:var(--lime); display:block; transform-origin:bottom; overflow:visible }
+.foot-play button {
+  border-radius:34% 34% 5% 5%; touch-action:pan-y; cursor:grab; position:relative;
+  transition:transform .58s cubic-bezier(.2,1.8,.35,1); user-select:none;
+}
+.foot-play button[data-grabbed] { cursor:grabbing; transition:none; z-index:1 }
+.foot-pupil { transition:transform .12s ease-out }
+.foot-eye { transform-box:fill-box; transform-origin:center }
+@media(prefers-reduced-motion:no-preference) {
+  .foot-pupil { transform:translate(var(--gaze-x,0), var(--gaze-y,0)) }
+  .foot-play button:is(:hover,:focus-visible) .foot-eye { animation:foot-wink .45s ease-out }
+  @keyframes foot-wink { 40% { transform:scaleY(.08) } }
+}
+.foot-confetti { position:absolute; inset:0; pointer-events:none; overflow:visible }
+.foot-confetti span { position:absolute; top:10%; color:var(--lime); font-size:5cqw; font-weight:700; animation:foot-fall 1.9s ease-in both }
+.foot-confetti span:nth-child(even) { color:#ff7046 }
+.foot-confetti span:nth-child(3n) { color:#a8a1ff }
+@keyframes foot-fall { from { transform:translateY(-180%) rotate(30deg) } to { transform:translateY(600%) rotate(540deg); opacity:0 } }
+@media(max-width:940px) {
+  .jf-footer .foot-nav { grid-template-columns:1fr 1fr; gap:32px 12px }
+  .foot-up { grid-area:1/2; justify-self:end }
+  .foot-play { width:100% }
+}
+@media(max-width:540px) {
+  .jf-footer .foot-nav { font-size:14px; grid-template-columns:1fr auto }
+  .foot-nav>div:first-child { grid-area:1/1/2/-1; padding-right:48px }
+  .jf-footer .foot-up { font-size:0; z-index:1 }
+  .jf-footer small { font-size:12px }
+}
+@media(prefers-reduced-motion:reduce) { .foot-confetti { display:none } .foot-play button { cursor:pointer } }

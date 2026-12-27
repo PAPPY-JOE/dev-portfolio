@@ -10,7 +10,6 @@ import { Action, ActionContent, PageFrame } from './StudioFrame';
 import { ProjectReel } from './ProjectReel';
 import { StudioProjects } from './StudioProjects';
 import { ExperienceTimeline } from './ExperienceTimeline';
-import { StudioMascot } from './StudioBrand';
 import { StudioFaq } from './StudioFaq';
 
 const stages = [
@@ -205,7 +204,9 @@ function EnquiryForm() {
     <section id="contact" className="jf-contact">
       <div className="jf-bound">
         <p className="jf-label">Get in touch</p>
-        <h2>Let’s work together.</h2>
+        <h2>
+          What’s on <em>your mind?</em>
+        </h2>
         <div className="jf-links">
           <Action to="/plan">Start a project</Action>
           <a className="jf-quiet" href={'mailto:' + content.social.email}>
@@ -301,7 +302,11 @@ function EnquiryForm() {
                     directly.
                   </p>
                 )}
-                <button className="jf-action lime enquiry-button" type="submit" disabled={status === 'sending'}>
+                <button
+                  className="jf-action lime enquiry-button"
+                  type="submit"
+                  disabled={status === 'sending'}
+                >
                   <ActionContent>{status === 'sending' ? 'Sending…' : 'Send message'}</ActionContent>
                 </button>
                 {isPreview && <p className="form-note">Test mode · No message will be sent or saved.</p>}
@@ -320,22 +325,6 @@ export function StudioHome() {
   return (
     <PageFrame>
       <ProjectReel projects={projects} />
-      <section className="jf-bound jf-intro">
-        <div className="j22-story">
-          <p className="jf-label">Who we are</p>
-          <StudioMascot />
-        </div>
-        <div>
-          <h2>Built to work.<br />Made to feel.</h2>
-          <p>At J22, we design brands and websites that make businesses easier to understand and harder to forget.</p>
-          <div className="jf-links">
-            <Action to="/#services">Our services</Action>
-            <Link className="jf-quiet" to="/joseph">
-              Meet the founder <ArrowUpRight />
-            </Link>
-          </div>
-        </div>
-      </section>
       <StudioProjects projects={projects} />
       <Expertise />
       <Founder />

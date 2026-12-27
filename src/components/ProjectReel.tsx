@@ -1,13 +1,15 @@
 import { ProjectLink } from './ProjectLink';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Pause, Play } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Globe2, Pause, Play } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { casePath, getWorkProfile } from '../data/work';
 import type { Project } from '../types';
 import { Action } from './StudioFrame';
 
-import { artwork } from '../data/studio';
+import { artwork, services } from '../data/studio';
+import { StudioMascot } from './StudioBrand';
+import './project-reel.css';
 
 function ProjectFilm({ projects }: { projects: Project[] }) {
   const holder = useRef<HTMLDivElement>(null);
@@ -62,6 +64,11 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
     if (playing) clock.current?.play();
     else clock.current?.pause();
   }, [playing, slideId]);
+  function step(direction: number) {
+    setRunning(false);
+    setCurrent((value) => (value + direction + projects.length) % projects.length);
+  }
+
   return (
     <div className="jf-film" ref={holder} data-playing={playing}>
       <ProjectLink
@@ -70,81 +77,150 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
         to={casePath(project)}
         className={'jf-scene scene-' + tone}
         aria-label={'View ' + name + ' project'}
+        data-cursor="explore"
       >
         <img src={artwork[tone]} alt="" fetchPriority="high" />
         {tone === 'citi' && <img className="jf-site" src="/brand/j22-citicompass-home.webp" alt="" />}
-        {tone === 'mission' && (
-          <span className="jf-missions">
-            Missions Aid
-            <br />
-            International
-          </span>
-        )}
         {tone === 'valet' && <span className="jf-valet">Valet</span>}
       </ProjectLink>
-      {projects.length > 1 && (
-        <div className="jf-controls">
-          <button
-            aria-label={running ? 'Pause showcase' : 'Play showcase'}
-            onClick={() => setRunning(!running)}
-          >
-            {running ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
-          </button>
-          {projects.map((item, i) => (
-            <button
-              key={item.id}
-              aria-label={'Show ' + getWorkProfile(item).name}
-              aria-pressed={index === i}
-              onClick={() => {
-                setCurrent(i);
-                setRunning(false);
-              }}
-            >
-              {index === i && <span ref={progress} aria-hidden="true" />}
+      <StudioSeal />
+      <div className="jf-controls">
+        <span className="reel-count">
+          {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+        </span>
+        <ProjectLink to={casePath(project)} aria-live={running ? 'off' : 'polite'}>
+          {name} <ArrowUpRight size={16} aria-hidden />
+        </ProjectLink>
+        {projects.length > 1 && (
+          <>
+            <div className="reel-progress">
+              <span ref={progress} aria-hidden="true" />
+            </div>
+            <button aria-label="Previous project" onClick={() => step(-1)}>
+              <ArrowLeft size={18} />
             </button>
-          ))}
-        </div>
-      )}
+            <button
+              aria-label={running ? 'Pause showcase' : 'Play showcase'}
+              onClick={() => setRunning(!running)}
+            >
+              {running ? <Pause size={13} fill="currentColor" /> : <Play size={13} fill="currentColor" />}
+            </button>
+            <button aria-label="Next project" onClick={() => step(1)}>
+              <ArrowRight size={18} />
+            </button>
+          </>
+        )}
+      </div>
     </div>
+  );
+}
+
+function LagosTime() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 15000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <p className="lagos-time">
+      <Globe2 aria-hidden size={18} /> Lagos, Nigeria{' '}
+      <span>
+        {now.toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit' })}{' '}
+        WAT
+      </span>
+    </p>
+  );
+}
+
+function StudioSeal() {
+  return (
+    <Link className="studio-seal" to="/#services" aria-label="Explore our design services">
+      <svg viewBox="0 0 140 140" aria-hidden="true">
+        <defs>
+          <path id="seal-track" d="M70 70m-48 0a48 48 0 1 1 96 0a48 48 0 1 1 -96 0" />
+        </defs>
+        <circle cx="70" cy="70" r="68" fill="var(--lime)" />
+        <text>
+          <textPath href="#seal-track" textLength="300">
+            J22 STUDIOS ✳ BRAND &amp; WEB DESIGN ✳{' '}
+          </textPath>
+        </text>
+        <g transform="rotate(-13 70 70)">
+          <ellipse cx="59" cy="60" rx="5" ry="10" />
+          <ellipse cx="81" cy="60" rx="5" ry="10" />
+          <path
+            d="M43 75 Q70 112 97 75"
+            stroke="currentColor"
+            strokeWidth="5.5"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </g>
+      </svg>
+    </Link>
   );
 }
 
 export function ProjectReel({ projects }: { projects: Project[] }) {
   const { content } = useContent();
+  const { search } = useLocation();
+  const concept = new URLSearchParams(search).get('concept');
   const featured = Object.keys(artwork).flatMap((tone) =>
     projects.filter((p) => getWorkProfile(p).tone === tone)
   );
+  const layout =
+    !featured.length || concept === 'poster' ? 'poster' : concept === 'cinema' ? 'cinema' : 'threshold';
   return (
-    <section className="jf-hero" id="top" aria-label="Studio introduction">
-      {featured.length > 0 && <ProjectFilm projects={featured} />}
-      {/* Both cutouts share the same coordinate system as their type, in hundredths of the stage width. */}
-      <svg className="jf-cut" viewBox="0 0 1000 285" aria-hidden="true">
-        <path d="M-1 -1H501 Q481 0 481 20 V77 Q481 92 466 92 H425 Q410 92 410 107 V143 Q410 155 398 155 Q386 155 386 170 V247 Q386 265 368 265 H90 Q72 265 72 247 V163 Q72 144 53 144 H19 Q0 144 -1 163Z" />
-      </svg>
-      <svg className="jf-cut mobile-cut" viewBox="0 0 1000 680" aria-hidden="true">
-        <path d="M-1 -1H1001V300Q1000 260 960 260H770Q730 260 730 300V368Q730 405 693 405H580Q540 405 540 445V575Q540 615 500 615H40Q0 615 -1 655Z" />
-      </svg>
-      <div className="jf-copy">
-        <p className="jf-label">
-          Hey, we’re J22 Studios <span className="jf-wave">👋</span>
-        </p>
-        <h1>
-          <span>A brand and web</span> <span>design studio</span> <span>in Lagos.</span>
-        </h1>
-        <div className="jf-links">
-          <Action to="/#work">View our work</Action>
-          <Link className="jf-quiet" to="/#about">
-            Our studio <ArrowUpRight />
-          </Link>
+    <>
+      <section className={'jf-hero hero-' + layout} id="top" aria-label="Studio introduction">
+        <div className="jf-copy">
+          <LagosTime />
+          <h1>
+            <span>Built to work.</span>{' '}
+            <span>
+              Made to{' '}
+              <em>
+                feel.
+                <svg viewBox="0 0 210 28" aria-hidden>
+                  <path
+                    d="M5 22Q86 -1 201 12 Q148 10 91 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </em>
+            </span>
+          </h1>
+          <p className="studio-deck">
+            J22 Studios is an independent design studio building brands and websites with character.
+          </p>
+          <div className="jf-links">
+            <Action to={'/' + search + '#work'} lime>
+              Explore work
+            </Action>
+            <Link className="jf-bio" to="/joseph">
+              <img src={content.hero.profileImage} width="36" height="36" alt="" />
+              Meet Joseph <ArrowUpRight size={16} aria-hidden />
+            </Link>
+          </div>
         </div>
-      </div>
-      <Link className="jf-bio" to="/joseph">
-        <img src={content.hero.profileImage} width="54" height="54" alt="" />
-        <span>
-          Meet Joseph<small>Founder of J22 Studios</small>
-        </span>
-        <ArrowUpRight size={17} />
-      </Link>
-    </section>
+        {layout === 'poster' ? <StudioMascot /> : <ProjectFilm projects={featured} />}
+      </section>
+      <nav className="studio-ribbon" aria-label="Design services">
+        {services.map(({ id, name }) => (
+          <Link key={id} to={'/' + search + '#' + id}>
+            <svg viewBox="0 0 40 40" aria-hidden>
+              {[0, 45, 90, 135].map((angle) => (
+                <path key={angle} transform={'rotate(' + angle + ' 20 20)'} d="M17 0h6v40h-6Z" />
+              ))}
+            </svg>
+            {name}
+          </Link>
+        ))}
+      </nav>
+    </>
   );
 }
