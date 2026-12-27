@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useContent } from '../context/ContentContext';
@@ -15,8 +15,8 @@ import './jf22-home.css';
 const arrow = <ArrowUpRight size={20} strokeWidth={1.6} aria-hidden="true" />;
 
 const cases = [
-  { slug: 'citicompass', name: 'CitiCompass', scope: 'Property website and staff tools', description: 'A public property site connected to the team’s listings, content and enquiries.' },
-  { slug: 'missions-aid-international', name: 'Missions Aid International', scope: 'Website and publishing tools', description: 'An organisation site with a publishing workflow the staff can use themselves.' },
+  { slug: 'citicompass', name: 'CitiCompass', scope: 'Property website and staff tools', description: 'A public property site connected to the team’s listings, content and enquiries.', still: '/brand/jf22-citicompass-property.webp', cover: '/brand/jf22-citicompass-site.webp', imageAlt: 'Architectural rendering from CitiCompass’s property project' },
+  { slug: 'missions-aid-international', name: 'Missions Aid International', scope: 'Website and publishing tools', description: 'An organisation site with a publishing workflow the staff can use themselves.', still: '/brand/jf22-missions-aid.webp', cover: '/brand/jf22-missions-aid.webp', imageAlt: 'Missions Aid International’s public website' },
 ];
 
 function QuickEnquiry() {
@@ -101,8 +101,8 @@ export function JF22Home() {
   const { content } = useContent();
   const { isAuthenticated } = useAuth();
   const featured = cases.filter(item => findPublicCase(content.projects, item.slug));
-  const citi = featured.find(item => item.slug === 'citicompass');
-  const featuredProject = citi ?? featured[0];
+  const [featureIndex, setFeatureIndex] = useState(0);
+  const featuredProject = featured[featureIndex] ?? featured[0];
   useWorkPageMetadata();
   usePageArrival();
 
@@ -111,24 +111,43 @@ export function JF22Home() {
       <a className="jf22-skip" href="#main">Skip to content</a>
       <JF22Header />
       <main id="main">
-        <section className="jf22-wrap jf22-hero">
-          <div className="jf22-hero-copy">
-            <p className="jf22-kicker">Independent design studio in Lagos</p>
-            <h1>Brand and web design <em>for specialist firms.</em></h1>
-            <p>I help consultants and specialist teams translate the work they do into a brand and website people can understand, trust and recommend.</p>
-            <div className="jf22-hero-actions">
-              <Link className="jf22-button" to="/plan">Start a project {arrow}</Link>
-              <a className="jf22-textlink" href="#work">See the work <ArrowDown size={17} aria-hidden="true" /></a>
+        <section className="jf22-wrap jf22-hero" aria-labelledby="studio-heading">
+          <div className="jf22-stage">
+            {featuredProject && <img className="jf22-stage-image" src={featuredProject.still} alt={featuredProject.imageAlt}
+              fetchPriority="high" width={1200} height={1000} />}
+            <div className="jf22-stage-shade" />
+            <div className="jf22-hero-copy">
+              <p className="jf22-kicker">Independent design studio in Lagos</p>
+              <h1 id="studio-heading">Brand and web design<br className="jf22-desktop-break" /> for specialist firms.</h1>
+              <p>Positioning, identity and websites for people with expertise worth sharing.</p>
+              <div className="jf22-hero-actions">
+                <a className="jf22-button" href="#work">Explore the work <ArrowDown size={16} aria-hidden="true" /></a>
+                <Link className="jf22-textlink" to="/joseph">Meet Joseph {arrow}</Link>
+              </div>
             </div>
+            {featuredProject && (
+              <div className="jf22-feature-credit">
+                <Link to={`/work/${featuredProject.slug}`} aria-label={`Read the ${featuredProject.name} case study`}>
+                  <strong>{featuredProject.name}</strong><span>{featuredProject.scope}</span>
+                </Link>
+                {featured.length > 1 && <div className="jf22-feature-controls" aria-label="Featured work">
+                  <button type="button" aria-label="Previous project"
+                    onClick={() => setFeatureIndex((featureIndex - 1 + featured.length) % featured.length)}><ArrowLeft size={17} aria-hidden="true" /></button>
+                  <button type="button" aria-label="Next project"
+                    onClick={() => setFeatureIndex((featureIndex + 1) % featured.length)}><ArrowRight size={17} aria-hidden="true" /></button>
+                </div>}
+              </div>
+            )}
           </div>
-          {featuredProject && (
-            <Link className="jf22-hero-feature" to={`/work/${featuredProject.slug}`} aria-label={`Read the ${featuredProject.name} case study`}>
-              <img src={citi ? '/brand/jf22-citicompass-property.webp' : '/brand/jf22-missions-aid.webp'}
-                alt={citi ? 'Architectural rendering for a CitiCompass property' : 'Missions Aid International’s public website'}
-                width={citi ? 1200 : 1080} height={citi ? 1000 : 700} fetchPriority="high" />
-              <div className="jf22-feature-credit"><div><strong>{featuredProject.name}</strong><span>{featuredProject.scope}</span></div>{arrow}</div>
-            </Link>
-          )}
+        </section>
+
+        <section className="jf22-wrap jf22-intro" aria-labelledby="introduction-heading">
+          <p className="jf22-kicker">The studio</p>
+          <div>
+            <h2 id="introduction-heading">I help specialist businesses show what they do and why it matters.</h2>
+            <p>From the first conversation to launch, you work directly with me. I’m Joseph Fatoye, a creative engineer and the founder of JF22 Studios.</p>
+            <Link className="jf22-textlink" to="/joseph">More about the studio {arrow}</Link>
+          </div>
         </section>
 
         <section className="jf22-wrap jf22-work" id="work" aria-labelledby="work-heading">
@@ -136,8 +155,7 @@ export function JF22Home() {
           <div className="jf22-projects">
             {featured.map(item => (
               <Link className="jf22-project" key={item.slug} to={`/work/${item.slug}`}>
-                <img src={item.slug === 'citicompass' ? '/brand/jf22-citicompass-site.webp' : '/brand/jf22-missions-aid.webp'}
-                  alt={`${item.name} public website`} width={1080} height={700} loading="lazy" />
+                <img src={item.cover} alt={`${item.name} public website`} width={1080} height={700} loading="lazy" />
                 <div><div><span>{item.scope}</span><h3>{item.name}</h3><p>{item.description}</p></div>{arrow}</div>
               </Link>
             ))}
@@ -146,18 +164,22 @@ export function JF22Home() {
 
         <section className="jf22-services" id="services" aria-labelledby="services-heading">
           <div className="jf22-wrap jf22-services-grid">
-            <div><h2 id="services-heading">How I can help</h2><p>For a new practice, a new service or a website you’ve outgrown.</p></div>
+            <div><p className="jf22-kicker">Services</p><h2 id="services-heading">What I can help with.</h2><p>For a new practice, a new service or a site you’ve outgrown.</p></div>
             <div className="jf22-services-list">
-              <article><h3>Brand strategy &amp; identity</h3><p>Define who you help and what makes your work worth choosing, then give it a visual identity that carries across the places clients meet you.</p></article>
-              <article><h3>Website design &amp; development</h3><p>Give prospective clients a clear path from understanding your offer to getting in touch, and give your team a site it can work with after launch.</p></article>
+              <details open><summary>Positioning <Plus size={22} aria-hidden="true" /></summary><p>Clarify who you help, why someone should choose you and how to explain the work in plain language.</p></details>
+              <details><summary>Visual identity <Plus size={22} aria-hidden="true" /></summary><p>Build an identity that carries from your website to proposals, presentations and social profiles.</p></details>
+              <details><summary>Websites <Plus size={22} aria-hidden="true" /></summary><p>Make your work easy to understand and your site easy for your team to use after launch.</p></details>
               <Link className="jf22-textlink" to={plannerHref('Brand & digital presence')}>Tell me about your project {arrow}</Link>
             </div>
           </div>
         </section>
 
         <section className="jf22-wrap jf22-about" id="about" aria-labelledby="founder-heading">
-          <div><h2 id="founder-heading">You’ll work<br />with me directly.</h2></div>
-          <div><p>I’m Joseph Fatoye, a creative engineer and the founder of JF22 Studios. I take the brand and the website through from the first conversation to launch.</p><Link className="jf22-textlink" to="/joseph">More about Joseph {arrow}</Link></div>
+          {content.hero.profileImage && <img src={content.hero.profileImage} alt="Joseph Fatoye" width={500} height={580} loading="lazy" />}
+          <div><p className="jf22-kicker">Meet the founder</p><h2 id="founder-heading">Joseph Fatoye</h2>
+            <p>I’m a creative engineer working across brand strategy, design and development. The projects I enjoy most are the ones where getting the story clear changes what we build.</p>
+            <Link className="jf22-textlink" to="/joseph">More about Joseph {arrow}</Link>
+          </div>
         </section>
         <Contact email={content.social.email} />
       </main>
