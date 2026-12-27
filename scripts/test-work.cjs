@@ -6,6 +6,13 @@ require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(f
 const { initialContent } = require('../src/data/initialContent.ts');
 const { orderedProjects } = require('../src/data/portfolio.ts');
 const { getWorkProfile, casePath, findPublicCase } = require('../src/data/work.ts');
+const {artwork}=require('../src/data/studio.ts');
+for (const image of Object.values(artwork)) assert(fs.existsSync('dist'+image), image);
+const founder=fs.readFileSync('dist/joseph/index.html','utf8');
+assert(founder.includes('Joseph Fatoye, Founder | JF22 Studios'));
+assert(founder.includes('mechatronics engineer'));
+assert(!/graduate/i.test(founder));
+assert(founder.includes('https://josephfatoye.netlify.app/joseph'));
 const projects=orderedProjects(initialContent.projects);
 assert.equal(new Set(projects.map(casePath)).size, projects.length);
 for(const project of projects) {

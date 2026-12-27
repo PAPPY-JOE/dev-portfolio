@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { isFirebaseConfigured, submitContactMessage } from '../services/firebase';
 import { briefMessage, briefSummary, emptyBrief, plannerBudgetStates, plannerServices, plannerStages, plannerSteps, plannerTimelines, validateBriefStep, type ProjectBrief } from '../data/planner';
-import { PageFrame } from './StudioWork';
+import { PageFrame } from './StudioFrame';
 import './studio-planner.css';
 
 const icons = [Compass, Lightbulb, CalendarDays, UserRound, ClipboardCheck];
@@ -75,8 +75,8 @@ export function StudioPlanner() {
     <section className="wrap planner-intro">
       <Link to="/#say-hello" className="textlink work-back"><ArrowLeft size={17} aria-hidden="true"/> Quick enquiry</Link>
       <div className="planner-intro-grid">
-        <div><p className="eyebrow">START SOMETHING / PROJECT PLANNER</p><h1>Good things<br/>start with <em>an idea.</em></h1></div>
-        <div><Asterisk size={42} strokeWidth={1.4} aria-hidden="true"/><p>Let’s get a little clearer on what you have in mind. Tell me about the idea, what matters to you and where you'd like to go.</p><span className="eyebrow">01—05 / ABOUT 3–5 MINUTES</span></div>
+        <div><p className="eyebrow">PROJECT PLANNER</p><h1>Start a project.</h1></div>
+        <div><Asterisk size={42} strokeWidth={1.4} aria-hidden="true"/><p>Tell us what you have in mind. Joseph will read your brief and get back to you directly.</p><span className="eyebrow">01—05 / ABOUT 3–5 MINUTES</span></div>
       </div>
     </section>
     <section className="wrap planner-layout" aria-label="Guided project brief" data-contact-end>
@@ -94,7 +94,7 @@ export function StudioPlanner() {
           <h2 ref={heading} tabIndex={-1}>{isPreview?'Your brief is ready.':'Good things ahead.'}</h2>
           <p role="status">{isPreview?'Test complete. No enquiry was sent or saved.':'Your project brief has been sent. I’ll read through it and be in touch using the email you provided.'}</p>
           <button type="button" className="pill" onClick={reset}>Start another brief <ArrowRight size={18} aria-hidden="true"/></button>
-          <Link to="/work" className="textlink">Explore my work <ArrowUpRight size={18} aria-hidden="true"/></Link>
+          <Link to="/work" className="textlink">Explore our work <ArrowUpRight size={18} aria-hidden="true"/></Link>
         </div>:<form onSubmit={submit}>
           <div className="planner-step-header"><span className="planner-icon"><StepIcon size={29} strokeWidth={1.5} aria-hidden="true"/></span><div><p className="eyebrow">STEP {String(step+1).padStart(2,'0')} / 05</p><h2 ref={heading} tabIndex={-1}>{['What are we making?', 'What’s the big idea?', 'Let’s talk practicalities.', 'Who’s behind the idea?', 'Your project, at a glance.'][step]}</h2><p>{hints[step]}</p></div></div>
           <div className="planner-fields" key={step}>

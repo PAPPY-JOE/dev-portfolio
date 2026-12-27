@@ -18,18 +18,22 @@ legacy.hero.bio = 'Frontend Engineer with 5+ years of experience building and ma
 legacy.hero.subtitle = 'Building accessible, pixel-perfect web experiences';
 legacy.about.bio = 'I am a Frontend Engineer with 5+ years of web development experience.';
 const source = JSON.stringify(legacy), current = refreshPortfolioContent(legacy);
-assert.equal(JSON.stringify(legacy), source); assert.equal(current.hero.title, 'Software Engineer'); assert.equal(current.hero.location, 'Lagos, Nigeria');
+assert.equal(JSON.stringify(legacy), source); assert.equal(current.hero.title, initialContent.hero.title); assert.equal(current.hero.location, initialContent.hero.location);
 assert.equal(current.projects.filter(project => project.title === 'Valet').length, 1); assert.equal(current.experience.filter(job => job.company === 'Valet').length, 1);
 assert.deepEqual(refreshPortfolioContent(current), current);
 assert.equal(current.projects.find(project => project.title.startsWith('CitiCompass')).image, legacy.projects.find(project => project.title.startsWith('CitiCompass')).image);
 const custom = structuredClone(current); custom.hero.bio = 'My new introduction.'; custom.hero.subtitle = 'A new headline'; custom.about.bio = 'My own summary.';
 custom.projects.find(project => project.title === 'Valet').published = false;
 custom.projects.push({ ...custom.projects[0], id: 'other', title: 'Another project', published: true });
+const formerBio = structuredClone(current);
+formerBio.about.bio = 'I’m a Mechatronics Engineering graduate building tools in Lagos.';
+assert.equal(refreshPortfolioContent(formerBio).about.bio, 'I’m a mechatronics engineer building tools in Lagos.');
+assert.match(current.about.bio, /founder of JF22 Studios and a mechatronics engineer/);
 const preserved = refreshPortfolioContent(custom);
 assert.equal(preserved.hero.bio, custom.hero.bio); assert.equal(preserved.hero.subtitle, custom.hero.subtitle); assert.equal(preserved.about.bio, custom.about.bio);
 assert.equal(preserved.projects.filter(project => project.title === 'Valet').length, 1); assert(!orderedProjects(preserved.projects).some(project => project.title === 'Valet'));
 assert(orderedProjects(preserved.projects).some(project => project.title === 'Another project'));
-const orderBefore = current.projects.map(project => project.id); assert.equal(orderedProjects(current.projects)[0].title, 'Valet'); assert(orderedProjects(current.projects)[1].title.startsWith('CitiCompass')); assert.equal(orderedProjects(current.projects).at(-1).title, 'Bxpense'); assert.deepEqual(current.projects.map(project => project.id), orderBefore);
+const orderBefore = current.projects.map(project => project.id); assert.deepEqual(orderedProjects(current.projects).slice(0,3).map(project=>project.title), ['CitiCompass Developments Platform', 'Missions Aid International', 'Valet']); assert.equal(orderedProjects(current.projects).at(-1).title, 'Bxpense'); assert.deepEqual(current.projects.map(project => project.id), orderBefore);
 console.log('PASS: old CMS compatibility, immutable source data, idempotent highlights, custom copy, unpublished choices and project order');
 function component(file, mocks) {
   const full = path.resolve(file), local = Module.createRequire(full), mod = { exports: {} };

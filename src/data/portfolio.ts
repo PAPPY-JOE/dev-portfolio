@@ -37,6 +37,15 @@ export const projectNotes: Record<string, ProjectNotes> = {
   },
 };
 
+function refreshAboutBio(bio: string) {
+  const previousBio = "I’m Joseph Fatoye, a mechatronics engineering graduate, independent builder and lifelong learner. I like making the complicated feel simple, whether that means a digital product, a website or an intelligent system.\n\nWhat connects my work is a curiosity about people, technology and the things we can make possible when the two meet.";
+  if (bio === previousBio || bio.startsWith('I am a Frontend Engineer with 5+ years') ||
+      bio.startsWith('I’m a software engineer with a mechatronics background. I work across interfaces')) {
+    return initialContent.about.bio;
+  }
+  return bio.replace(/mechatronics (?:engineering )?graduate\b/gi, 'mechatronics engineer');
+}
+
 const legacyHero = [
   'I build web products that make complex workflows easier to use, from public websites to the systems behind them. My work spans React, TypeScript and full-stack application development.',
   'Frontend Engineer with 5+ years of experience building and maintaining production React applications, including SaaS-style platforms and internal admin dashboards.',
@@ -95,7 +104,7 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
     about: {
       ...saved.about,
       profileImage: !saved.about.profileImage || saved.about.profileImage === 'https://res.cloudinary.com/dkjucbdpq/image/upload/v1770026629/yxpig1jdzzd6baa5gkbx.jpg' ? initialContent.about.profileImage : saved.about.profileImage,
-      bio: (saved.about.bio.startsWith('I am a Frontend Engineer with 5+ years') || saved.about.bio.startsWith('I’m a software engineer with a mechatronics background. I work across interfaces')) ? initialContent.about.bio : saved.about.bio,
+      bio: refreshAboutBio(saved.about.bio),
     },
     projects: hasValet || !valet ? projects : [valet, ...projects],
     experience: !founderRole || experience.some(job => projectKey(job.company) === 'valet') ? experience : [founderRole, ...experience],

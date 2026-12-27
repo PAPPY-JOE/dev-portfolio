@@ -1,8 +1,8 @@
 export const plannerServices = [
-  { title: 'Brand & digital presence', description: 'Identity, websites, creative direction and a stronger online presence.' },
-  { title: 'Digital products', description: 'Web applications, platforms, experiences and tools.' },
-  { title: 'AI & automation', description: 'Smarter workflows, integrations and useful AI features.' },
-  { title: 'Engineering & research', description: 'Robotics, perception, technical exploration and prototypes.' },
+  { title: 'Brand strategy', description: 'Positioning, messaging and creative direction.' },
+  { title: 'Visual identity', description: 'Logo, typography, colour and brand guidelines.' },
+  { title: 'Web design', description: 'Site planning, UX, interface design and prototyping.' },
+  { title: 'Development', description: 'Websites, content management, web apps and integrations.' },
   { title: 'Something else / not sure yet', description: 'Let’s work out where to begin together.' },
 ] as const;
 
@@ -28,8 +28,15 @@ export function plannerHref(service?: string) {
   return service && plannerServices.some(item => item.title === service) ? '/plan?' + new URLSearchParams({service}).toString() : '/plan';
 }
 
+// Bookmarks from the previous portfolio still open a relevant brief.
+const previousServices: Record<string,string> = {
+  'Brand & digital presence': 'Brand strategy',
+  'Digital products': 'Development',
+  'AI & automation': 'Development',
+  'Engineering & research': 'Something else / not sure yet',
+};
 export const emptyBrief = (service?: string | null): ProjectBrief => ({
-  services: service && plannerServices.some(item => item.title === service) ? [service] : [], stage: '', organisation: '', goal: '', audience: '', reference: '',
+  services: service && plannerServices.some(item => item.title === service) ? [service] : service && Object.prototype.hasOwnProperty.call(previousServices,service) ? [previousServices[service]] : [], stage: '', organisation: '', goal: '', audience: '', reference: '',
   timeline: '', budgetState: '', budget: '', name: '', email: '',
 });
 

@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom';
 // Shared by the homepage and every public subpage. The animation origin is
 // the actual toggle so it works at any viewport size.
 export function useStudioTheme() {
-  const [theme, setTheme] = useState<'dark'|'light'>(() => { try { return localStorage.getItem('jf-portfolio-theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; } });
+  const [theme, setTheme] = useState<'dark'|'light'>(() => { try { return localStorage.getItem('jf-portfolio-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; } });
   useEffect(() => { try { localStorage.setItem('jf-portfolio-theme', theme); } catch {} }, [theme]);
   function switchTheme(button: HTMLButtonElement) {
     const next = theme === 'dark' ? 'light' : 'dark';
