@@ -10,7 +10,7 @@ import { AdminDashboard } from './admin/AdminDashboard';
 import { ContentProvider } from './context/ContentContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Loader2 } from 'lucide-react';
-import { StudioHome } from './components/StudioHome';
+import { JF22Founder, JF22Home } from './components/JF22Home';
 import { StudioWorkArchive, StudioWorkCase } from './components/StudioWork';
 import { StudioPlanner } from './components/StudioPlanner';
 function LoadingScreen() {
@@ -38,7 +38,8 @@ function ProtectedRoute({ children }: {children: React.ReactNode;}) {
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<StudioHome />} />
+      <Route path="/" element={<JF22Home />} />
+      <Route path="/joseph" element={<JF22Founder />} />
       <Route path="/work" element={<StudioWorkArchive />} />
       <Route path="/plan" element={<StudioPlanner />} />
       <Route path="/work/:slug" element={<StudioWorkCase />} />
