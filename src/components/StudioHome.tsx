@@ -86,7 +86,7 @@ function Founder({ full = false }: { full?: boolean }) {
         {!full && (
           <p>
             I’m a mechatronics engineer. I started J22 Studios in Lagos to bring design and engineering into
-            the same conversation. You’ll work directly with me from the first sketch to launch.
+            the same conversation. I’ll be your point of contact from the first brief to launch.
           </p>
         )}
         {full ? (

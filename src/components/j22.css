@@ -337,15 +337,11 @@ html:has(.jf) { background:white; scrollbar-color:#989898 transparent }
 .jf-logo span { max-width:4em; transition:max-width .35s, opacity .24s }
 [data-compact] .jf-logo span { opacity:0; overflow:hidden; max-width:0 }
 .jf-logo:hover { text-decoration:none!important }
-@keyframes j22-hop {
-  0%,100% { translate:0 0 }
-  46% { translate:0 -16px }
-}
-@media(prefers-reduced-motion:no-preference) {
-  .jf-logo:is(:hover,:focus-visible) path,
-  [data-compact] .jf-logo path { animation:j22-hop .46s cubic-bezier(.35,0,.35,1) }
-  .jf-logo path:nth-child(2) { animation-delay:.08s }
-  .jf-logo path:nth-child(3) { animation-delay:.16s }
+.jf-logo .j22-symbol { width:1.42em; height:auto; margin-right:.09em }
+.jf-footer .j22-symbol,.jf[data-theme=dark] .j22-symbol { color:var(--lime) }
+@media(max-width:500px) {
+  .jf-nav .jf-logo { font-size:5.1vw }
+  .jf-nav .jf-logo .j22-symbol { width:1.6em }
 }
 .jf .jf-intro>div>p:not(.jf-label) { max-width:38ch; font-size:clamp(19px,1.9vw,31px); line-height:1.32; margin-bottom:1.6em }
 .j22-story { display:flex; flex-direction:column; gap:2.6vw; align-items:start }
@@ -373,4 +369,29 @@ html:has(.jf) { background:white; scrollbar-color:#989898 transparent }
 }
 @media(prefers-reduced-transparency:reduce) {
   .jf [data-compact] .jf-nav { background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none }
+}
+
+/* The snapshots share a paint edge. Navigate immediately, then uncover the new page. */
+html.j22-opening-project .jf main { animation:none }
+html.j22-opening-project::view-transition-image-pair(root) { background:#d0ff60 }
+html.j22-opening-project::view-transition-old(root),
+html.j22-opening-project::view-transition-new(root) {
+  mix-blend-mode:normal;
+  mask-image:url('/brand/flow-edge.svg');
+  mask-size:100% 250%;
+  mask-repeat:no-repeat;
+  animation:j22-pour .36s ease-in-out .36s both;
+}
+html.j22-opening-project::view-transition-old(root) {
+  mask-image:linear-gradient(black,black),url('/brand/flow-edge.svg');
+  mask-composite:subtract;
+  animation-delay:0s;
+}
+@keyframes j22-pour {
+  from { mask-position:0 100% }
+  to { mask-position:0 0 }
+}
+@media(prefers-reduced-motion:reduce) {
+  html.j22-opening-project::view-transition-old(root),
+  html.j22-opening-project::view-transition-new(root) { mask:none; animation:none }
 }

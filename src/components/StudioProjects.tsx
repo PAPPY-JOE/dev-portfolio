@@ -1,6 +1,6 @@
+import { ProjectLink } from './ProjectLink';
 import { useState } from 'react';
 import { ArrowUpRight, ArrowRight, Check, Image, RotateCcw, Send } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { casePath, getWorkProfile } from '../data/work';
 import type { Project } from '../types';
 import { Action } from './StudioFrame';
@@ -39,7 +39,7 @@ const storyKeys = Object.keys(stories) as Story[];
 function Feature({ project, tone }: { project: Project; tone: Story }) {
   const { name } = getWorkProfile(project);
   return (
-    <Link to={casePath(project)} className={'jf-feature feature-' + tone} data-cursor="explore">
+    <ProjectLink to={casePath(project)} className={'jf-feature feature-' + tone} data-cursor="explore">
       <div className="jf-art">
         <img src={artwork[tone]} alt="" loading="lazy" />
         {tone === 'citi' && (
@@ -59,7 +59,7 @@ function Feature({ project, tone }: { project: Project; tone: Story }) {
         </div>
         <ArrowUpRight />
       </div>
-    </Link>
+    </ProjectLink>
   );
 }
 

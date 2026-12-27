@@ -10,7 +10,7 @@ import './studio.css';
 import './studio-motion.css';
 import './j22.css';
 
-import { Monogram } from './StudioBrand';
+import { Logo } from './StudioBrand';
 import { services } from '../data/studio';
 
 export function Action({ to, children, lime = false }: { to: string; children: ReactNode; lime?: boolean }) {
@@ -29,14 +29,6 @@ export function Action({ to, children, lime = false }: { to: string; children: R
       <span>
         <ArrowUpRight size={17} strokeWidth={2.2} aria-hidden />
       </span>
-    </Link>
-  );
-}
-
-function Logo() {
-  return (
-    <Link className="jf-logo" to="/#top" aria-label="J22 Studios home">
-      <Monogram /><span aria-hidden="true">Studios</span>
     </Link>
   );
 }
@@ -164,7 +156,7 @@ function Footer() {
         <div>
           <Link to="/plan">Start a project</Link>
           <a href={'mailto:' + content.social.email}>{content.social.email}</a>
-          <a href="https://www.instagram.com/jf22studios/">Instagram ↗</a>
+          <a href="https://www.instagram.com/j22studios/">Instagram ↗</a>
         </div>
         <button onClick={() => window.scrollTo({ top: 0 })} aria-label="Back to top">
           <ArrowUp />

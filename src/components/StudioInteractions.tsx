@@ -117,7 +117,7 @@ export function StudioInteractions({ root, blocked, contactHref = "#contact" }: 
         <defs><path id={circleId} d="M 56,56 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0"/></defs>
         <text><textPath href={'#'+circleId} textLength="249">BUILT TO WORK • MADE TO FEEL •  </textPath></text>
       </svg>
-      <span className="contact-orbit-core" aria-hidden="true"><svg width="28" height="28" viewBox="-2 -3 102 108" fill="currentColor"><path d="M6 36C6 15 21 3 44 3H91V55C91 83 73 99 45 99C22 99 6 85 6 66L50 37V61L32 73Q37 78 46 78C59 78 67 70 67 55V25H44Q31 25 31 36Z"/></svg><ArrowUpRight size={24} strokeWidth={1.8}/></span>
+      <span className="contact-orbit-core" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 120 120" fill="currentColor"><path d="M15 102V54A45 45 0 1 1 105 54V102L74 86V35L46 51V86Z"/></svg><ArrowUpRight size={24} strokeWidth={1.8}/></span>
     </a>
   </>;
 }

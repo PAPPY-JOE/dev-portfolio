@@ -1,3 +1,4 @@
+import { ProjectLink } from './ProjectLink';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -42,7 +43,7 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
   }, [running, visible, projects.length]);
   return (
     <div className="jf-film" ref={holder} data-playing={running && visible}>
-      <Link
+      <ProjectLink
         key={project.id}
         onFocus={() => setRunning(false)}
         to={casePath(project)}
@@ -59,7 +60,7 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
           </span>
         )}
         {tone === 'valet' && <span className="jf-valet">Valet</span>}
-      </Link>
+      </ProjectLink>
       <div className="jf-controls">
         <button
           aria-label={running ? 'Pause showcase' : 'Play showcase'}

@@ -1,3 +1,4 @@
+import { ProjectLink } from './ProjectLink';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Asterisk } from 'lucide-react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
@@ -13,11 +14,11 @@ const safeLink = (url: string) => /^https?:\/\//i.test(url);
 function WorkCard({ project, index }: {project:Project;index:number}) {
   const profile=getWorkProfile(project), notes=projectNotes[projectKey(project.title)];
   return <article className="archive-card">
-    <Link className={'archive-art showcase-art-button archive-'+profile.tone} to={casePath(project)} style={{backgroundColor:profile.colour}} data-cursor="explore" aria-label={'Explore '+profile.name+' case study'}>
+    <ProjectLink className={'archive-art showcase-art-button archive-'+profile.tone} to={casePath(project)} style={{backgroundColor:profile.colour}} data-cursor="explore" aria-label={'Explore '+profile.name+' case study'}>
       {project.image ? <img src={project.image} alt={profile.name+' interface'} loading={index<2?'eager':'lazy'}/> : <span className="archive-art-placeholder">{profile.name}<span>.</span></span>}
       <span className="archive-art-index">{String(index+1).padStart(2,'0')} / CASE STUDY</span>
-    </Link>
-    <div className="archive-card-copy"><p className="eyebrow">{profile.label}{notes?.status && ' / '+notes.status}</p><Link to={casePath(project)} className="archive-card-title"><h2>{profile.name}</h2><ArrowUpRight size={25} strokeWidth={1.5} aria-hidden="true"/></Link><p>{project.description}</p></div>
+    </ProjectLink>
+    <div className="archive-card-copy"><p className="eyebrow">{profile.label}{notes?.status && ' / '+notes.status}</p><ProjectLink to={casePath(project)} className="archive-card-title"><h2>{profile.name}</h2><ArrowUpRight size={25} strokeWidth={1.5} aria-hidden="true"/></ProjectLink><p>{project.description}</p></div>
   </article>;
 }
 
@@ -70,7 +71,7 @@ export function StudioWorkCase() {
       {profile.flow.length>0&&<section className="wrap case-flow"><div className="case-section-heading"><div><p className="eyebrow">03 / HOW IT FITS TOGETHER</p><h2>{profile.flowTitle}</h2></div><p>A simplified view of the project’s interaction or system flow.</p></div><ol className="case-flow-grid">{profile.flow.map((step,index)=><li key={step.title}><span className="eyebrow">STEP {String(index+1).padStart(2,'0')}</span><strong>{step.title}<span>.</span></strong><p>{step.description}</p>{index<profile.flow.length-1&&<ArrowRight className="flow-arrow" size={24} aria-hidden="true"/>}</li>)}</ol></section>}
       <section className="wrap case-story case-results"><div><p className="eyebrow">04 / THE OUTCOME</p><h2>The result.</h2></div><div><p className="case-story-copy">{profile.result||project.fullDescription}</p><p className="eyebrow case-stack-label">TOOLS & TECHNOLOGY</p><div className="service-tags">{project.tech.map(tech=><span key={tech}>{tech}</span>)}</div></div></section>
     </article>
-    {next&&<div className="next-case"><Link className="wrap next-case-link" to={casePath(next)}><div><p className="eyebrow">UP NEXT / CONTINUE EXPLORING</p><h2>{getWorkProfile(next).name}<span>.</span></h2><p>{next.description}</p></div><ArrowUpRight size={48} strokeWidth={1.3} aria-hidden="true"/></Link></div>}
+    {next&&<div className="next-case"><ProjectLink className="wrap next-case-link" to={casePath(next)}><div><p className="eyebrow">UP NEXT / CONTINUE EXPLORING</p><h2>{getWorkProfile(next).name}<span>.</span></h2><p>{next.description}</p></div><ArrowUpRight size={48} strokeWidth={1.3} aria-hidden="true"/></ProjectLink></div>}
     <WorkContact/>
   </PageFrame>;
 }

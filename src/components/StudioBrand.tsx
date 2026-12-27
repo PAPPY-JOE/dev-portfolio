@@ -1,15 +1,92 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const two =
   'M0 36C0 13 16 -2 40 -2C65 -2 79 11 79 31C79 47 69 57 58 64L39 76H79V100H0V81C0 73 4 67 13 61L41 42C48 37 51 34 51 29C51 23 46 20 40 20C32 20 28 26 28 36Z';
 
-export function Monogram() {
+function Monogram() {
   return (
     <svg aria-hidden="true" viewBox="0 -2 245 104" className="j22-type" fill="currentColor">
       <path d="M47 0H77V62C77 88 61 102 38 102C14 102 0 87 0 64V56H28V65Q28 77 38 77Q47 77 47 65Z" />
       <path transform="translate(82)" d={two} />
       <path transform="translate(166)" d={two} />
     </svg>
+  );
+}
+
+// Both silhouettes have matching path commands so an interrupted hover can reverse in place.
+const threshold =
+  'M15 54 A45 45 0 0 1 105 54 L105 102 C104 101.484 102 100.452 101 99.935 C100 99.419 99 98.903 98 98.387 L96 97.355 C95 96.839 94 96.323 93 95.806 C92 95.29 91 94.774 90 94.258 L87 92.71 C86 92.194 85 91.677 84 91.161 C83 90.645 82 90.129 81 89.613 L79 88.581 Q78 88.065 76 87.032 L74 86 L74 35 L46 51 L46 86 L15 102 Z';
+const flow =
+  'M10 56 A49 49 0 0 1 108 56 L108 81 C108 86 104 90 99 90 C94 90 90 86 90 81 L90 69 C90 66.5 88 64.5 85.5 64.5 C83 64.5 81 66.5 81 69 L81 99.5 C81 105.3 76.3 110 70.5 110 C64.7 110 60 105.3 60 99.5 L60 84 Q60 78 66 75 L71 72 L71 29 L41 46 L41 84 L10 102 Z';
+const values = /[\d.]+/g;
+const rest = Array.from(threshold.matchAll(values), ([n]) => Number(n));
+const liquid = Array.from(flow.matchAll(values), ([n]) => Number(n));
+const parts = threshold.split(values);
+
+export function Logo() {
+  const stroke = useRef<SVGPathElement>(null);
+  const amount = useRef(0);
+  const frame = useRef(0);
+  const hold = useRef<number>();
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(frame.current);
+      clearTimeout(hold.current);
+    },
+    []
+  );
+  function move(target: 0 | 1) {
+    clearTimeout(hold.current);
+    cancelAnimationFrame(frame.current);
+    const node = stroke.current;
+    if (!node) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      amount.current = 0;
+      node.setAttribute('d', threshold);
+      return;
+    }
+    const start = performance.now(),
+      from = amount.current;
+    const duration = Math.max(1, Math.abs(from - target) * (target ? 360 : 240));
+    function draw(now: number) {
+      const t = Math.max(0, Math.min(1, (now - start) / duration));
+      const k = from + (target - from) * t * t * (3 - 2 * t);
+      amount.current = k;
+      const d = rest.map((x, i) => parts[i] + (x + (liquid[i] - x) * k)).join('') + parts[rest.length];
+      node?.setAttribute('d', d);
+      if (t < 1) frame.current = requestAnimationFrame(draw);
+    }
+    frame.current = requestAnimationFrame(draw);
+  }
+  return (
+    <Link
+      className="jf-logo"
+      to="/#top"
+      aria-label="J22 Studios home"
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') move(1);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse' && !e.currentTarget.matches(':focus-visible')) move(0);
+      }}
+      onPointerDown={(e) => {
+        if (e.pointerType !== 'mouse') {
+          move(1);
+          hold.current = window.setTimeout(() => move(0), 660);
+        }
+      }}
+      onFocus={(e) => {
+        if (e.currentTarget.matches(':focus-visible')) move(1);
+      }}
+      onBlur={() => move(0)}
+    >
+      <svg className="j22-symbol" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+        <path ref={stroke} d={threshold} />
+      </svg>
+      <Monogram />
+      <span aria-hidden="true">Studios</span>
+    </Link>
   );
 }
 
