@@ -46,6 +46,18 @@ function refreshAboutBio(bio: string) {
   return bio.replace(/\bJF22 Studios\b/g, 'J22 Studios').replace(/mechatronics (?:engineering )?graduate\b/gi, 'mechatronics engineer');
 }
 
+const previousPortraits = {
+  hero: ['/explorations/portraits/joseph-navy.webp', 'https://avatars.githubusercontent.com/u/65419351?v=4'],
+  about: [
+    '/explorations/portraits/joseph-studio.webp',
+    'https://res.cloudinary.com/dkjucbdpq/image/upload/v1770026629/yxpig1jdzzd6baa5gkbx.jpg',
+  ],
+};
+
+function refreshPortrait(section: keyof typeof previousPortraits, image: string) {
+  return !image || previousPortraits[section].includes(image) ? initialContent[section].profileImage : image;
+}
+
 const legacyHero = [
   'I build web products that make complex workflows easier to use, from public websites to the systems behind them. My work spans React, TypeScript and full-stack application development.',
   'Frontend Engineer with 5+ years of experience building and maintaining production React applications, including SaaS-style platforms and internal admin dashboards.',
@@ -99,11 +111,11 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
       location: ['Remote', 'NG (Remote)', 'Lagos, Nigeria'].includes(saved.hero.location) ? initialContent.hero.location : saved.hero.location,
       subtitle: ['Useful software. Built with care.', 'Building accessible, pixel-perfect web experiences', 'Turning complex workflows into usable digital systems.'].includes(saved.hero.subtitle) ? initialContent.hero.subtitle : saved.hero.subtitle,
       bio: legacyHero.includes(saved.hero.bio) ? initialContent.hero.bio : saved.hero.bio,
-      profileImage: !saved.hero.profileImage || saved.hero.profileImage === 'https://avatars.githubusercontent.com/u/65419351?v=4' ? initialContent.hero.profileImage : saved.hero.profileImage,
+      profileImage: refreshPortrait('hero', saved.hero.profileImage),
     },
     about: {
       ...saved.about,
-      profileImage: !saved.about.profileImage || saved.about.profileImage === 'https://res.cloudinary.com/dkjucbdpq/image/upload/v1770026629/yxpig1jdzzd6baa5gkbx.jpg' ? initialContent.about.profileImage : saved.about.profileImage,
+      profileImage: refreshPortrait('about', saved.about.profileImage),
       bio: refreshAboutBio(saved.about.bio),
     },
     projects: hasValet || !valet ? projects : [valet, ...projects],

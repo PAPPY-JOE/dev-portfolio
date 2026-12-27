@@ -77,8 +77,8 @@ function Founder({ full = false }: { full?: boolean }) {
         src={about.profileImage}
         loading={full ? 'eager' : 'lazy'}
         alt="Portrait of Joseph Fatoye"
-        width="562"
-        height="682"
+        width="1254"
+        height="1254"
       />
       <div>
         <p className="jf-label">Founder of J22 Studios</p>

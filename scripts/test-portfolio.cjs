@@ -13,6 +13,8 @@ const { refreshPortfolioContent, orderedProjects } = require('../src/data/portfo
 const legacy = structuredClone(initialContent);
 legacy.projects = legacy.projects.filter(project => project.id !== 'valet');
 legacy.experience = legacy.experience.filter(job => job.company !== 'Valet');
+legacy.hero.profileImage = '/explorations/portraits/joseph-navy.webp';
+legacy.about.profileImage = '/explorations/portraits/joseph-studio.webp';
 legacy.hero.title = 'Frontend Engineer'; legacy.hero.location = 'Remote';
 legacy.hero.bio = 'Frontend Engineer with 5+ years of experience building and maintaining production React applications, including SaaS-style platforms and internal admin dashboards.';
 legacy.hero.subtitle = 'Building accessible, pixel-perfect web experiences';
@@ -21,6 +23,16 @@ const source = JSON.stringify(legacy), current = refreshPortfolioContent(legacy)
 assert.equal(JSON.stringify(legacy), source); assert.equal(current.hero.title, initialContent.hero.title); assert.equal(current.hero.location, initialContent.hero.location);
 assert.equal(current.projects.filter(project => project.title === 'Valet').length, 1); assert.equal(current.experience.filter(job => job.company === 'Valet').length, 1);
 assert.deepEqual(refreshPortfolioContent(current), current);
+for (const section of ['hero', 'about']) {
+  const image = current[section].profileImage;
+  assert.equal(image, initialContent[section].profileImage);
+  assert.equal(image, section === 'hero' ? '/brand/joseph-j22-avatar.webp' : '/brand/joseph-j22.webp');
+  assert.notEqual(image, legacy[section].profileImage);
+  assert(fs.existsSync('public' + image));
+  const edited = structuredClone(current);
+  edited[section].profileImage = '/custom-photo.webp';
+  assert.equal(refreshPortfolioContent(edited)[section].profileImage, '/custom-photo.webp');
+}
 assert.equal(current.projects.find(project => project.title.startsWith('CitiCompass')).image, legacy.projects.find(project => project.title.startsWith('CitiCompass')).image);
 const custom = structuredClone(current); custom.hero.bio = 'My new introduction.'; custom.hero.subtitle = 'A new headline'; custom.about.bio = 'My own summary.';
 custom.projects.find(project => project.title === 'Valet').published = false;

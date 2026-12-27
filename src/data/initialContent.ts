@@ -137,7 +137,7 @@ export const initialContent: SiteContent = {
   ],
   "about": {
     "bio": "I’m the founder of J22 Studios and a mechatronics engineer. I lead brand and website projects in Lagos. I work directly with clients to define the brief, guide design decisions and see each project through to launch.\n\nI’m interested in what happens on both sides of a website. For CitiCompass, that meant making it easy to explore a property and giving the team a way to follow up on each enquiry.",
-    "profileImage": "/explorations/portraits/joseph-studio.webp",
+    "profileImage": "/brand/joseph-j22.webp",
     "education": {
       "gpa": "4.89/5.00",
       "school": "Bowen University",
@@ -383,7 +383,7 @@ export const initialContent: SiteContent = {
     "bio": "I help people and organisations turn good ideas into distinctive brands, thoughtful digital experiences and systems that work.",
     "location": "Lagos, NG",
     "subtitle": "Built to work. Made to feel.",
-    "profileImage": "/explorations/portraits/joseph-navy.webp",
+    "profileImage": "/brand/joseph-j22-avatar.webp",
     "name": "Joseph Fatoye"
   },
   "experience": [

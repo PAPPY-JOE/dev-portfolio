@@ -26,3 +26,15 @@ export const artwork: Record<string, string> = {
   citi: '/brand/j22-citicompass-property.webp',
   mission: '/brand/j22-missions-aid.webp',
 };
+
+export function shareCard(path: string) {
+  return path === '/joseph'
+    ? {
+        image: '/brand/joseph-j22-preview.jpg',
+        alt: 'Joseph Fatoye, founder of J22 Studios, wearing the lime Threshold mark on a black T-shirt.',
+      }
+    : {
+        image: '/brand/j22-preview.jpg',
+        alt: 'J22 Studios, a brand and web design studio in Lagos.',
+      };
+}

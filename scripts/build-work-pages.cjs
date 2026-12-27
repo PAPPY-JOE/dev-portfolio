@@ -5,6 +5,7 @@ const ts = require('typescript');
 // Reuse the same initial published content and route definitions as the app.
 require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText, filename);
 const { initialContent } = require('../src/data/initialContent.ts');
+const { shareCard } = require('../src/data/studio.ts');
 const { orderedProjects } = require('../src/data/portfolio.ts');
 const { getWorkProfile, casePath } = require('../src/data/work.ts');
 
@@ -16,7 +17,10 @@ function writePage(route, title, description) {
   const fullTitle = escapeHtml(title + ' | J22 Studios');
   const desc = escapeHtml(description);
   const canonical = origin + route;
+  const card = shareCard(route);
   const content = template
+    .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")/g, '$1' + origin + card.image + '$2')
+    .replace(/(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*(")/g, '$1' + escapeHtml(card.alt) + '$2')
     .replace(/<title>[^<]*<\/title>/, '<title>' + fullTitle + '</title>')
     .replace(/(<meta name="description" content=")[^"]*(")/, '$1' + desc + '$2')
     .replace(/(<link rel="canonical" href=")[^"]*(")/, '$1' + canonical + '$2')

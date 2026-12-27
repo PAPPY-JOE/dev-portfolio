@@ -13,6 +13,13 @@ assert(founder.includes('Joseph Fatoye, Founder | J22 Studios'));
 assert(founder.includes('mechatronics engineer'));
 assert(!/graduate/i.test(founder));
 assert(founder.includes('https://josephfatoye.netlify.app/joseph'));
+const shareImage = '/brand/joseph-j22-preview.jpg';
+assert(fs.existsSync('dist' + shareImage));
+for (const property of ['og:image', 'twitter:image']) {
+  assert(founder.includes(property + '" content="https://josephfatoye.netlify.app' + shareImage + '"'));
+  assert(founder.includes(property + ':alt" content="Joseph Fatoye, founder of J22 Studios'));
+}
+assert(!fs.readFileSync('dist/work/index.html', 'utf8').includes(shareImage));
 const projects=orderedProjects(initialContent.projects);
 assert.equal(new Set(projects.map(casePath)).size, projects.length);
 for(const project of projects) {
