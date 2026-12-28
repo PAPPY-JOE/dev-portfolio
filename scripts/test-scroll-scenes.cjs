@@ -4,7 +4,24 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const ts = require('typescript');
 require.extensions['.ts'] = (mod, file) => mod._compile(ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText, file);
-const { projectProgress, contactProgress, meltPaths } = require('../src/components/scroll-scene-geometry.ts');
+const { archProgress, projectProgress, contactProgress, meltPaths } = require('../src/components/scroll-scene-geometry.ts');
+
+for (const [origin, height, viewport] of [[140, 600, 900], [420, 390, 844], [405, 325, 568]]) {
+  const start = Math.min(origin, viewport * .45);
+  const at = (fraction) => {
+    const scroll = origin - start + fraction * (start + height * .16);
+    return archProgress(origin - scroll, height, scroll, viewport);
+  };
+  const rest = { drift: 0, opening: 0, lift: 0 };
+  assert.deepEqual(archProgress(origin, height, 0, viewport), rest);
+  assert.deepEqual(at(-.1), rest);
+  assert(at(.2).drift > 0 && at(.2).opening === 0);
+  assert(at(.4).opening > 0 && at(.4).opening < 1 && at(.4).lift === 0);
+  assert(at(.7).opening === 1 && at(.7).lift > 0 && at(.7).lift < 1);
+  assert.equal(at(.86).lift, 1);
+  assert.deepEqual(at(1.5), { drift: 1, opening: 1, lift: 1 });
+}
+console.log('PASS: the arch opens in stages on desktop and stacked layouts.');
 
 for (const [viewport, height] of [[900,390],[600,290],[844,250],[400,215]]) {
   const middle = (viewport-height)/2;

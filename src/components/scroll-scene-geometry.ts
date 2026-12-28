@@ -5,6 +5,18 @@ const smooth = (value: number) => {
 };
 
 // All progress is measured from an untransformed wrapper in the normal document.
+export function archProgress(top: number, height: number, scroll: number, viewport: number) {
+  // On a stacked layout let the reel come into view before opening the arch.
+  const start = Math.min(top + scroll, viewport * .45);
+  // Complete the lift while the foreground is still visible above the ribbon.
+  const progress = clamp((start - top) / Math.max(1, start + height * .16));
+  return {
+    drift: 1 - (1 - progress) ** 2,
+    opening: smooth((progress - .25) / .35),
+    lift: smooth((progress - .6) / .25),
+  };
+}
+
 export function projectProgress(top: number, height: number, viewport: number) {
   return {
     enter: smooth((viewport * 1.06 - (top + height * .5)) / (viewport * .53)),

@@ -51,6 +51,37 @@
 .studio-seal .seal-mark { transform-origin:center; rotate:12deg; transition:rotate .44s cubic-bezier(.14,.67,.25,1.45) }
 .studio-seal:is(:hover,:focus-visible) .seal-mark { rotate:-14deg }
 .studio-seal:is(:hover,:focus-visible) { transform:rotate(26deg) scale(1.09) }
+
+/* Keep the controls and ribbon in normal flow as the window opens above them. */
+.hero-threshold .jf-scene:after {
+  border-radius:inherit;
+  box-shadow:inset 0 .45em 1.2em #08150f30, inset 0 0 0 1px #091a1326;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .jf .hero-threshold .jf-scene {
+    --cap-x:calc(50% - 22% * var(--arch-open,0));
+    --cap-y:calc(50.5% - 21% * var(--arch-open,0));
+    border-radius:var(--cap-x) var(--cap-x) 4% 4% / var(--cap-y) var(--cap-y) 4% 4%;
+    transform-origin:center bottom;
+    scale:calc(1 + .08 * var(--arch-open,0));
+  }
+  /* Overscan by twice the travel to keep the top edge covered throughout the pan. */
+  .hero-threshold :is(.scene-citi,.scene-valet)>img:first-child {
+    transform:translateY(calc(7% * var(--arch-drift,0))) scale(calc(1 + .14 * var(--arch-drift,0)));
+  }
+  .jf .hero-threshold .scene-mission {
+    background-size:100% calc(100% + 25% * var(--arch-drift,0));
+  }
+  /* Individual transforms compose with the reel's timed float and the phone's tilt. */
+  .hero-threshold :is(.jf-site,.valet-phone,.scene-mission>img) {
+    translate:0 calc(-7% * var(--arch-lift,0));
+    scale:calc(1 + .09 * var(--arch-lift,0));
+  }
+  .hero-threshold .seal-ring {
+    transform-origin:center;
+    rotate:calc(72deg * var(--arch-lift,0));
+  }
+}
 .jf-controls { margin-top:10px; gap:5px; font-size:clamp(14px,1.24cqw,19px) }
 .reel-count { font-size:.82em; letter-spacing:.04em; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--muted); margin-right:.7em }
 .jf-controls a { display:flex; align-items:center; gap:.32em; min-height:44px; line-height:1.1 }

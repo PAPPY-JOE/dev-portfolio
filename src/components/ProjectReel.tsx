@@ -9,10 +9,28 @@ import { Action } from './StudioFrame';
 
 import { artwork, services } from '../data/studio';
 import { StudioMascot, StudioSeal, StudioSpark } from './StudioBrand';
+import { archProgress } from './scroll-scene-geometry';
+import { useScrollScene } from './useScrollScene';
 import './project-reel.css';
 
-function ProjectFilm({ projects }: { projects: Project[] }) {
+function drawArch(film: HTMLElement, wide: boolean) {
+  const { top, height } = film.getBoundingClientRect();
+  const { drift, opening, lift } = archProgress(top, height, window.scrollY, window.innerHeight);
+  const strength = wide ? 1 : .5;
+  film.style.setProperty('--arch-drift', String(drift * strength));
+  film.style.setProperty('--arch-open', String(opening * strength));
+  film.style.setProperty('--arch-lift', String(lift * strength));
+}
+
+function clearArch(film: HTMLElement) {
+  film.style.removeProperty('--arch-drift');
+  film.style.removeProperty('--arch-open');
+  film.style.removeProperty('--arch-lift');
+}
+
+function ProjectFilm({ projects, arch }: { projects: Project[]; arch: boolean }) {
   const holder = useRef<HTMLDivElement>(null);
+  useScrollScene(arch ? holder : null, drawArch, clearArch);
   const progress = useRef<HTMLSpanElement>(null);
   const clock = useRef<Animation | null>(null);
   const [current, setCurrent] = useState(0);
@@ -184,7 +202,7 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
             </Link>
           </div>
         </div>
-        {layout === 'poster' ? <StudioMascot /> : <ProjectFilm projects={featured} />}
+        {layout === 'poster' ? <StudioMascot /> : <ProjectFilm projects={featured} arch={layout === 'threshold'} />}
       </section>
       <nav
         className="studio-ribbon"
