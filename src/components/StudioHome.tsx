@@ -232,7 +232,7 @@ function EnquiryForm() {
           </a>
         </div>
         <Link className="jf-quiet jf-careers-link" to="/careers">
-          Freelance with J22 <ArrowUpRight aria-hidden />
+          Join the team <ArrowUpRight aria-hidden />
         </Link>
         <details id="say-hello">
           <summary>

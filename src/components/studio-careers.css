@@ -3,8 +3,8 @@
 .careers-intro,.careers-apply,.jf-careers li { display:grid; grid-template-columns:42% 1fr; gap:4% }
 .careers-intro { grid-template-columns:1fr 22%; align-items:center; margin-bottom:clamp(50px,7vw,105px) }
 .careers-intro .j22-twins { width:100%; rotate:-7deg }
-.jf .careers-intro h1 { font-size:clamp(54px,8vw,136px); line-height:1; letter-spacing:-.075em; margin:.23em 0 .4em }
-.careers-intro h1 em { font:italic .94em Lora,serif; white-space:nowrap }
+.jf .careers-intro h1 { font-size:clamp(44px,6.05vw,106px); line-height:1; letter-spacing:-.075em; margin:.23em 0 .4em }
+.careers-intro h1 em { font:italic .94em Lora,serif; white-space:normal }
 .jf-careers p:not(.jf-label) { font-size:clamp(18px,1.55vw,26px); max-width:51ch; text-wrap:pretty }
 .jf-careers .careers-intro p:not(.jf-label) { font-size:clamp(20px,2vw,32px) }
 .jf .jf-careers h2 { font-size:clamp(32px,3.5vw,66px); letter-spacing:-.06em; line-height:1.1 }
@@ -12,13 +12,15 @@
 .jf-careers li { padding:1.4em 0; border-top:1px solid var(--line); align-items:center }
 .jf .jf-careers h3 { font-size:clamp(22px,2.2vw,38px); letter-spacing:-.05em }
 .jf-careers li p { color:var(--muted) }
-.careers-apply { background:var(--lime); color:#121410; border-radius:var(--radius); padding:clamp(24px,4vw,70px); --accent:#121410 }
+.careers-intro .jf-action { margin-top:1.5em; gap:1.15em }
+.careers-apply { scroll-margin-top:124px; background:var(--lime); color:#121410; border-radius:var(--radius); padding:clamp(24px,4vw,70px); --accent:#121410 }
 .careers-apply p { margin-bottom:1em }
 .careers-apply .jf-quiet { font-size:clamp(18px,1.8vw,32px); text-decoration:underline; text-underline-offset:.18em }
 @media(max-width:760px) {
   .careers-intro,.careers-apply,.jf-careers li { grid-template-columns:1fr; gap:.45em }
   .careers-intro { position:relative }
-  .careers-intro .j22-twins { position:absolute; width:25%; right:2%; top:0 }
-  .jf .careers-intro h1 { font-size:14vw; max-width:7ch; margin-bottom:.55em }
+  .careers-intro .j22-twins { position:absolute; width:20%; right:1%; top:-22px }
+  .careers-intro .jf-label { margin-bottom:11vw }
+  .jf .careers-intro h1 { font-size:11.6vw; max-width:13ch; margin-bottom:.55em }
   .careers-apply { gap:1.5em }
 }

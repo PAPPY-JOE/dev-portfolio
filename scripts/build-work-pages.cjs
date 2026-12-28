@@ -40,7 +40,7 @@ function writePage(route, title, description) {
 const missing = renderPage('/404', '404 – Page not found', 'Return to J22 Studios or explore our work.')
   .replace(/<noscript>.*?<\/noscript>/, '<noscript>404 – Page not found. <a href="/">Back home</a> or <a href="/work">explore our work</a>.</noscript>');
 fs.writeFileSync(path.join(dist, '404.html'), missing);
-writePage('/careers', 'Freelance with J22', careersDescription);
+writePage('/careers', 'Join the team', careersDescription);
 writePage('/joseph', 'Joseph Fatoye, Founder', founderDescription);
 writePage('/plan', 'Plan a project', 'Shape your idea into a project brief with Joseph Fatoye. Explore your goals, scope, timeline and budget.');
 writePage('/work', 'Selected work', workDescription);

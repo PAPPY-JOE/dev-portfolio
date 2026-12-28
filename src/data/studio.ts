@@ -1,5 +1,5 @@
 export const careersDescription =
-  'Introduce yourself to J22 Studios for future paid freelance projects in brand design, web design, development and video.';
+  'Apply to join the J22 Studios team for future paid freelance projects in brand design, web design, development and video.';
 export const careersEmail = 'careers@j22studios.com';
 export const founderEmail = 'joseph@j22studios.com';
 
