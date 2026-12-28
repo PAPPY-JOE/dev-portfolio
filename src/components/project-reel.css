@@ -52,35 +52,79 @@
 .studio-seal:is(:hover,:focus-visible) .seal-mark { rotate:-14deg }
 .studio-seal:is(:hover,:focus-visible) { transform:rotate(26deg) scale(1.09) }
 
-/* Keep the controls and ribbon in normal flow as the window opens above them. */
+.arch-caption { display:none }
+/* The stage pins for one short pass. The next sibling is the services ribbon. */
 .hero-threshold .jf-scene:after {
   border-radius:inherit;
   box-shadow:inset 0 .45em 1.2em #08150f30, inset 0 0 0 1px #091a1326;
 }
 @media(prefers-reduced-motion:no-preference) {
-  .jf .hero-threshold .jf-scene {
-    --cap-x:calc(50% - 22% * var(--arch-open,0));
-    --cap-y:calc(50.5% - 21% * var(--arch-open,0));
-    border-radius:var(--cap-x) var(--cap-x) 4% 4% / var(--cap-y) var(--cap-y) 4% 4%;
-    transform-origin:center bottom;
-    scale:calc(1 + .08 * var(--arch-open,0));
+  .arch-track { overflow:clip }
+  .arch-track:after { content:''; display:block; height:88svh }
+  .arch-stage { position:sticky; top:var(--arch-pin,0px); display:grid; align-items:center; min-height:100dvh; padding-bottom:clamp(30px,6vh,70px) }
+  .arch-stage .jf-copy {
+    visibility:var(--arch-copy-visibility,visible);
+    opacity:calc(1 - var(--arch-copy,0));
+    translate:calc(-22% * var(--arch-copy,0)) 0;
   }
-  /* Overscan by twice the travel to keep the top edge covered throughout the pan. */
-  .hero-threshold :is(.scene-citi,.scene-valet)>img:first-child {
-    transform:translateY(calc(7% * var(--arch-drift,0))) scale(calc(1 + .14 * var(--arch-drift,0)));
+  .arch-stage .jf-controls { visibility:var(--arch-controls-visibility,visible); opacity:calc(1 - var(--arch-controls,0)) }
+  /* Preserve a stable measurement box while the link expands beyond the grid. */
+  .arch-stage .jf-film:before { content:''; display:block; aspect-ratio:1/.99 }
+  .jf .arch-stage .jf-scene {
+    --cap:calc(1 - var(--arch-corners,0));
+    --radius:calc(4% * var(--cap));
+    --crown:calc(min(50.5%, var(--arch-width,100vw) * .5) * var(--cap));
+    position:absolute; left:0; top:0;
+    width:var(--arch-width,100%); height:var(--arch-height,auto);
+    translate:var(--arch-x,0px) var(--arch-y,0px);
+    border-radius:calc(50% * var(--cap)) calc(50% * var(--cap)) var(--radius) var(--radius) /
+                  var(--crown) var(--crown) var(--radius) var(--radius);
   }
-  .jf .hero-threshold .scene-mission {
-    background-size:100% calc(100% + 25% * var(--arch-drift,0));
+  .arch-stage .jf-scene:after { opacity:calc(1 - var(--arch-spread,0)) }
+  .jf .arch-stage .studio-seal {
+    left:calc(var(--arch-x,0px) - 10.5%);
+    top:calc(var(--arch-y,0px) + var(--arch-height,100%) * .60);
+    visibility:var(--arch-seal-visibility,visible);
+    opacity:calc(1 - var(--arch-seal,0));
+    scale:calc(1 - .25 * var(--arch-seal,0));
   }
-  /* Individual transforms compose with the reel's timed float and the phone's tilt. */
-  .hero-threshold :is(.jf-site,.valet-phone,.scene-mission>img) {
-    translate:0 calc(-7% * var(--arch-lift,0));
-    scale:calc(1 + .09 * var(--arch-lift,0));
+  .arch-stage .seal-ring { transform-origin:center; rotate:calc(105deg * var(--arch-seal,0)) }
+  /* Recompose the artwork for a wide frame without stretching the phone or browser. */
+  .jf .arch-stage .jf-scene .valet-phone {
+    width:min(calc(23% + 9% * var(--arch-spread,0)), calc(.316 * var(--arch-height,100dvh)));
+    top:calc(27% - 11% * var(--arch-spread,0));
+    left:calc(21% - 5% * var(--arch-spread,0));
+    rotate:calc(-9deg + 4deg * var(--arch-spread,0));
   }
-  .hero-threshold .seal-ring {
-    transform-origin:center;
-    rotate:calc(72deg * var(--arch-lift,0));
+  .jf .arch-stage .hero-threshold .jf-valet { font-size:calc(7cqw + 6cqw * var(--arch-spread,0)) }
+  .jf .arch-stage .jf-scene .jf-site,.jf .arch-stage .jf-scene.scene-mission>img:first-child {
+    width:min(86%,120dvh);
+    left:50%; translate:-50% calc(-48% * var(--arch-spread,0));
+    top:calc(33% + 17% * var(--arch-spread,0));
   }
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:760px) {
+  .arch-track:after { height:62svh }
+  .arch-stage { padding-bottom:0 }
+  .arch-stage .jf-copy { translate:0 calc(-30% * var(--arch-copy,0)) }
+  .jf .arch-stage .studio-seal { left:calc(var(--arch-x,0px) - 6%) }
+  .jf .arch-stage .hero-threshold .jf-valet { font-size:calc(16cqw + 4cqw * var(--arch-spread,0)); left:calc(66% + 5% * var(--arch-spread,0)) }
+}
+@media(prefers-reduced-motion:no-preference) and (max-aspect-ratio:4/5) {
+  .arch-stage .arch-caption {
+    display:flex; align-items:flex-end; justify-content:space-between; gap:8vw;
+    position:absolute; inset:auto 0 0; padding:16vh 7vw 8vh;
+    color:white; font-size:clamp(32px,9vw,76px); line-height:1.02; letter-spacing:-.06em;
+    background:linear-gradient(transparent,#09150db0);
+    opacity:var(--arch-spread,0);
+  }
+  .arch-caption svg { width:1em; height:1em; stroke-width:1.5 }
+  .jf .arch-stage .jf-scene .valet-phone {
+    width:min(calc(23% + 16% * var(--arch-spread,0)), calc(.235 * var(--arch-height,100dvh)));
+    top:calc(27% + 10% * var(--arch-spread,0));
+    left:calc(21% - 10% * var(--arch-spread,0));
+  }
+  .jf .arch-stage .scene-valet img:first-child { object-position:calc(88% - 4% * var(--arch-spread,0)) center }
 }
 .jf-controls { margin-top:10px; gap:5px; font-size:clamp(14px,1.24cqw,19px) }
 .reel-count { font-size:.82em; letter-spacing:.04em; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--muted); margin-right:.7em }
