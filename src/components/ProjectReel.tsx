@@ -81,7 +81,12 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
       >
         <img src={artwork[tone]} alt="" fetchPriority="high" />
         {tone === 'citi' && <img className="jf-site" src="/brand/j22-citicompass-home.webp" alt="" />}
-        {tone === 'valet' && <span className="jf-valet">Valet</span>}
+        {tone === 'valet' && (
+          <>
+            <img className="valet-phone" src={project.image} alt="" />
+            <span className="jf-valet">Valet</span>
+          </>
+        )}
       </ProjectLink>
       <StudioSeal />
       <div className="jf-controls">

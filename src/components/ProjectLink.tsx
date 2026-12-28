@@ -30,7 +30,7 @@ export function ProjectLink({ to, ...props }: Omit<LinkProps, 'onClick'>) {
         const clear = () => html.classList.remove('j22-opening-project');
         html.classList.add('j22-opening-project');
         try {
-          const transition = doc.startViewTransition(() => flushSync(() => navigate(to)));
+          const transition = doc.startViewTransition(() => flushSync(() => navigate(to, { state: props.state })));
           event.preventDefault();
           void transition.finished.then(clear, clear);
         } catch {

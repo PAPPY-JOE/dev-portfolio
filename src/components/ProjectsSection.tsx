@@ -49,15 +49,10 @@ export function ProjectsSection() {
   const { content } = useContent();
   const projects = orderedProjects(content.projects);
   const featured = projects.find(project => projectKey(project.title) === 'valet');
-  const selected = projects.filter(project => project !== featured && projectKey(project.title) !== 'bxpense');
-  const earlier = projects.filter(project => projectKey(project.title) === 'bxpense');
+  const selected = projects.filter(project => project !== featured);
   return <section id="projects" className="section-wrap work-section">
     <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2>From an idea to something useful.</h2></div><p>Independent products and work for organisations. My role, the decisions and what came out of each.</p></div>
     {featured && <ProjectCard project={featured} featured />}
     <div className="project-grid">{selected.map(project => <ProjectCard key={project.id} project={project} />)}</div>
-    {earlier.length > 0 && <div className="earlier-work"><h3>Earlier work</h3>{earlier.map(project => <article key={project.id}>
-      <div className="earlier-heading"><div><p className="eyebrow">University side project</p><h4>{project.title}</h4></div><ProjectLinks project={project} /></div>
-      <p>{project.description}</p><CaseStudy project={project} />
-    </article>)}</div>}
   </section>;
 }

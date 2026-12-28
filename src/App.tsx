@@ -11,7 +11,8 @@ import { ContentProvider } from './context/ContentContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Loader2 } from 'lucide-react';
 import { StudioHome, StudioFounder } from './components/StudioHome';
-import { StudioWorkArchive, StudioWorkCase } from './components/StudioWork';
+import { StudioWorkArchive } from './components/StudioWorkArchive';
+import { StudioWorkCase } from './components/StudioWork';
 import { StudioNotFound } from './components/StudioNotFound';
 import { StudioPlanner } from './components/StudioPlanner';
 function LoadingScreen() {

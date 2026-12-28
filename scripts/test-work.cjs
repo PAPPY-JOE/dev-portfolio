@@ -32,6 +32,16 @@ for(const project of projects) {
   assert(html.includes('https://josephfatoye.netlify.app'+casePath(project)));
   assert(html.includes(profile.name));
 }
+for (const slug of ['bxpense', 'nursenaija']) {
+  assert(!fs.existsSync('dist/work/' + slug));
+  const archived = initialContent.projects.find(project => project.title.toLowerCase() === slug);
+  assert.equal(archived.published, false);
+  for (const record of [archived, { ...archived, id: 'legacy' }, { ...archived, title: 'Renamed' }]) {
+    const stale = { ...record, published: true };
+    assert.deepEqual(orderedProjects([...projects, stale]), projects);
+    assert.equal(findPublicCase([stale], slug), undefined);
+  }
+}
 const withheld={...projects[0],id:['anu','awotunde'].join('-'),title:'Unreleased brand',published:true};
 assert.equal(findPublicCase([...projects,withheld],getWorkProfile(withheld).slug),undefined);
 assert.equal(findPublicCase(projects,'missing'),undefined);

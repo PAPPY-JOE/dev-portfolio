@@ -45,7 +45,8 @@
 .studio .project.mission .project-art{background:#e4c9ae}
 .studio .project.citi .project-art{background:#c4cdd3}
 .studio .project.nurse .project-art{background:#d2d7bf}
-.studio .project.valet img{height:100%;width:auto;border-radius:13px}
+.studio .project.valet img{height:100%;width:auto}
+.studio .project.valet img,.studio .case-art-valet img{border-radius:14%/6.5%;outline:3px solid #191918}
 .studio .project-meta{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:17px 0 0}
 .studio .project-meta .eyebrow{font-size:10px;color:var(--muted);margin-bottom:8px}
 .studio .project-meta p:last-child{font-size:14px;color:var(--muted);margin-top:8px}

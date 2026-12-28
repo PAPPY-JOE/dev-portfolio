@@ -51,7 +51,7 @@ const preserved = refreshPortfolioContent(custom);
 assert.equal(preserved.hero.bio, custom.hero.bio); assert.equal(preserved.hero.subtitle, custom.hero.subtitle); assert.equal(preserved.about.bio, custom.about.bio);
 assert.equal(preserved.projects.filter(project => project.title === 'Valet').length, 1); assert(!orderedProjects(preserved.projects).some(project => project.title === 'Valet'));
 assert(orderedProjects(preserved.projects).some(project => project.title === 'Another project'));
-const orderBefore = current.projects.map(project => project.id); assert.deepEqual(orderedProjects(current.projects).slice(0,3).map(project=>project.title), ['CitiCompass Developments Platform', 'Missions Aid International', 'Valet']); assert.equal(orderedProjects(current.projects).at(-1).title, 'Bxpense'); assert.deepEqual(current.projects.map(project => project.id), orderBefore);
+const orderBefore = current.projects.map(project => project.id); assert.deepEqual(orderedProjects(current.projects).map(project=>project.title), ['CitiCompass Developments Platform', 'Missions Aid International', 'Valet']); assert.deepEqual(current.projects.map(project => project.id), orderBefore);
 console.log('PASS: old CMS compatibility, immutable source data, idempotent highlights, custom copy, unpublished choices and project order');
 function component(file, mocks) {
   const full = path.resolve(file), local = Module.createRequire(full), mod = { exports: {} };
@@ -61,10 +61,10 @@ function component(file, mocks) {
 const mockContent = { useContent: () => ({ content: current }) };
 const { ProjectsSection } = component('src/components/ProjectsSection.tsx', { '../context/ContentContext': mockContent });
 const projects = renderToStaticMarkup(React.createElement(ProjectsSection));
-assert(projects.indexOf('View Valet') < projects.indexOf('Read case study')); assert(projects.includes('Working pilot')); assert(projects.includes('Sample wardrobe shown')); assert(projects.includes('University side project')); assert(projects.includes('Prototype')); assert(projects.includes('https://valet-os.netlify.app/')); assert(!projects.includes('href="#"'));
+assert(projects.indexOf('View Valet') < projects.indexOf('Read case study')); assert(projects.includes('Working pilot')); assert(projects.includes('Sample wardrobe shown')); assert(!/NurseNaija|Bxpense/i.test(projects)); assert(projects.includes('https://valet-os.netlify.app/')); assert(!projects.includes('href="#"'));
 const { TerminalHero } = component('src/components/TerminalHero.tsx', { '../context/ContentContext': mockContent });
 const hero = renderToStaticMarkup(React.createElement(TerminalHero)); assert(hero.includes('<h1>')); assert(hero.includes(current.hero.subtitle)); assert(hero.includes('Currently building')); assert(!hero.includes('whoami')); assert(!hero.includes('Based in Remote'));
-console.log('PASS: immediately rendered introduction, public product links, explicit prototype/pilot/student status and native case-study disclosure');
+console.log('PASS: immediately rendered introduction, public product links, pilot status, archived project exclusion and native case-study disclosure');
 const find = (node, test) => { if (!node || typeof node !== 'object') return null; if (test(node)) return node; return React.Children.toArray(node.props?.children).map(child => find(child, test)).find(Boolean); };
 (async () => {
   const states = []; let index = 0, fail = true, writes = [], release;

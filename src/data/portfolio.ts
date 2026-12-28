@@ -23,18 +23,6 @@ export const projectNotes: Record<string, ProjectNotes> = {
     decisions: ['Built a multi-page React website and a Firebase-backed content dashboard.', 'Designed publishing controls so non-technical staff can manage content.'],
     outcome: 'A public website with an administrative workflow for content updates.',
   },
-  nursenaija: {
-    role: 'Prototype developer', status: 'Prototype',
-    problem: 'Explore more accessible multilingual communication interfaces for healthcare settings.',
-    decisions: ['Built the interface and state-driven communication flows in React.', 'Kept the project framed as a prototype whose capabilities need further evaluation.'],
-    outcome: 'A software prototype for demonstration and further evaluation.',
-  },
-  bxpense: {
-    role: 'Frontend lead, student team', status: 'University side project',
-    problem: 'Explore expense tracking with university roommates.',
-    decisions: ['Built transaction views, dashboards and multi-currency interface flows.'],
-    outcome: 'A student side project, rather than a previous startup I founded.',
-  },
 };
 
 function refreshAboutBio(bio: string) {
@@ -76,20 +64,16 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
     }
     if (key === 'citicompassdevelopmentsplatform') {
       const current = initialContent.projects.find(p => projectKey(p.title) === key);
-      const oldSummary = project.description === 'Full-stack luxury real estate website with integrated CRM, lead pipeline, analytics dashboard, content management, and media administration.';
+      const oldSummary = project.description === 'A property website connected to listing, content and enquiry management.' ||
+        project.description === 'Full-stack luxury real estate website with integrated CRM, lead pipeline, analytics dashboard, content management, and media administration.';
       return { ...project, description: oldSummary && current ? current.description : project.description, links: { ...project.links, demo: project.links.demo.replace(/^http:\/\/citicompass\.netlify\.app/, 'https://citicompass.netlify.app') } };
     }
-    if (key === 'missionsaidinternational' && project.description === 'CMS-Driven NGO Platform with admin dashboard.') {
+    if (key === 'missionsaidinternational' && (
+      project.description === 'CMS-Driven NGO Platform with admin dashboard.' ||
+      project.description === 'An organisation website with publishing tools for its staff.'
+    )) {
       const current = initialContent.projects.find(p => projectKey(p.title) === key);
       return current ? { ...project, description: current.description } : project;
-    }
-    if (key === 'bxpense' && project.description === 'SaaS-style expense tracking application.') {
-      const current = initialContent.projects.find(p => projectKey(p.title) === key);
-      return current ? { ...project, description: current.description, fullDescription: current.fullDescription } : project;
-    }
-    if (key === 'nursenaija' && project.description === 'Offline Multilingual Healthcare Triage App.') {
-      const current = initialContent.projects.find(p => projectKey(p.title) === key);
-      return current ? { ...project, description: current.description, fullDescription: current.fullDescription } : project;
     }
     return project;
   });
@@ -135,13 +119,18 @@ function isForthcomingProject(project: Project) {
   });
 }
 
+// Older CMS snapshots can still mark archived work as published.
+const archivedIds = new Set(['1769891319657', '1769891589216']);
+const archivedTitles = new Set(['nursenaija', 'bxpense']);
+
 export function orderedProjects(projects: Project[]) {
-  const order = ['citicompassdevelopmentsplatform', 'missionsaidinternational', 'valet', 'nursenaija'];
+  const order = ['citicompassdevelopmentsplatform', 'missionsaidinternational', 'valet'];
   const priority = (project: Project) => {
-    const key = projectKey(project.title), index = order.indexOf(key);
-    return index >= 0 ? index : key === 'bxpense' ? 6 : 5;
+    const index = order.indexOf(projectKey(project.title));
+    return index >= 0 ? index : order.length;
   };
-  // Keep the pre-launch project out of every public project list, even when
-  // an older CMS document contains a published copy.
-  return projects.filter(project => project.published && !isForthcomingProject(project)).slice().sort((a, b) => priority(a) - priority(b));
+  return projects
+    .filter(project => project.published && !isForthcomingProject(project) &&
+      !archivedIds.has(project.id) && !archivedTitles.has(projectKey(project.title)))
+    .sort((a, b) => priority(a) - priority(b));
 }

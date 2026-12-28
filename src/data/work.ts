@@ -1,7 +1,7 @@
 import type { Project } from '../types';
 import { orderedProjects, projectKey, projectNotes } from './portfolio';
 
-export type WorkCategory = 'website' | 'product' | 'ai' | 'other';
+export type WorkCategory = 'website' | 'product' | 'other';
 export type WorkProfile = {
   slug: string;
   name: string;
@@ -61,37 +61,10 @@ const profiles: Record<string, WorkProfile> = {
     result:'Developed a working web pilot for wardrobe entry, weekly planning, outfit changes and actual-wear records. Presented as an independent product study while active development is paused.',
     scope:'Product direction · Interaction design · Full-stack web development · Wardrobe planning logic',
   },
-  nursenaija: {
-    slug:'nursenaija', name:'NurseNaija', category:'ai', label:'Applied AI · Prototype', tone:'nurse', colour:'#c4d4c6',
-    headline:'Exploring more accessible healthcare communication.',
-    context:'Language can make communicating in a healthcare setting difficult. NurseNaija was an exploration of how multilingual software interfaces could support communication, using a prototype to investigate the interaction rather than claiming clinical readiness.',
-    approach:[
-      {title:'Start with the communication experience.',description:'Built React interaction flows and interface state around multilingual communication.'},
-      {title:'Explore a technical foundation.',description:'The prototype explored offline-first and translation-oriented workflows. Language capability and reliability would need independent evaluation before real-world use.'},
-      {title:'Keep the scope honest.',description:'Treat the interface as a demonstration of an idea. Clinical accuracy, safety and deployment were outside the evidence established by this prototype.'},
-    ],
-    flowTitle:'A prototype communication flow.',
-    flow:[{title:'Input',description:'Introduce a communication need'}, {title:'Interpret',description:'Explore multilingual interaction'}, {title:'Respond',description:'Review the interface output'}],
-    result:'A software prototype for demonstrating multilingual interaction flows and further evaluation. It is not a clinically validated product.',
-    scope:'Frontend prototyping · Interaction design · Application state · Applied AI exploration',
-  },
-  bxpense: {
-    slug:'bxpense', name:'Bxpense', category:'product', label:'Earlier work · Student project', tone:'bxpense', colour:'#ddd7c8',
-    headline:'Making shared expenses easier to understand.',
-    context:'Built with university roommates, Bxpense explored how a digital interface could make shared expenses and transaction information easier to organise. It was a student team project and an opportunity to practise practical product development.',
-    approach:[
-      {title:'Simplify transaction entry.',description:'Led the frontend implementation of transaction views and categorisation.'},
-      {title:'Make information useful at a glance.',description:'Built interactive dashboards and multi-currency interface flows around the application state.'},
-    ],
-    flowTitle:'A simple financial workflow.',
-    flow:[{title:'Record',description:'Enter and categorise transactions'}, {title:'Organise',description:'Display currency and transaction context'}, {title:'Review',description:'Explore the dashboard'}],
-    result:'A student side project exploring expense tracking, with frontend transaction and dashboard workflows.',
-    scope:'Frontend development · Dashboards · State management · Team collaboration',
-  },
 };
 
 export const workCategories = [
-  ['all','All work'], ['website','Websites'], ['product','Digital products'], ['ai','Applied AI'], ['other','Other work'],
+  ['all','All work'], ['website','Websites'], ['product','Digital products'], ['other','Other work'],
 ] as const;
 
 export function getWorkProfile(project: Project): WorkProfile {

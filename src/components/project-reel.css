@@ -134,3 +134,14 @@
   .jf .jf-scene:before { display:none }
   .reel-progress span { transform:none!important }
 }
+
+.jf .jf-scene .valet-phone { position:absolute; top:27%; left:21%; width:23%; rotate:-9deg; --bezel:clamp(2px,.26cqw,4px) }
+.jf .hero-threshold .jf-valet { left:66%; bottom:9%; font-size:7cqw }
+@media(min-width:761px) {
+  .jf .hero-cinema .valet-phone { top:21%; left:52%; width:14% }
+}
+@media(max-width:760px) {
+  .jf .hero-threshold .jf-valet { font-size:16cqw }
+  .jf .hero-cinema .valet-phone { top:auto; bottom:12%; left:13%; width:min(22%,108px) }
+  .jf .hero-cinema .jf-valet { left:65% }
+}

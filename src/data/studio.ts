@@ -1,3 +1,6 @@
+export const workDescription =
+  'Explore websites and digital products by J22 Studios, from the first brief to the finished experience.';
+
 export const founderDescription =
   'Meet Joseph Fatoye, founder of J22 Studios in Lagos. Work directly with Joseph on your brand identity and website, from the first brief to launch.';
 

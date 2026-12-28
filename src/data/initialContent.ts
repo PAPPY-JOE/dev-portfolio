@@ -28,7 +28,7 @@ export const initialContent: SiteContent = {
     },
     {
       "id": "1769884489751",
-      "description": "An organisation website with publishing tools for its staff.",
+      "description": "A website that lets the charity’s staff publish stories and updates themselves.",
       "features": [
         "Secure Firebase-backed admin dashboard,",
         "Content abstraction layer,",
@@ -60,7 +60,7 @@ export const initialContent: SiteContent = {
       ],
       "image": "https://res.cloudinary.com/dkjucbdpq/image/upload/v1770024954/gq0vlwpibdot2kfvya6i.png",
       "fullDescription": "A prototype exploring how multilingual interfaces could support communication in healthcare settings. The work covers React-based interaction flows and application state; it is presented here as a prototype, not a validated clinical product.",
-      "published": true,
+      "published": false,
       "links": {
         "repo": "https://github.com/PAPPY-JOE/nurse-naija",
         "demo": "https://nursenaija.netlify.app/"
@@ -82,7 +82,7 @@ export const initialContent: SiteContent = {
         "State Management"
       ],
       "image": "https://res.cloudinary.com/dkjucbdpq/image/upload/v1770024986/rnrxgd1fz6xycffg7ick.png",
-      "published": true,
+      "published": false,
       "links": {
         "repo": "#",
         "demo": "https://bxpense-3000.web.app/"
@@ -99,7 +99,7 @@ export const initialContent: SiteContent = {
     },
     {
       "id": "1779445656933",
-      "description": "A property website connected to listing, content and enquiry management.",
+      "description": "A property search for buyers and a dashboard for the team handling enquiries.",
       "features": [
         "Role-based admin dashboard with permission controls",
         "Lead capture and CRM pipeline management",

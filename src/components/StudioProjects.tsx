@@ -46,7 +46,7 @@ function Feature({ project, tone }: { project: Project; tone: Story }) {
         {tone === 'citi' && (
           <img className="jf-screen" src="/brand/j22-citicompass-home.webp" loading="lazy" alt="" />
         )}
-        {tone === 'valet' && <img className="jf-screen" src={project.image} loading="lazy" alt="" />}
+        {tone === 'valet' && <img className="valet-phone" src={project.image} loading="lazy" alt="" />}
         <div>
           {stories[tone].tags.map((tag) => (
             <span key={tag}>{tag}</span>

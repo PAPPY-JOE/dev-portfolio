@@ -133,7 +133,13 @@ html:has(.jf) { background:#f8f8f3; scrollbar-color:#989898 transparent }
 .jf .feature-mission .jf-art img { width:92%; height:auto; transform:rotate(-5deg); border-radius:.55vw; box-shadow:0 2vw 5vw #0003 }
 .jf .feature-citi .jf-art img:first-child { filter:brightness(.72) }
 .jf .jf-art .jf-screen { width:80%; box-shadow:0 1vw 3vw #0004; border-radius:.42vw }
-.jf .feature-valet .jf-art .jf-screen { width:29%; left:19%; transform:rotate(-8deg); border-radius:15%/7%; outline:4px solid #201e1a }
+.jf img.valet-phone {
+  aspect-ratio:1170/2532; height:auto; border-radius:14% / 6.5%;
+  outline:var(--bezel,4px) solid #191918; background:#191918;
+  box-shadow:0 0 0 1px #191918, 0 0 0 calc(var(--bezel,4px) + 1px) #8e8d88, 0 16px 28px #0004;
+}
+.jf .feature-valet .jf-art .valet-phone { width:26%; left:19%; top:10%; transform:rotate(-8deg); --bezel:clamp(2px,.32vw,5px) }
+.jf .feature-valet:hover .jf-art .valet-phone { transform:rotate(-4deg) translateY(-3%) }
 .jf-art>div { position:absolute; bottom:5%; left:5%; display:flex; gap:5px; font-size:clamp(12px,1.05vw,17px) }
 .jf-art span { background:#fffe; padding:.45em 1em; color:#111; border-radius:2em }
 .jf-feature:hover .jf-art img:first-child { transform:scale(1.075) }
@@ -149,6 +155,14 @@ html:has(.jf) { background:#f8f8f3; scrollbar-color:#989898 transparent }
 .jf-walk { display:grid; grid-template-columns:1fr 1fr; padding:5vw; align-items:center; gap:6%; border-radius:var(--radius); background:#f0ede4; color:#151512; --brand:#395130; --accent:#425432 }
 .jf-walk.walk-mission { background:#e6f1e7; --brand:#1c533c }
 .jf-walk.walk-valet { background:#e6f0ff; --brand:#143c86 }
+.walk-valet .jf-demo {
+  max-width:290px; padding:24px 16px; border-radius:38px; border:5px solid #191918;
+  box-shadow:0 0 0 1px #8e8d88, 0 20px 46px #142a5226;
+}
+.walk-valet .jf-demo::before,.walk-valet .jf-demo::after {
+  content:''; display:block; background:#191918; border-radius:20px; margin:-14px auto 12px; width:28%; height:14px;
+}
+.walk-valet .jf-demo::after { width:40%; height:4px; margin:20px auto -14px }
 .jf-walk small { display:block; margin-top:1.7em; font-size:.82em; color:#535550 }
 .jf .jf-walk h2 { margin:.46em 0 .42em; font-size:clamp(42px,4.5vw,80px) }
 .jf-walk>div:first-child>p:not(.jf-label),.jf-founder p:not(.jf-label),.jf-background>p { font-size:clamp(18px,1.6vw,27px); line-height:1.4; max-width:42ch }
@@ -217,7 +231,7 @@ html:has(.jf) { background:#f8f8f3; scrollbar-color:#989898 transparent }
 .jf .jf-contact .form-shell :is(input:not([type=radio]),select,textarea) { background:#292a26; font-size:16px }
 .studio.jf .wrap { width:min(88%,1440px) }
 .jf .archive-art,.jf .work-case-art,.jf .planner-panel { border-radius:var(--radius) }
-.jf :is(.archive-intro,.case-story,.case-section-heading,.planner-intro,.work-contact) :is(h1,h2) em { font:inherit; letter-spacing:inherit; color:inherit }
+.jf :is(.case-story,.case-section-heading,.planner-intro,.work-contact) :is(h1,h2) em { font:inherit; letter-spacing:inherit; color:inherit }
 .jf .contact-orbit { width:82px; height:82px; background:var(--lime) }
 .jf .signature-pointer[data-mode=explore] .signature-pointer-centre { background:var(--lime) }
 @media(hover:hover) and (pointer:fine) { .jf[data-custom-pointer=explore] .jf-feature { cursor:none } }
