@@ -3,7 +3,7 @@ import { ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { orderedProjects, researchUrl } from '../data/portfolio';
-import { founderDescription, services } from '../data/studio';
+import { founderDescription, founderEmail, services } from '../data/studio';
 import { plannerHref } from '../data/planner';
 import { isFirebaseConfigured, submitContactMessage } from '../services/firebase';
 import { Action, ActionContent, PageFrame } from './StudioFrame';
@@ -127,6 +127,9 @@ export function StudioFounder() {
           build products of my own, including Valet, a wardrobe planner.
         </p>
         <div className="jf-links founder-socials">
+          <a className="jf-quiet" href={'mailto:' + founderEmail}>
+            {founderEmail} <ArrowUpRight aria-hidden />
+          </a>
           <a className="jf-quiet" href={researchUrl}>
             Engineering research <ArrowUpRight />
           </a>
@@ -228,6 +231,9 @@ function EnquiryForm() {
             {content.social.email} <ArrowUpRight />
           </a>
         </div>
+        <Link className="jf-quiet jf-careers-link" to="/careers">
+          Join the team <ArrowUpRight aria-hidden />
+        </Link>
         <details id="say-hello">
           <summary>
             Just want to say hello? <Plus />
@@ -292,7 +298,7 @@ function EnquiryForm() {
                     {[
                       'A project enquiry',
                       'Collaboration',
-                      'Career or research',
+                      'Research',
                       'General conversation',
                       'Something else',
                     ].map((item) => (

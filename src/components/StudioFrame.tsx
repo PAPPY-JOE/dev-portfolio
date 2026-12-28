@@ -152,6 +152,7 @@ function Footer() {
             <Link to="/work">All work</Link>
             <Link to="/#services">Services</Link>
             <Link to="/joseph">Meet Joseph</Link>
+            <Link to="/careers">Careers</Link>
             <Link to="/#faq">FAQs</Link>
             {isAuthenticated && <Link to="/admin">Admin</Link>}
           </div>

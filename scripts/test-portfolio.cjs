@@ -10,6 +10,20 @@ const { renderToStaticMarkup } = require('react-dom/server');
 for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (mod, file) => mod._compile(ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020 } }).outputText, file);
 const { initialContent } = require('../src/data/initialContent.ts');
 const { refreshPortfolioContent, orderedProjects } = require('../src/data/portfolio.ts');
+const saved = structuredClone(initialContent);
+const citi = saved.projects.find(p => p.title.startsWith('CitiCompass'));
+saved.social.email = 'fatoyejoseph@gmail.com';
+for (const protocol of ['http', 'https']) {
+  citi.links.demo = protocol + '://citicompass.netlify.app/';
+  const restored = refreshPortfolioContent(saved);
+  assert.equal(restored.social.email, 'hello@j22studios.com');
+  assert.equal(restored.projects.find(p => p.id === citi.id).links.demo, 'https://citicompassdev.com/');
+}
+citi.links.demo = 'https://example.com/updatedContact/';
+saved.social.email = 'updatedContact@example.com';
+const updatedContact = refreshPortfolioContent(saved);
+assert.equal(updatedContact.social.email, saved.social.email);
+assert.equal(updatedContact.projects.find(p => p.id === citi.id).links.demo, citi.links.demo);
 const legacy = structuredClone(initialContent);
 legacy.projects = legacy.projects.filter(project => project.id !== 'valet');
 legacy.experience = legacy.experience.filter(job => job.company !== 'Valet');

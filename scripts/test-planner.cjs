@@ -29,5 +29,5 @@ assert.equal(briefSummary(brief).find(row=>row.label==='Audience / users').value
 assert.ok(validateBriefStep({...brief,email:'invalid'},3));
 const html=fs.readFileSync('dist/plan/index.html','utf8');
 assert.match(html,/<title>Plan a project \| J22 Studios<\/title>/);
-assert.match(html,/https:\/\/josephfatoye\.netlify\.app\/plan/);
+assert.match(html,/https:\/\/j22studios\.com\/plan/);
 console.log('Planner validation, summary, budget handling and route metadata passed.');
