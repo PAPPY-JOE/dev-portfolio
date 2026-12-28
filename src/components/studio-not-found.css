@@ -1,0 +1,19 @@
+.jf .lost-page {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:calc(100svh - 92px);
+  text-align:center;
+  padding:clamp(48px,7vh,94px) 0 clamp(76px,12vh,148px);
+}
+.lost-mark { width:min(100%,78vh,700px); margin-bottom:clamp(22px,4vh,52px) }
+.jf .lost-page h1 { font-size:clamp(38px,10.6vw,90px); letter-spacing:-.07em }
+.lost-page h1 em { font-family:Lora,serif; letter-spacing:-.08em }
+.jf .lost-page p { margin:1em auto 1.55em; font-size:clamp(17px,1.55vw,24px); color:var(--muted); text-wrap:balance }
+.lost-page .jf-links { justify-content:center; flex-wrap:wrap }
+@media(prefers-reduced-motion:no-preference) {
+  .lost-pupil { transform:translate(var(--eye-x,5px),var(--eye-y,4px)); transition:transform .15s ease-out }
+  .lost-eye { transform-origin:center; transform-box:fill-box; animation:lost-blink 5.6s 1s infinite }
+  @keyframes lost-blink { 0%,5%,9% { transform:scaleY(1) } 2%,7% { transform:scaleY(.08) } }
+}

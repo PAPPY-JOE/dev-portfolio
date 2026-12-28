@@ -9,7 +9,6 @@ const palettes: Record<string, string> = {
   citicompassdevelopmentsplatform: '#bfcbd2',
   missionsaidinternational: '#e4c9ae',
   valet: '#bdbdb6',
-  nursenaija: '#d2d7bf',
 };
 const safeLink = (url: string) => /^https?:\/\//i.test(url) ? url : undefined;
 

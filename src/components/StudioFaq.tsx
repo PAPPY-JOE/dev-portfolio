@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import './studio-faq.css';
 
 const topics: { name: string; questions: [string, ReactNode][] }[] = [
   { name: 'Getting started', questions: [
-    ['What kind of projects do you take on?', 'I work with individuals, businesses and organisations on brand direction, websites, digital products and the systems behind them. I’m particularly interested in ideas that bring creativity and technology together.'],
+    ['What kind of projects do you take on?', 'We help people and organisations build their brand, design a website or improve the systems behind it.'],
     ['Can you help me build a brand from scratch?', 'Yes. We can define what makes your brand distinctive, clarify who it serves, develop its visual direction and plan how it shows up online. A website and content templates can be part of that work.'],
     ['Do I need everything figured out before getting in touch?', 'No. Tell me where you are, what you want to achieve and what is holding you back. We can work out a sensible starting point together.'],
     ['What happens after I make an enquiry?', 'I’ll review your idea and, if it looks like a good fit, arrange a conversation to understand your goals, priorities and constraints. We can then agree on the scope and next steps.'],
@@ -41,11 +41,11 @@ const topics: { name: string; questions: [string, ReactNode][] }[] = [
 export function StudioFaq() {
   const [active, setActive] = useState(0);
   const topic = topics[active];
-  return <section className="wrap section faq" id="faq" aria-labelledby="faq-title">
+  return <section className="jf-bound section faq" id="faq" aria-labelledby="faq-title">
     <div>
-      <p className="eyebrow">06 / A few things you might ask</p>
-      <h2 id="faq-title">Good to <em>know.</em></h2>
-      <p>From the first conversation to life after launch, here are answers to the questions that matter when choosing a creative and technical partner.</p>
+      <p className="jf-label">FAQs</p>
+      <h2 id="faq-title">Good to know.</h2>
+      <p>A few things clients ask before we get started.</p>
       <a className="textlink faq-contact" href="#say-hello">Have another question? <ArrowUpRight size={19} strokeWidth={1.6} aria-hidden="true"/></a>
     </div>
     <div>
@@ -54,7 +54,7 @@ export function StudioFaq() {
       </div>
       <p className="faq-topic-count" role="status">{topic.name} · {topic.questions.length} questions</p>
       <div className="faq-list" id="faq-questions" aria-label={topic.name}>
-        {topic.questions.map(([question,answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary>{typeof answer === 'string' ? <p>{answer}</p> : answer}</details>)}
+        {topic.questions.map(([question,answer]) => <details key={question}><summary>{question}<span aria-hidden="true"><Plus size="1em" /></span></summary>{typeof answer === 'string' ? <p>{answer}</p> : answer}</details>)}
       </div>
     </div>
   </section>;

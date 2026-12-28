@@ -1,1 +1,3 @@
-/*    /index.html   200
+# The build emits HTML for the public routes and 404.html for missing pages.
+/login  /index.html  200
+/admin  /index.html  200

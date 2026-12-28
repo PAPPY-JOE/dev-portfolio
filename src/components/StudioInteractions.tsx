@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type RefObject } from 'react';
-import { ArrowUpRight, Asterisk } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import './studio-interactions.css';
 
@@ -31,7 +31,7 @@ export function StudioInteractions({ root, blocked, contactHref = "#contact" }: 
     };
     const move = (event: PointerEvent) => {
       if (!media.matches || event.pointerType !== 'mouse' || !(event.target instanceof Element) ||
-        event.buttons || event.target.closest('input, textarea, select, label, [contenteditable], dialog, .studio-opening')) {
+        event.buttons || event.target.closest('.jf-action, input, textarea, select, label, [contenteditable], dialog, .studio-opening')) {
         clear(); return;
       }
       const art = event.target.closest<HTMLButtonElement>('[data-cursor="explore"]:not(:disabled)');
@@ -115,9 +115,9 @@ export function StudioInteractions({ root, blocked, contactHref = "#contact" }: 
     <a className="contact-orbit" href={contactHref} onClick={event=>{if(contactHref.startsWith("/") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button===0){event.preventDefault();navigate(contactHref);}}} ref={shortcut} aria-label="Let's talk about your project" aria-hidden="true" tabIndex={-1}>
       <svg viewBox="0 0 112 112" className="contact-orbit-lettering" aria-hidden="true" focusable="false">
         <defs><path id={circleId} d="M 56,56 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0"/></defs>
-        <text><textPath href={'#'+circleId} textLength="249">GOOD IDEAS • LET’S MAKE THEM REAL • </textPath></text>
+        <text><textPath href={'#'+circleId} textLength="249">BUILT TO WORK • MADE TO FEEL •  </textPath></text>
       </svg>
-      <span className="contact-orbit-core" aria-hidden="true"><Asterisk size={32} strokeWidth={1.65}/><ArrowUpRight size={24} strokeWidth={1.8}/></span>
+      <span className="contact-orbit-core" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 120 120" fill="currentColor"><path d="M15 102V54A45 45 0 1 1 105 54V102L74 86V35L46 51V86Z"/></svg><ArrowUpRight size={24} strokeWidth={1.8}/></span>
     </a>
   </>;
 }

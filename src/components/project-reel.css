@@ -1,0 +1,158 @@
+/* The arch borrows the upper arc of the Threshold mark. */
+.jf-hero {
+  container-type:inline-size; position:relative; isolation:isolate; width:min(89%,1480px);
+  margin:clamp(32px,3.5vw,70px) auto clamp(44px,4.2vw,100px);
+  display:grid; grid-template-columns:54% 42%; justify-content:space-between; align-items:center;
+}
+.jf-copy { padding-bottom:3cqw }
+.jf .lagos-time { display:flex; align-items:center; gap:9px; font-size:clamp(14px,1.23cqw,19px); letter-spacing:-.02em }
+.lagos-time span { color:var(--muted); font-variant-numeric:tabular-nums; padding-left:12px; border-left:1px solid var(--line); line-height:1 }
+.jf .jf-copy h1 {
+  font-size:9.04cqw; margin:2.55cqw 0 3cqw;
+  letter-spacing:-.07em; line-height:.97; white-space:nowrap; text-wrap:nowrap; -webkit-text-stroke:.014em;
+}
+.jf-copy h1 span { display:block; animation:line-in .7s cubic-bezier(.17,.76,.26,1) backwards }
+.jf-copy h1 span+span { animation-delay:.09s }
+.jf-copy h1 em { display:inline-block; position:relative; font:italic .97em/1 Lora,serif; letter-spacing:-.082em; -webkit-text-stroke:0 }
+.jf-copy h1 svg { width:107%; position:absolute; left:1%; bottom:-.19em; color:#b0e52f; transform:rotate(-2deg); overflow:visible }
+.jf-copy h1 path { stroke-dasharray:340; animation:pen-in .6s .51s ease-out backwards }
+@keyframes pen-in { from { stroke-dashoffset:340 } }
+@keyframes line-in { from { opacity:0; transform:translateY(.55em); clip-path:inset(-20% -15% 100%) } to { clip-path:inset(-20% -15% -40%) } }
+.jf .studio-deck { max-width:22em; font-size:clamp(17px,1.8cqw,28px); line-height:1.32; letter-spacing:-.04em }
+.jf-copy .jf-links { margin-top:2.65cqw; gap:clamp(16px,2.3cqw,40px) }
+.jf .jf-copy .jf-action { min-height:clamp(46px,4.1cqw,64px); font-size:clamp(15px,1.39cqw,22px); padding-inline:1.45em }
+.jf-copy .jf-action-icon { rotate:90deg }
+.jf-bio { gap:.48em; white-space:nowrap; font-size:clamp(14px,1.35cqw,21px); min-height:44px }
+.jf .jf-bio img { width:2.1em; aspect-ratio:1; border-radius:50%; margin-right:.18em; transition:scale .3s }
+.jf-bio:hover img { scale:1.14 }
+.jf-bio:hover { text-decoration:underline!important; text-underline-offset:.25em }
+.jf-film { min-width:0; position:relative }
+.jf .jf-scene {
+  position:relative; isolation:isolate; display:block; overflow:hidden;
+  aspect-ratio:1/.99; border-radius:50% 50% 4% 4% / 50.5% 50.5% 4% 4%; background:#153932;
+}
+.jf .jf-scene:focus-visible { outline-offset:5px }
+.jf .jf-scene>img:first-child { height:100%; object-fit:cover; animation:reel-pan 10.5s linear both }
+.jf .jf-scene.scene-valet img { object-position:88% center }
+.jf-scene:after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 60%,#0003); pointer-events:none }
+.jf .jf-scene:before { content:''; position:absolute; inset:0; background:var(--lime); z-index:2; animation:open-arch .65s cubic-bezier(.65,.02,.3,1) forwards; pointer-events:none }
+@keyframes open-arch { to { transform:translateY(-100%) } }
+@keyframes reel-pan { from { scale:1 } to { scale:1.065 } }
+.jf .jf-valet { position:absolute; z-index:1; color:white; bottom:9%; left:50%; transform:translateX(-50%); font:italic 400 8.8cqw/1 Lora,Georgia,serif; letter-spacing:-.09em }
+.jf .jf-scene.scene-citi img:first-child { filter:brightness(.75) }
+.jf .jf-scene .jf-site,.jf .jf-scene.scene-mission>img:first-child { position:absolute; width:86%; height:auto; top:33%; left:7%; border-radius:.6cqw; box-shadow:0 2cqw 6cqw #0006; animation:reel-float 10.5s ease-in-out both }
+.jf .jf-scene.scene-mission { background:linear-gradient(135deg,#14372d,#76ab82) }
+@keyframes reel-float { from { transform:translateY(8%) rotate(4deg) } to { transform:translateY(-4%) rotate(-3deg) } }
+.jf .jf-film[data-playing=false] .jf-scene img { animation-play-state:paused }
+.jf a.studio-seal { position:absolute; top:54%; left:-10.5%; width:25.5%; color:#111210; border-radius:50%; rotate:-12deg; transition:transform .44s cubic-bezier(.14,.67,.25,1.45) }
+.studio-seal>svg { width:100%; fill:currentColor; display:block; overflow:visible }
+.studio-seal text { font:700 12px DM,sans-serif; letter-spacing:.085em }
+/* Keep the Threshold upright while the lettering turns. */
+.studio-seal .seal-mark { transform-origin:center; rotate:12deg; transition:rotate .44s cubic-bezier(.14,.67,.25,1.45) }
+.studio-seal:is(:hover,:focus-visible) .seal-mark { rotate:-14deg }
+.studio-seal:is(:hover,:focus-visible) { transform:rotate(26deg) scale(1.09) }
+.jf-controls { margin-top:10px; gap:5px; font-size:clamp(14px,1.24cqw,19px) }
+.reel-count { font-size:.82em; letter-spacing:.04em; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--muted); margin-right:.7em }
+.jf-controls a { display:flex; align-items:center; gap:.32em; min-height:44px; line-height:1.1 }
+.jf-controls a:hover { text-decoration:underline; text-underline-offset:4px }
+.reel-progress { flex:1; margin:0 .65em; height:2px; background:var(--line) }
+.reel-progress span { display:block; height:100%; background:currentColor; transform-origin:left }
+.jf-controls button { flex:none; width:38px; height:40px; border-radius:50%; display:grid; place-items:center; transition:background .2s,color .2s }
+.jf-controls button:hover { background:var(--lime); color:#111210 }
+.studio-ribbon { display:flex; overflow-x:auto; padding-block:clamp(22px,2.45vw,48px); background:#171815; color:#fafaf6; scroll-padding-inline:16px }
+.studio-ribbon-group { display:flex; flex:none; min-width:100%; justify-content:space-around; white-space:nowrap }
+.studio-ribbon-group[aria-hidden=true] { display:none }
+.studio-ribbon a { display:flex; gap:1em; margin-inline:1.25em; align-items:center; letter-spacing:-.045em; font-size:clamp(21px,2.15vw,45px) }
+.studio-ribbon a:focus-visible { outline-color:var(--lime) }
+.studio-ribbon svg { width:1.04em; height:1.04em; color:var(--lime); transition:rotate .6s cubic-bezier(.13,.69,.3,1.6) }
+/* Each group moves its own full width. Keyboard and reduced-motion users get one scrollable row. */
+@keyframes ribbon-slide { to { transform:translateX(-100%) } }
+@media(prefers-reduced-motion:no-preference) {
+  .studio-ribbon:not(:has(:focus-visible)) { overflow:clip }
+  .studio-ribbon:not(:has(:focus-visible)) .studio-ribbon-group { display:flex; animation:ribbon-slide 10s linear infinite }
+  .studio-ribbon[data-held=true] .studio-ribbon-group { animation-play-state:paused }
+}
+@media(hover:hover) {
+  .studio-ribbon:hover .studio-ribbon-group { animation-play-state:paused }
+  .studio-ribbon a:hover { color:var(--lime) }
+  .studio-ribbon a:hover svg { rotate:135deg }
+}
+
+/* Alternative layouts use the same reel, controls and published project data. */
+.hero-cinema { display:block; margin-top:20px; border-radius:28px; overflow:hidden; color:white; --line:#fff6; --muted:#fffd; --accent:var(--lime) }
+.hero-cinema .jf-copy { position:absolute; left:5%; top:43%; translate:0 -50%; z-index:2; padding:0; pointer-events:none }
+.hero-cinema .jf-links a { pointer-events:auto }
+.hero-cinema .jf-copy h1 { font-size:7.45cqw; margin:.24em 0 .37em }
+.hero-cinema .studio-deck { font-size:clamp(16px,1.55cqw,24px) }
+.hero-cinema .jf-scene { aspect-ratio:1.97; border-radius:0 }
+.hero-cinema .jf-film:before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#091020dd,transparent 72%),linear-gradient(transparent 67%,#0009); z-index:1; pointer-events:none }
+.hero-cinema .jf-controls { position:absolute; bottom:2.5%; left:5%; right:5%; z-index:2 }
+.hero-cinema .studio-seal { display:none }
+.hero-cinema .jf-valet { left:76%; bottom:21%; font-size:7cqw }
+.hero-cinema .jf-scene .jf-site,.hero-cinema .jf-scene.scene-mission>img:first-child { width:43%; left:54%; top:27% }
+.hero-poster { display:flex; flex-direction:column; text-align:center; margin-block:4.2vw 6vw }
+.hero-poster .jf-copy { padding:0 }
+.hero-poster :is(.lagos-time,.jf-links) { justify-content:center }
+.hero-poster .jf-copy h1 { font-size:11.7cqw; margin:.18em 0 .31em; line-height:.9 }
+.hero-poster .jf-copy h1 span:first-child { translate:-6% }
+.hero-poster .jf-copy h1 span+span { translate:7% }
+.hero-poster .studio-deck { margin:auto; max-width:26em }
+.hero-poster .j22-twins { width:14cqw; position:absolute; left:1%; top:39%; rotate:-9deg }
+@media(max-width:1000px) {
+  .jf-hero { width:92%; grid-template-columns:53% 43% }
+  .jf-controls { gap:1px }
+  .jf-controls button { width:34px }
+  .jf .jf-copy .jf-links { gap:16px }
+  .jf-copy .jf-links { margin-top:24px }
+  .hero-cinema .jf-scene { aspect-ratio:1.6 }
+}
+@media(max-width:760px) {
+  .jf-hero { margin-block:42px 32px; display:flex; flex-direction:column; gap:38px; width:90% }
+  .jf-copy { padding:0; width:100% }
+  .jf .jf-copy h1 { font-size:16.5cqw; margin:5.5cqw 0 6.2cqw }
+  .jf .studio-deck { font-size:clamp(16px,4.9cqw,23px); max-width:23em }
+  .jf .jf-copy .jf-action { padding-inline:1.25em; font-size:14px }
+  .jf-copy .jf-links { margin-top:20px }
+  .jf .lagos-time { font-size:13px }
+  .jf-film { width:97%; margin-left:3% }
+  .jf .jf-valet { font-size:19cqw }
+  .jf a.studio-seal { left:-6%; width:27% }
+  .jf .jf-controls { font-size:14px; margin-top:6px }
+  .reel-count { margin-right:6px }
+  .reel-progress { margin:0 4px }
+  .hero-cinema { width:94%; margin-top:24px }
+  .hero-cinema .jf-copy { left:6%; top:30%; width:88% }
+  .hero-cinema .jf-copy h1 { font-size:13.5cqw; margin:.23em 0 .38em }
+  .hero-cinema .studio-deck { font-size:clamp(15px,4cqw,21px); max-width:20em }
+  .hero-cinema .jf-film { width:100%; margin:0 }
+  .hero-cinema .jf-scene { aspect-ratio:auto; height:clamp(595px,158cqw,820px) }
+  .hero-cinema .jf-film:before { background:linear-gradient(#000c, #0007 47%, transparent 76%, #000a) }
+  .hero-cinema .jf-scene.scene-valet img { object-position:84% center }
+  .hero-cinema .jf-valet { left:50%; bottom:14%; font-size:17cqw }
+  .hero-cinema .jf-scene .jf-site,.hero-cinema .jf-scene.scene-mission>img:first-child { width:77%; left:11%; top:57% }
+  .hero-poster .jf-copy h1 { font-size:14cqw }
+  .jf .hero-poster .jf-copy h1 span { translate:none }
+  .hero-poster .j22-twins { position:static; width:48cqw }
+}
+@media(max-width:389px) {
+  .jf .jf-copy .jf-links { gap:12px }
+  .jf-copy .jf-bio { font-size:13px; gap:4px }
+  .jf .jf-bio img { width:28px }
+  .jf .jf-copy .jf-action { font-size:13px; padding-inline:1em }
+  .hero-cinema .jf-bio svg { display:none }
+}
+@media(prefers-reduced-motion:reduce) {
+  .jf .jf-scene:before { display:none }
+  .reel-progress span { transform:none!important }
+}
+
+.jf .jf-scene .valet-phone { position:absolute; top:27%; left:21%; width:23%; rotate:-9deg; --bezel:clamp(2px,.26cqw,4px) }
+.jf .hero-threshold .jf-valet { left:66%; bottom:9%; font-size:7cqw }
+@media(min-width:761px) {
+  .jf .hero-cinema .valet-phone { top:21%; left:52%; width:14% }
+}
+@media(max-width:760px) {
+  .jf .hero-threshold .jf-valet { font-size:16cqw }
+  .jf .hero-cinema .valet-phone { top:auto; bottom:12%; left:13%; width:min(22%,108px) }
+  .jf .hero-cinema .jf-valet { left:65% }
+}

@@ -28,7 +28,7 @@ export const initialContent: SiteContent = {
     },
     {
       "id": "1769884489751",
-      "description": "An organisation website with publishing tools for its staff.",
+      "description": "A website that lets the charity’s staff publish stories and updates themselves.",
       "features": [
         "Secure Firebase-backed admin dashboard,",
         "Content abstraction layer,",
@@ -60,7 +60,7 @@ export const initialContent: SiteContent = {
       ],
       "image": "https://res.cloudinary.com/dkjucbdpq/image/upload/v1770024954/gq0vlwpibdot2kfvya6i.png",
       "fullDescription": "A prototype exploring how multilingual interfaces could support communication in healthcare settings. The work covers React-based interaction flows and application state; it is presented here as a prototype, not a validated clinical product.",
-      "published": true,
+      "published": false,
       "links": {
         "repo": "https://github.com/PAPPY-JOE/nurse-naija",
         "demo": "https://nursenaija.netlify.app/"
@@ -82,7 +82,7 @@ export const initialContent: SiteContent = {
         "State Management"
       ],
       "image": "https://res.cloudinary.com/dkjucbdpq/image/upload/v1770024986/rnrxgd1fz6xycffg7ick.png",
-      "published": true,
+      "published": false,
       "links": {
         "repo": "#",
         "demo": "https://bxpense-3000.web.app/"
@@ -99,7 +99,7 @@ export const initialContent: SiteContent = {
     },
     {
       "id": "1779445656933",
-      "description": "A property website connected to listing, content and enquiry management.",
+      "description": "A property search for buyers and a dashboard for the team handling enquiries.",
       "features": [
         "Role-based admin dashboard with permission controls",
         "Lead capture and CRM pipeline management",
@@ -136,8 +136,8 @@ export const initialContent: SiteContent = {
     }
   ],
   "about": {
-    "bio": "I’m Joseph Fatoye, a mechatronics engineering graduate, independent builder and lifelong learner. I like making the complicated feel simple, whether that means a digital product, a website or an intelligent system.\n\nWhat connects my work is a curiosity about people, technology and the things we can make possible when the two meet.",
-    "profileImage": "/explorations/portraits/joseph-studio.webp",
+    "bio": "Your best clients already know why they chose you. My job is to make that clear to someone meeting you for the first time.\n\nI founded J22 Studios in Lagos, where I lead creative direction and delivery. We’ll work out what sets your business apart and how to express it through your identity and website. At each stage, I’ll show you what I recommend and why.",
+    "profileImage": "/brand/joseph-j22.webp",
     "education": {
       "gpa": "4.89/5.00",
       "school": "Bowen University",
@@ -383,7 +383,7 @@ export const initialContent: SiteContent = {
     "bio": "I help people and organisations turn good ideas into distinctive brands, thoughtful digital experiences and systems that work.",
     "location": "Lagos, NG",
     "subtitle": "Built to work. Made to feel.",
-    "profileImage": "/explorations/portraits/joseph-navy.webp",
+    "profileImage": "/brand/joseph-j22-avatar.webp",
     "name": "Joseph Fatoye"
   },
   "experience": [

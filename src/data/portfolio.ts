@@ -23,19 +23,29 @@ export const projectNotes: Record<string, ProjectNotes> = {
     decisions: ['Built a multi-page React website and a Firebase-backed content dashboard.', 'Designed publishing controls so non-technical staff can manage content.'],
     outcome: 'A public website with an administrative workflow for content updates.',
   },
-  nursenaija: {
-    role: 'Prototype developer', status: 'Prototype',
-    problem: 'Explore more accessible multilingual communication interfaces for healthcare settings.',
-    decisions: ['Built the interface and state-driven communication flows in React.', 'Kept the project framed as a prototype whose capabilities need further evaluation.'],
-    outcome: 'A software prototype for demonstration and further evaluation.',
-  },
-  bxpense: {
-    role: 'Frontend lead, student team', status: 'University side project',
-    problem: 'Explore expense tracking with university roommates.',
-    decisions: ['Built transaction views, dashboards and multi-currency interface flows.'],
-    outcome: 'A student side project, rather than a previous startup I founded.',
-  },
 };
+
+function refreshAboutBio(bio: string) {
+  const previousBio = "I’m Joseph Fatoye, a mechatronics engineering graduate, independent builder and lifelong learner. I like making the complicated feel simple, whether that means a digital product, a website or an intelligent system.\n\nWhat connects my work is a curiosity about people, technology and the things we can make possible when the two meet.";
+  const previousStudioBio = "I’m the founder of J22 Studios and a mechatronics engineer. I lead brand and website projects in Lagos. I work directly with clients to define the brief, guide design decisions and see each project through to launch.\n\nI’m interested in what happens on both sides of a website. For CitiCompass, that meant making it easy to explore a property and giving the team a way to follow up on each enquiry.";
+  if (bio === previousStudioBio || bio === previousBio || bio.startsWith('I am a Frontend Engineer with 5+ years') ||
+      bio.startsWith('I’m a software engineer with a mechatronics background. I work across interfaces')) {
+    return initialContent.about.bio;
+  }
+  return bio.replace(/\bJF22 Studios\b/g, 'J22 Studios').replace(/mechatronics (?:engineering )?graduate\b/gi, 'mechatronics engineer');
+}
+
+const previousPortraits = {
+  hero: ['/explorations/portraits/joseph-navy.webp', 'https://avatars.githubusercontent.com/u/65419351?v=4'],
+  about: [
+    '/explorations/portraits/joseph-studio.webp',
+    'https://res.cloudinary.com/dkjucbdpq/image/upload/v1770026629/yxpig1jdzzd6baa5gkbx.jpg',
+  ],
+};
+
+function refreshPortrait(section: keyof typeof previousPortraits, image: string) {
+  return !image || previousPortraits[section].includes(image) ? initialContent[section].profileImage : image;
+}
 
 const legacyHero = [
   'I build web products that make complex workflows easier to use, from public websites to the systems behind them. My work spans React, TypeScript and full-stack application development.',
@@ -54,20 +64,16 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
     }
     if (key === 'citicompassdevelopmentsplatform') {
       const current = initialContent.projects.find(p => projectKey(p.title) === key);
-      const oldSummary = project.description === 'Full-stack luxury real estate website with integrated CRM, lead pipeline, analytics dashboard, content management, and media administration.';
+      const oldSummary = project.description === 'A property website connected to listing, content and enquiry management.' ||
+        project.description === 'Full-stack luxury real estate website with integrated CRM, lead pipeline, analytics dashboard, content management, and media administration.';
       return { ...project, description: oldSummary && current ? current.description : project.description, links: { ...project.links, demo: project.links.demo.replace(/^http:\/\/citicompass\.netlify\.app/, 'https://citicompass.netlify.app') } };
     }
-    if (key === 'missionsaidinternational' && project.description === 'CMS-Driven NGO Platform with admin dashboard.') {
+    if (key === 'missionsaidinternational' && (
+      project.description === 'CMS-Driven NGO Platform with admin dashboard.' ||
+      project.description === 'An organisation website with publishing tools for its staff.'
+    )) {
       const current = initialContent.projects.find(p => projectKey(p.title) === key);
       return current ? { ...project, description: current.description } : project;
-    }
-    if (key === 'bxpense' && project.description === 'SaaS-style expense tracking application.') {
-      const current = initialContent.projects.find(p => projectKey(p.title) === key);
-      return current ? { ...project, description: current.description, fullDescription: current.fullDescription } : project;
-    }
-    if (key === 'nursenaija' && project.description === 'Offline Multilingual Healthcare Triage App.') {
-      const current = initialContent.projects.find(p => projectKey(p.title) === key);
-      return current ? { ...project, description: current.description, fullDescription: current.fullDescription } : project;
     }
     return project;
   });
@@ -90,12 +96,12 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
       location: ['Remote', 'NG (Remote)', 'Lagos, Nigeria'].includes(saved.hero.location) ? initialContent.hero.location : saved.hero.location,
       subtitle: ['Useful software. Built with care.', 'Building accessible, pixel-perfect web experiences', 'Turning complex workflows into usable digital systems.'].includes(saved.hero.subtitle) ? initialContent.hero.subtitle : saved.hero.subtitle,
       bio: legacyHero.includes(saved.hero.bio) ? initialContent.hero.bio : saved.hero.bio,
-      profileImage: !saved.hero.profileImage || saved.hero.profileImage === 'https://avatars.githubusercontent.com/u/65419351?v=4' ? initialContent.hero.profileImage : saved.hero.profileImage,
+      profileImage: refreshPortrait('hero', saved.hero.profileImage),
     },
     about: {
       ...saved.about,
-      profileImage: !saved.about.profileImage || saved.about.profileImage === 'https://res.cloudinary.com/dkjucbdpq/image/upload/v1770026629/yxpig1jdzzd6baa5gkbx.jpg' ? initialContent.about.profileImage : saved.about.profileImage,
-      bio: (saved.about.bio.startsWith('I am a Frontend Engineer with 5+ years') || saved.about.bio.startsWith('I’m a software engineer with a mechatronics background. I work across interfaces')) ? initialContent.about.bio : saved.about.bio,
+      profileImage: refreshPortrait('about', saved.about.profileImage),
+      bio: refreshAboutBio(saved.about.bio),
     },
     projects: hasValet || !valet ? projects : [valet, ...projects],
     experience: !founderRole || experience.some(job => projectKey(job.company) === 'valet') ? experience : [founderRole, ...experience],
@@ -113,13 +119,18 @@ function isForthcomingProject(project: Project) {
   });
 }
 
+// Older CMS snapshots can still mark archived work as published.
+const archivedIds = new Set(['1769891319657', '1769891589216']);
+const archivedTitles = new Set(['nursenaija', 'bxpense']);
+
 export function orderedProjects(projects: Project[]) {
-  const order = ['citicompassdevelopmentsplatform', 'missionsaidinternational', 'valet', 'nursenaija'];
+  const order = ['citicompassdevelopmentsplatform', 'missionsaidinternational', 'valet'];
   const priority = (project: Project) => {
-    const key = projectKey(project.title), index = order.indexOf(key);
-    return index >= 0 ? index : key === 'bxpense' ? 6 : 5;
+    const index = order.indexOf(projectKey(project.title));
+    return index >= 0 ? index : order.length;
   };
-  // Keep the pre-launch project out of every public project list, even when
-  // an older CMS document contains a published copy.
-  return projects.filter(project => project.published && !isForthcomingProject(project)).slice().sort((a, b) => priority(a) - priority(b));
+  return projects
+    .filter(project => project.published && !isForthcomingProject(project) &&
+      !archivedIds.has(project.id) && !archivedTitles.has(projectKey(project.title)))
+    .sort((a, b) => priority(a) - priority(b));
 }
