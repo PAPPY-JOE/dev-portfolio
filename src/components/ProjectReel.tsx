@@ -140,6 +140,7 @@ function LagosTime() {
 export function ProjectReel({ projects }: { projects: Project[] }) {
   const { content } = useContent();
   const { search } = useLocation();
+  const [holdingRibbon, setHoldingRibbon] = useState(false);
   const concept = new URLSearchParams(search).get('concept');
   const featured = Object.keys(artwork).flatMap((tone) =>
     projects.filter((p) => getWorkProfile(p).tone === tone)
@@ -185,12 +186,23 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
         </div>
         {layout === 'poster' ? <StudioMascot /> : <ProjectFilm projects={featured} />}
       </section>
-      <nav className="studio-ribbon" aria-label="Design services">
-        {services.map(({ id, name }) => (
-          <Link key={id} to={'/' + search + '#' + id}>
-            <StudioSpark />
-            {name}
-          </Link>
+      <nav
+        className="studio-ribbon"
+        aria-label="Design services"
+        data-held={holdingRibbon}
+        onTouchStart={() => setHoldingRibbon(true)}
+        onTouchEnd={() => setHoldingRibbon(false)}
+        onTouchCancel={() => setHoldingRibbon(false)}
+      >
+        {['primary', 'repeat'].map((group) => (
+          <div className="studio-ribbon-group" key={group} aria-hidden={group === 'repeat'}>
+            {services.map(({ id, name }) => (
+              <Link key={id} to={'/' + search + '#' + id} tabIndex={group === 'repeat' ? -1 : undefined}>
+                <StudioSpark />
+                {name}
+              </Link>
+            ))}
+          </div>
         ))}
       </nav>
     </>

@@ -59,11 +59,24 @@
 .reel-progress span { display:block; height:100%; background:currentColor; transform-origin:left }
 .jf-controls button { flex:none; width:38px; height:40px; border-radius:50%; display:grid; place-items:center; transition:background .2s,color .2s }
 .jf-controls button:hover { background:var(--lime); color:#111210 }
-.studio-ribbon { display:flex; align-items:center; justify-content:space-evenly; padding-block:clamp(22px,2.45vw,48px); background:#171815; color:#fafaf6 }
-.studio-ribbon a { display:flex; gap:2.5vw; align-items:center; letter-spacing:-.045em; font-size:clamp(19px,2.15vw,45px) }
+.studio-ribbon { display:flex; overflow-x:auto; padding-block:clamp(22px,2.45vw,48px); background:#171815; color:#fafaf6; scroll-padding-inline:16px }
+.studio-ribbon-group { display:flex; flex:none; min-width:100%; justify-content:space-around; white-space:nowrap }
+.studio-ribbon-group[aria-hidden=true] { display:none }
+.studio-ribbon a { display:flex; gap:1em; margin-inline:1.25em; align-items:center; letter-spacing:-.045em; font-size:clamp(21px,2.15vw,45px) }
+.studio-ribbon a:focus-visible { outline-color:var(--lime) }
 .studio-ribbon svg { width:1.04em; height:1.04em; color:var(--lime); transition:rotate .6s cubic-bezier(.13,.69,.3,1.6) }
-.studio-ribbon a:hover { color:var(--lime) }
-.studio-ribbon a:hover svg { rotate:135deg }
+/* Each group moves its own full width. Keyboard and reduced-motion users get one scrollable row. */
+@keyframes ribbon-slide { to { transform:translateX(-100%) } }
+@media(prefers-reduced-motion:no-preference) {
+  .studio-ribbon:not(:has(:focus-visible)) { overflow:clip }
+  .studio-ribbon:not(:has(:focus-visible)) .studio-ribbon-group { display:flex; animation:ribbon-slide 10s linear infinite }
+  .studio-ribbon[data-held=true] .studio-ribbon-group { animation-play-state:paused }
+}
+@media(hover:hover) {
+  .studio-ribbon:hover .studio-ribbon-group { animation-play-state:paused }
+  .studio-ribbon a:hover { color:var(--lime) }
+  .studio-ribbon a:hover svg { rotate:135deg }
+}
 
 /* Alternative layouts use the same reel, controls and published project data. */
 .hero-cinema { display:block; margin-top:20px; border-radius:28px; overflow:hidden; color:white; --line:#fff6; --muted:#fffd; --accent:var(--lime) }
@@ -107,8 +120,6 @@
   .jf .jf-controls { font-size:14px; margin-top:6px }
   .reel-count { margin-right:6px }
   .reel-progress { margin:0 4px }
-  .studio-ribbon { display:grid; grid-template-columns:auto auto; gap:16px 0 }
-  .studio-ribbon a { font-size:clamp(15px,4.3vw,24px) }
   .hero-cinema { width:94%; margin-top:24px }
   .hero-cinema .jf-copy { left:6%; top:30%; width:88% }
   .hero-cinema .jf-copy h1 { font-size:13.5cqw; margin:.23em 0 .38em }
