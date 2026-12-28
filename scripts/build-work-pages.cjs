@@ -5,14 +5,14 @@ const ts = require('typescript');
 // Reuse the same initial published content and route definitions as the app.
 require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText, filename);
 const { initialContent } = require('../src/data/initialContent.ts');
-const { founderDescription, shareCard, workDescription } = require('../src/data/studio.ts');
+const { careersDescription, founderDescription, shareCard, workDescription } = require('../src/data/studio.ts');
 const { orderedProjects } = require('../src/data/portfolio.ts');
 const { getWorkProfile, casePath } = require('../src/data/work.ts');
 
 const dist = path.join(__dirname, '../dist');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const escapeHtml = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-const origin = 'https://josephfatoye.netlify.app';
+const origin = 'https://j22studios.com';
 function renderPage(route, title, description) {
   const fullTitle = escapeHtml(title + ' | J22 Studios');
   const desc = escapeHtml(description);
@@ -40,6 +40,7 @@ function writePage(route, title, description) {
 const missing = renderPage('/404', '404 – Page not found', 'Return to J22 Studios or explore our work.')
   .replace(/<noscript>.*?<\/noscript>/, '<noscript>404 – Page not found. <a href="/">Back home</a> or <a href="/work">explore our work</a>.</noscript>');
 fs.writeFileSync(path.join(dist, '404.html'), missing);
+writePage('/careers', 'Freelance with J22', careersDescription);
 writePage('/joseph', 'Joseph Fatoye, Founder', founderDescription);
 writePage('/plan', 'Plan a project', 'Shape your idea into a project brief with Joseph Fatoye. Explore your goals, scope, timeline and budget.');
 writePage('/work', 'Selected work', workDescription);

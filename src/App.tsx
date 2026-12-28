@@ -14,6 +14,7 @@ import { StudioHome, StudioFounder } from './components/StudioHome';
 import { StudioWorkArchive } from './components/StudioWorkArchive';
 import { StudioWorkCase } from './components/StudioWork';
 import { StudioNotFound } from './components/StudioNotFound';
+import { StudioCareers } from './components/StudioCareers';
 import { StudioPlanner } from './components/StudioPlanner';
 function LoadingScreen() {
   return (
@@ -43,6 +44,7 @@ function AppRoutes() {
       <Route path="/" element={<StudioHome />} />
       <Route path="/joseph" element={<StudioFounder />} />
       <Route path="/work" element={<StudioWorkArchive />} />
+      <Route path="/careers" element={<StudioCareers />} />
       <Route path="/plan" element={<StudioPlanner />} />
       <Route path="/work/:slug" element={<StudioWorkCase />} />
       <Route path="*" element={<StudioNotFound />} />

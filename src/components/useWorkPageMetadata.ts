@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { shareCard } from '../data/studio';
 
-const origin = 'https://josephfatoye.netlify.app';
+const origin = 'https://j22studios.com';
 const homeTitle = 'J22 Studios | Brand and Web Design in Lagos';
 const homeDescription =
   'An independent brand and web design studio in Lagos, Nigeria. Founded by Joseph Fatoye. Explore our work or start a project.';

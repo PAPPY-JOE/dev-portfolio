@@ -66,7 +66,12 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
       const current = initialContent.projects.find(p => projectKey(p.title) === key);
       const oldSummary = project.description === 'A property website connected to listing, content and enquiry management.' ||
         project.description === 'Full-stack luxury real estate website with integrated CRM, lead pipeline, analytics dashboard, content management, and media administration.';
-      return { ...project, description: oldSummary && current ? current.description : project.description, links: { ...project.links, demo: project.links.demo.replace(/^http:\/\/citicompass\.netlify\.app/, 'https://citicompass.netlify.app') } };
+      const oldDemo = /^https?:\/\/citicompass\.netlify\.app\/?$/i.test(project.links.demo);
+      return {
+        ...project,
+        description: oldSummary && current ? current.description : project.description,
+        links: oldDemo && current ? { ...project.links, demo: current.links.demo } : project.links,
+      };
     }
     if (key === 'missionsaidinternational' && (
       project.description === 'CMS-Driven NGO Platform with admin dashboard.' ||
@@ -90,6 +95,9 @@ export function refreshPortfolioContent(saved: SiteContent): SiteContent {
   });
   return {
     ...saved,
+    social: saved.social.email === 'fatoyejoseph@gmail.com'
+      ? { ...saved.social, email: initialContent.social.email }
+      : saved.social,
     hero: {
       ...saved.hero,
       title: ['Frontend Engineer', 'Software Engineer'].includes(saved.hero.title) ? initialContent.hero.title : saved.hero.title,

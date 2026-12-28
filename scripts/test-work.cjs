@@ -8,16 +8,19 @@ const { orderedProjects } = require('../src/data/portfolio.ts');
 const { getWorkProfile, casePath, findPublicCase } = require('../src/data/work.ts');
 const {artwork}=require('../src/data/studio.ts');
 for (const image of Object.values(artwork)) assert(fs.existsSync('dist'+image), image);
+const careers = fs.readFileSync('dist/careers/index.html','utf8');
+assert(careers.includes('https://j22studios.com/careers'));
+assert(careers.includes('future paid freelance projects'));
 const founder=fs.readFileSync('dist/joseph/index.html','utf8');
 assert(founder.includes('Joseph Fatoye, Founder | J22 Studios'));
 assert(founder.includes('Work directly with Joseph on your brand identity and website'));
 assert(!/mechatronics/i.test(founder));
 assert(!/graduate/i.test(founder));
-assert(founder.includes('https://josephfatoye.netlify.app/joseph'));
+assert(founder.includes('https://j22studios.com/joseph'));
 const shareImage = '/brand/joseph-j22-preview.jpg';
 assert(fs.existsSync('dist' + shareImage));
 for (const property of ['og:image', 'twitter:image']) {
-  assert(founder.includes(property + '" content="https://josephfatoye.netlify.app' + shareImage + '"'));
+  assert(founder.includes(property + '" content="https://j22studios.com' + shareImage + '"'));
   assert(founder.includes(property + ':alt" content="Joseph Fatoye, founder of J22 Studios'));
 }
 assert(!fs.readFileSync('dist/work/index.html', 'utf8').includes(shareImage));
@@ -29,7 +32,7 @@ for(const project of projects) {
   assert.equal(findPublicCase([{...project,published:false}],profile.slug),undefined);
   assert(profile.approach.length>0);
   const html=fs.readFileSync('dist'+casePath(project)+'/index.html','utf8');
-  assert(html.includes('https://josephfatoye.netlify.app'+casePath(project)));
+  assert(html.includes('https://j22studios.com'+casePath(project)));
   assert(html.includes(profile.name));
 }
 for (const slug of ['bxpense', 'nursenaija']) {

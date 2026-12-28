@@ -116,7 +116,7 @@ export const initialContent: SiteContent = {
       "filename": "citicompass-developments.tsx",
       "title": "CitiCompass Developments Platform",
       "links": {
-        "demo": "https://citicompass.netlify.app/",
+        "demo": "https://citicompassdev.com/",
         "repo": ""
       },
       "published": true,
@@ -458,7 +458,7 @@ export const initialContent: SiteContent = {
   ],
   "social": {
     "linkedin": "https://linkedin.com/in/josephfatoye",
-    "email": "fatoyejoseph@gmail.com",
+    "email": "hello@j22studios.com",
     "phone": "+234-803-482-3847",
     "github": "https://github.com/PAPPY-JOE"
   }
