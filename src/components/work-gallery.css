@@ -105,3 +105,14 @@
   .jf .archive-intro h1 { font-size:9.6vw }
   .jf [data-view=list] h2 { font-size:21px }
 }
+
+.archive-ebb .gallery-visual { background:#0c2e29 }
+.jf [data-view=gallery] .archive-ebb .gallery-photo { width:100%; object-position:50% 53% }
+[data-view=gallery] .archive-ebb .gallery-visual::before { background:linear-gradient(90deg,#082824fa 0%,#092824be 37%,#081f1b30 74%) }
+.jf .archive-ebb .ebb-seal { width:15%; top:50%; left:74%; translate:-50% -50%; filter:drop-shadow(0 2px 18px #140e0699) }
+.jf [data-view=list] .archive-ebb .ebb-seal { width:32%; left:50% }
+@media(max-width:760px) {
+  .jf [data-view=gallery] .archive-ebb .gallery-photo { height:87cqw }
+  [data-view=gallery] .archive-ebb .gallery-visual::before { background:linear-gradient(#10272133 20%,#0c2e29 59%) }
+  .jf [data-view=gallery] .archive-ebb .ebb-seal { width:25%; left:50%; top:32cqw }
+}

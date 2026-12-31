@@ -68,6 +68,11 @@ export const workCategories = [
 ] as const;
 
 export function getWorkProfile(project: Project): WorkProfile {
+  if (project.id === 'ebb-reed') return {
+    slug: project.id, name: project.title, category: 'brand', tone: 'ebb', colour: '#113b32',
+    label: 'Hospitality identity · Independent concept', headline: project.description, context: project.fullDescription,
+    approach: [], flowTitle: '', flow: [], result: '', scope: project.features.join(' · '),
+  };
   if (project.id === 'ori') return {
     slug: 'ori', name: project.title, category: 'brand', tone: 'ori', colour: '#35180f',
     label: 'Brand identity · Independent concept', headline: project.description, context: project.fullDescription,

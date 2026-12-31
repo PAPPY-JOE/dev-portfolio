@@ -40,12 +40,13 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
           )}
           {screen && (
             <img
-              className={tone === 'ori' ? 'gallery-photo' : tone === 'valet' ? 'valet-phone' : 'gallery-screen'}
+              className={tone === 'ori' || tone === 'ebb' ? 'gallery-photo' : tone === 'valet' ? 'valet-phone' : 'gallery-screen'}
               src={screen}
               loading={loading}
               alt=""
             />
           )}
+          {tone === 'ebb' && <img className="ebb-seal" src="/brand/ebb/Emblem-Ivory.svg" alt="" />}
         </div>
         <div className="gallery-copy">
           <p className="gallery-label">{label}</p>

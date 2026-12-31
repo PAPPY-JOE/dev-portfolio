@@ -1,0 +1,37 @@
+.ebb-study { padding-top:clamp(26px,4vw,70px) }
+.ebb-study header,.ebb-text,.ebb-objects { display:grid; grid-template-columns:1fr 1fr }
+.ebb-study header,.ebb-text { gap:4vw; align-items:end }
+.ebb-study header { padding:1.75rem 0 clamp(32px,4vw,64px) }
+.jf .ebb-study h1 { font-size:clamp(44px,8.3vw,172px); letter-spacing:-.08em; line-height:1 }
+.ebb-study header p + p,.ebb-text p { font-size:clamp(19px,2.1vw,36px); line-height:1.35; text-wrap:pretty }
+.ebb-study header p + p { margin-top:.6em; max-width:31ch }
+.ebb-text { align-items:start; padding-block:clamp(50px,7.5vw,140px) }
+.jf .ebb-text h2 { font-size:clamp(38px,5vw,86px); max-width:10ch }
+.ebb-opening,.ebb-objects,.ebb-light { position:relative; overflow:hidden; border-radius:var(--radius); background:#113b32 }
+.ebb-opening,.ebb-light { aspect-ratio:1.92 }
+.jf .ebb-opening img:first-child,.jf .ebb-light img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.ebb-opening img:first-child { filter:brightness(.65) }
+.jf .ebb-opening img + img { width:40%; position:absolute; top:50%; left:50%; translate:-50% -50% }
+.ebb-objects>div { display:grid; place-items:center; aspect-ratio:1; container-type:inline-size }
+.ebb-objects>div:first-child { background:#f0e3c7 }
+.jf .ebb-objects>div:first-child img { width:40% }
+.ebb-desk { background:linear-gradient(126deg,#020e0840,transparent 38%,#04120f60),repeating-linear-gradient(18deg,#0001 0 1px,transparent 1px 3px),#1e4941 }
+.ebb-key { position:relative; display:grid; justify-items:center; align-content:end; padding-bottom:4cqw; width:29cqw; height:51cqw; rotate:22deg; translate:-1cqw 6cqw; background:linear-gradient(119deg,#a87741,#e6c58d 24%,#ffedc3 42%,#d0a368 65%,#cc9f5c 90%,#efdfbb); border-radius:18cqw; box-shadow:inset 0 0 0 .35cqw #ffefbaad, .4cqw .6cqw .1cqw #a07243,1.2cqw 2.2cqw 2cqw #08130da8,3cqw 6cqw 6cqw #10291f88 }
+.ebb-key:before { content:''; position:absolute; inset:1.5cqw; border-radius:inherit; border:.15cqw solid #55320288 }
+.ebb-key:after { content:''; background:#142d28; width:4cqw; height:4cqw; border-radius:50%; position:absolute; top:4cqw; box-shadow:inset 0 .7cqw .45cqw #040101 }
+.ebb-key .ebb-ring { position:absolute; top:-19cqw; width:26cqw; height:26cqw; border-radius:50%; border:1.35cqw solid #deb97d; border-right-color:#8f653a; border-left-color:#fce9bd; clip-path:polygon(0 0,100% 0,100% 84%,52% 84%,52% 100%,0 100%); box-shadow:inset 0 -.4cqw .3cqw #755129,0 .55cqw .2cqw #8c5d31; z-index:1 }
+.jf .ebb-key img { width:16cqw; mix-blend-mode:multiply; opacity:.88 }
+.ebb-key span:last-child { font:5.6cqw/2 Georgia,serif; color:#503720; padding-left:.3cqw; letter-spacing:.05em }
+.ebb-light span,.ebb-light svg { position:absolute; background:#fff4de }
+.ebb-light span { top:0; height:100%; width:2px }
+.ebb-light svg { box-sizing:border-box; padding:13px; top:50%; translate:-50% -50%; width:50px; height:50px; color:#113b32; border-radius:50% }
+.ebb-light input { position:absolute; width:100%; height:100%; inset:0; opacity:0; cursor:ew-resize; touch-action:pan-y; margin:0 }
+.ebb-light:focus-within { outline:3px solid currentColor; outline-offset:4px }
+@media(max-width:760px) {
+  .ebb-study header,.ebb-text,.ebb-objects { grid-template-columns:1fr }
+  .ebb-study header,.ebb-text { gap:20px }
+  .jf .ebb-study h1 { font-size:15vw }
+  .ebb-opening,.ebb-light { aspect-ratio:.88 }
+  .jf .ebb-opening img + img { width:79% }
+  .jf .ebb-opening img:first-child { object-position:40% center }
+}

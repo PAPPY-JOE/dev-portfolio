@@ -141,11 +141,24 @@ const ori: Project = {
   links: { demo: '', repo: '' }, tech: [], published: true,
 };
 
+const ebb: Project = {
+  id: 'ebb-reed', title: 'Ebb & Reed', filename: 'ebb-reed',
+  description: 'A lagoon house in Lagos, from the mark on a room key to the changing light on the water.',
+  fullDescription: 'A self-initiated hospitality identity and interactive website concept by J22 Studios.',
+  image: '/brand/ebb/blue.webp',
+  features: ['Visual identity', 'Guest touchpoints', 'Web design'],
+  links: { demo: '', repo: '' }, tech: [], published: true,
+};
+
 export function orderedProjects(projects: Project[]) {
-  const collection = projects.some(p => p.id === ori.id) ? projects : [ori, ...projects];
+  const collection = [...projects];
+  for (const concept of [ori, ebb]) {
+    if (!projects.some(project => project.id === concept.id)) collection.push(concept);
+  }
   const order = ['citicompassdevelopmentsplatform', 'missionsaidinternational', 'valet'];
   const priority = (project: Project) => {
-    if (project.id === ori.id) return -1;
+    if (project.id === ori.id) return -2;
+    if (project.id === ebb.id) return -1;
     const index = order.indexOf(projectKey(project.title));
     return index >= 0 ? index : order.length;
   };
