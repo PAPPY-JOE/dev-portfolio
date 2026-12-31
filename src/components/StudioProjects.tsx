@@ -37,18 +37,26 @@ const stories = {
 type Story = keyof typeof stories;
 const storyKeys = Object.keys(stories) as Story[];
 
-function Feature({ project, tone }: { project: Project; tone: Story }) {
+const cards = {
+  ...stories,
+  ori: {
+    tags: ['Brand identity', 'Independent concept'],
+    caption: 'A shea body care range in the last light of day',
+  },
+};
+
+function Feature({ project, tone }: { project: Project; tone: keyof typeof cards }) {
   const { name } = getWorkProfile(project);
   return (
     <ProjectLink to={casePath(project)} className={'jf-feature feature-' + tone} data-cursor="explore">
       <div className="jf-art">
-        <img src={artwork[tone]} alt="" loading="lazy" />
+        <img src={tone === 'ori' ? '/brand/ori/light.jpg' : artwork[tone]} alt="" loading="lazy" />
         {tone === 'citi' && (
           <img className="jf-screen" src="/brand/j22-citicompass-home.webp" loading="lazy" alt="" />
         )}
         {tone === 'valet' && <img className="valet-phone" src={project.image} loading="lazy" alt="" />}
         <div>
-          {stories[tone].tags.map((tag) => (
+          {cards[tone].tags.map((tag) => (
             <span key={tag}>{tag}</span>
           ))}
         </div>
@@ -56,7 +64,7 @@ function Feature({ project, tone }: { project: Project; tone: Story }) {
       <div className="jf-caption">
         <div>
           <p>{name}</p>
-          <h3>{stories[tone].caption}</h3>
+          <h3>{cards[tone].caption}</h3>
         </div>
         <ArrowUpRight />
       </div>
@@ -167,11 +175,15 @@ function Walkthrough({ tone }: { tone: Story }) {
 
 export function StudioProjects({ projects }: { projects: Project[] }) {
   const [selected, setSelected] = useState<Story>('citi');
-  const featured = storyKeys.flatMap((tone) => {
+  const demos = storyKeys.flatMap((tone) => {
     const project = projects.find((item) => getWorkProfile(item).tone === tone);
     return project ? [{ project, tone }] : [];
   });
-  const current = featured.find((item) => item.tone === selected) ?? featured[0];
+  const current = demos.find((item) => item.tone === selected) ?? demos[0];
+  const ori = projects.find((item) => getWorkProfile(item).tone === 'ori');
+  const featured = ori
+    ? [{ project: ori, tone: 'ori' as const }, ...demos.filter(({ tone }) => tone !== 'mission')]
+    : demos;
   return (
     <>
       <section className="jf-bound jf-work" id="work">
@@ -194,7 +206,7 @@ export function StudioProjects({ projects }: { projects: Project[] }) {
               Try it <em>yourself.</em>
             </h2>
             <div className="jf-picker" role="group" aria-label="Choose a demo">
-              {featured.map(({ project, tone }) => (
+              {demos.map(({ project, tone }) => (
                 <button key={tone} aria-pressed={current.tone === tone} onClick={() => setSelected(tone)}>
                   {getWorkProfile(project).name}
                 </button>
