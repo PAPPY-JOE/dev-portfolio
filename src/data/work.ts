@@ -1,7 +1,7 @@
 import type { Project } from '../types';
 import { orderedProjects, projectKey, projectNotes } from './portfolio';
 
-export type WorkCategory = 'website' | 'product' | 'other';
+export type WorkCategory = 'brand' | 'website' | 'product' | 'other';
 export type WorkProfile = {
   slug: string;
   name: string;
@@ -64,10 +64,15 @@ const profiles: Record<string, WorkProfile> = {
 };
 
 export const workCategories = [
-  ['all','All work'], ['website','Websites'], ['product','Digital products'], ['other','Other work'],
+  ['all','All work'], ['brand','Brand identity'], ['website','Websites'], ['product','Digital products'], ['other','Other work'],
 ] as const;
 
 export function getWorkProfile(project: Project): WorkProfile {
+  if (project.id === 'ori') return {
+    slug: 'ori', name: project.title, category: 'brand', tone: 'ori', colour: '#35180f',
+    label: 'Brand identity · Independent concept', headline: project.description, context: project.fullDescription,
+    approach: [], flowTitle: '', flow: [], result: '', scope: project.features.join(' · '),
+  };
   return profiles[projectKey(project.title)] ?? {
     slug: 'project-' + encodeURIComponent(project.id), name: project.title, category: 'other', label: 'Selected work', tone: 'other', colour: '#d2d7bf',
     headline: project.description, context: projectNotes[projectKey(project.title)]?.problem ?? project.fullDescription,

@@ -7,6 +7,7 @@ import { casePath, findPublicCase, getWorkProfile } from '../data/work';
 import { artwork } from '../data/studio';
 import { ActionContent, PageFrame } from './StudioFrame';
 import { StudioNotFound } from './StudioNotFound';
+import { OriStudy } from './OriStudy';
 import './studio-work.css';
 
 const arrow = <ArrowUpRight size={19} strokeWidth={1.6} aria-hidden="true"/>;
@@ -35,6 +36,9 @@ export function StudioWorkCase() {
   const profile=getWorkProfile(project), notes=projectNotes[projectKey(project.title)];
   const next=projects.length>1?projects[(projects.findIndex(item=>item.id===project.id)+1)%projects.length]:undefined;
   return <PageFrame title={profile.name+' – Case study'} description={project.description} path={casePath(project)}>
+    {profile.tone === 'ori' ? (
+      <OriStudy archive={archive} />
+    ) : (
     <article className="work-case">
       <div className="wrap work-case-intro" id="top">
         <Link to={archive} className="textlink work-back"><ArrowLeft size={17} aria-hidden="true"/> All work</Link>
@@ -58,6 +62,7 @@ export function StudioWorkCase() {
       {profile.flow.length>0&&<section className="wrap case-flow"><div className="case-section-heading"><div><p className="eyebrow">03 / HOW IT FITS TOGETHER</p><h2>{profile.flowTitle}</h2></div><p>A simplified view of the project’s interaction or system flow.</p></div><ol className="case-flow-grid">{profile.flow.map((step,index)=><li key={step.title}><span className="eyebrow">STEP {String(index+1).padStart(2,'0')}</span><strong>{step.title}<span>.</span></strong><p>{step.description}</p>{index<profile.flow.length-1&&<ArrowRight className="flow-arrow" size={24} aria-hidden="true"/>}</li>)}</ol></section>}
       <section className="wrap case-story case-results"><div><p className="eyebrow">04 / THE OUTCOME</p><h2>The result.</h2></div><div><p className="case-story-copy">{profile.result||project.fullDescription}</p><p className="eyebrow case-stack-label">TOOLS & TECHNOLOGY</p><div className="service-tags">{project.tech.map(tech=><span key={tech}>{tech}</span>)}</div></div></section>
     </article>
+    )}
     {next&&<div className="next-case"><ProjectLink className="wrap next-case-link" to={casePath(next)} state={location.state}><div><p className="eyebrow">UP NEXT / CONTINUE EXPLORING</p><h2>{getWorkProfile(next).name}<span>.</span></h2><p>{next.description}</p></div><ArrowUpRight size={48} strokeWidth={1.3} aria-hidden="true"/></ProjectLink></div>}
     <WorkContact/>
   </PageFrame>;

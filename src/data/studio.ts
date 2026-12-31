@@ -4,7 +4,7 @@ export const careersEmail = 'careers@j22studios.com';
 export const founderEmail = 'joseph@j22studios.com';
 
 export const workDescription =
-  'Explore websites and digital products by J22 Studios, from the first brief to the finished experience.';
+  'Explore brand identities, websites and digital products by J22 Studios, from the first brief to the finished experience.';
 
 export const founderDescription =
   'Meet Joseph Fatoye, founder of J22 Studios in Lagos. Work directly with Joseph on your brand identity and website, from the first brief to launch.';
@@ -39,6 +39,10 @@ export const artwork: Record<string, string> = {
 };
 
 export function shareCard(path: string) {
+  if (path === '/work/ori') return {
+    image: '/brand/ori/preview.jpg',
+    alt: 'ÒRÍ monogram and wordmark beside a portrait in evening light.',
+  };
   return path === '/joseph'
     ? {
         image: '/brand/joseph-j22-preview.jpg',
