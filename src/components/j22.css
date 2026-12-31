@@ -382,3 +382,11 @@ html.j22-opening-project::view-transition-old(root) {
   html.j22-opening-project::view-transition-old(root),
   html.j22-opening-project::view-transition-new(root) { mask:none; animation:none }
 }
+
+/* Keep the pack labels clear of the category tags. */
+.jf .feature-ori .jf-art { aspect-ratio:1.2; background:#35180f }
+.jf .feature-ori .jf-art img:first-child { object-position:50% 72% }
+.jf .feature-ori .jf-art > div { flex-wrap:wrap; right:5%; font-size:clamp(11px,1vw,16px) }
+@media(min-width:761px) {
+  .jf .jf-work:has(.feature-ori) .feature-citi .jf-art { aspect-ratio:.94 }
+}

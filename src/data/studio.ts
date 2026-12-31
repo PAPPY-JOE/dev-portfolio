@@ -33,6 +33,7 @@ export const services = [
 ];
 
 export const artwork: Record<string, string> = {
+  ori: '/brand/ori/Silk.jpg',
   valet: '/brand/valet-campaign.webp',
   citi: '/brand/j22-citicompass-property.webp',
   mission: '/brand/j22-missions-aid.webp',
