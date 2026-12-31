@@ -40,7 +40,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
           )}
           {screen && (
             <img
-              className={tone === 'valet' ? 'valet-phone' : 'gallery-screen'}
+              className={tone === 'ori' ? 'gallery-photo' : tone === 'valet' ? 'valet-phone' : 'gallery-screen'}
               src={screen}
               loading={loading}
               alt=""

@@ -131,13 +131,25 @@ function isForthcomingProject(project: Project) {
 const archivedIds = new Set(['1769891319657', '1769891589216']);
 const archivedTitles = new Set(['nursenaija', 'bxpense']);
 
+// Studio-owned concept. A later CMS entry (including a hidden one) takes precedence.
+const ori: Project = {
+  id: 'ori', title: 'ÒRÍ', filename: 'ori',
+  description: 'A shea body care identity, from the lid of a jar to a twenty-second film.',
+  fullDescription: 'Last Light is a self-initiated identity, packaging and digital design study by J22 Studios in Lagos.',
+  image: '/brand/ori/Silk.jpg',
+  features: ['Monogram', 'Packaging', 'Campaign film'],
+  links: { demo: '', repo: '' }, tech: [], published: true,
+};
+
 export function orderedProjects(projects: Project[]) {
+  const collection = projects.some(p => p.id === ori.id) ? projects : [ori, ...projects];
   const order = ['citicompassdevelopmentsplatform', 'missionsaidinternational', 'valet'];
   const priority = (project: Project) => {
+    if (project.id === ori.id) return -1;
     const index = order.indexOf(projectKey(project.title));
     return index >= 0 ? index : order.length;
   };
-  return projects
+  return collection
     .filter(project => project.published && !isForthcomingProject(project) &&
       !archivedIds.has(project.id) && !archivedTitles.has(projectKey(project.title)))
     .sort((a, b) => priority(a) - priority(b));

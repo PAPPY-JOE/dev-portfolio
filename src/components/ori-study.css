@@ -1,0 +1,29 @@
+.ori-study { padding-top:clamp(26px,4vw,70px) }
+.ori-study header,.ori-chapter { display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:4vw }
+.ori-study header { padding:1rem 0 clamp(30px,4vw,64px) }
+.jf .ori-study h1 { font:400 clamp(90px,12vw,210px)/.9 Lora,serif; letter-spacing:-.08em }
+.ori-study header p + p,.ori-chapter p { margin-top:.6em; font-size:clamp(19px,2.1vw,36px); line-height:1.35; text-wrap:pretty }
+.ori-study header p + p { max-width:29ch }
+.ori-cover,.ori-diptych { display:grid; overflow:hidden; border-radius:var(--radius); align-items:center }
+.ori-cover { grid-template-columns:1fr 1fr; background:#35180f }
+.jf .ori-cover img:first-child { width:51%; margin:auto }
+.ori-chapter { padding-block:clamp(50px,8vw,140px); align-items:start }
+.ori-chapter p { margin:0 }
+.ori-chapter .textlink { margin-top:1.5em }
+.jf .ori-chapter h2 { font-size:clamp(38px,5vw,86px); max-width:11ch }
+.ori-diptych { grid-template-columns:2fr 3fr; background:#fff1d8 }
+.jf .ori-diptych div img { width:48%; margin:auto }
+.ori-box,.ori-study video { border-radius:var(--radius); display:block; width:100%; height:auto }
+.ori-study video { background:#35180f; max-height:85svh; object-fit:contain }
+.archive-ori .gallery-visual { background:#35180f }
+.jf [data-view=gallery] .archive-ori .gallery-photo { left:auto; right:0; width:66%; object-position:center }
+[data-view=gallery] .archive-ori .gallery-visual::before { background:linear-gradient(90deg,#35180f 34%,#35180fd9 42%,transparent 65%) }
+@media(max-width:760px) {
+  .ori-study header,.ori-chapter { grid-template-columns:1fr; gap:24px }
+  .ori-cover { grid-template-columns:1fr; position:relative }
+  .jf .ori-cover img:first-child { position:absolute; width:27%; bottom:6%; left:6% }
+  .ori-diptych { grid-template-columns:1fr }
+  .jf .ori-diptych div img { width:30%; margin:12% auto }
+  .jf [data-view=gallery] .archive-ori .gallery-photo { width:100% }
+  [data-view=gallery] .archive-ori .gallery-visual::before { background:linear-gradient(transparent 36%,#35180f 65%) }
+}
