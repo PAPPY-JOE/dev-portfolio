@@ -79,7 +79,7 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
         aria-label={'View ' + name + ' project'}
         data-cursor="explore"
       >
-        <img src={tone === 'ori' ? '/brand/ori/touch.webp' : artwork[tone]} alt="" fetchPriority="high" />
+        <img src={tone === 'ori' ? '/brand/ori/bag.webp' : artwork[tone]} alt="" fetchPriority="high" />
         {tone === 'citi' && <img className="jf-site" src="/brand/j22-citicompass-home.webp" alt="" />}
         {tone === 'valet' && (
           <>
