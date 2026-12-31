@@ -1,5 +1,5 @@
 import { ProjectLink } from './ProjectLink';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Globe2, Pause, Play } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
@@ -9,9 +9,49 @@ import { Action } from './StudioFrame';
 
 import { artwork, services } from '../data/studio';
 import { StudioMascot, StudioSeal, StudioSpark } from './StudioBrand';
+import { archFrame } from './scroll-scene-geometry';
+import { useScrollScene } from './useScrollScene';
 import './project-reel.css';
 
-function ProjectFilm({ projects }: { projects: Project[] }) {
+function useArch(enabled: boolean) {
+  const track = useRef<HTMLDivElement>(null);
+  const [moving, setMoving] = useState(false);
+  const draw = useCallback((element: HTMLElement) => {
+    const stage = element.querySelector<HTMLElement>('.arch-stage');
+    const film = element.querySelector<HTMLElement>('.jf-film');
+    if (!stage || !film) return;
+    const bounds = element.getBoundingClientRect();
+    const screen = stage.getBoundingClientRect();
+    const start = film.getBoundingClientRect();
+    // A tall mobile introduction scrolls normally until its last controls fit.
+    const pin = Math.min(0, window.innerHeight - screen.height);
+    const distance = bounds.height - screen.height;
+    const progress = (pin - bounds.top) / Math.max(1, distance);
+    const frame = archFrame(progress, {
+      x: start.left - screen.left,
+      y: start.top - screen.top + pin,
+      width: start.width,
+    }, { width: screen.width, height: screen.height + pin });
+    setMoving(progress > 0);
+    // Invisible links must not intercept a project click or take keyboard focus.
+    for (const name of ['copy', 'controls', 'seal'] as const) {
+      element.style.setProperty('--arch-' + name + '-visibility', frame[name] === 1 ? 'hidden' : 'visible');
+    }
+    element.style.setProperty('--arch-pin', pin + 'px');
+    for (const [name, value] of Object.entries(frame)) {
+      const unit = ['x', 'y', 'width', 'height'].includes(name) ? 'px' : '';
+      element.style.setProperty('--arch-' + name, value + unit);
+    }
+  }, []);
+  const clear = useCallback((element: HTMLElement) => {
+    element.removeAttribute('style');
+    setMoving(false);
+  }, []);
+  useScrollScene(enabled ? track : null, draw, clear);
+  return { track, moving };
+}
+
+function ProjectFilm({ projects, moving }: { projects: Project[]; moving: boolean }) {
   const holder = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLSpanElement>(null);
   const clock = useRef<Animation | null>(null);
@@ -23,7 +63,7 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
   );
   const [visible, setVisible] = useState(true);
   const [foreground, setForeground] = useState(!document.hidden);
-  const playing = running && visible && foreground && projects.length > 1;
+  const playing = running && !moving && visible && foreground && projects.length > 1;
   const index = current % projects.length;
   const project = projects[index];
   const slideId = projects.length > 1 ? project.id : null;
@@ -81,6 +121,9 @@ function ProjectFilm({ projects }: { projects: Project[] }) {
       >
         <img src={tone === 'ori' ? '/brand/ori/bag.webp' : artwork[tone]} alt="" fetchPriority="high" />
         {tone === 'citi' && <img className="jf-site" src="/brand/j22-citicompass-home.webp" alt="" />}
+        {tone !== 'valet' && (
+          <span className="arch-caption" aria-hidden="true">{name}<ArrowUpRight /></span>
+        )}
         {tone === 'valet' && (
           <>
             <img className="valet-phone" src={project.image} alt="" />
@@ -147,45 +190,53 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
   );
   const layout =
     !featured.length || concept === 'poster' ? 'poster' : concept === 'cinema' ? 'cinema' : 'threshold';
+  const { track, moving } = useArch(layout === 'threshold');
+  const hero = (
+    <section className={'jf-hero hero-' + layout} id="top" aria-label="Studio introduction">
+      <div className="jf-copy">
+        <LagosTime />
+        <h1>
+          <span>Built to work.</span>{' '}
+          <span>
+            Made to{' '}
+            <em>
+              feel.
+              <svg viewBox="0 0 210 28" aria-hidden>
+                <path
+                  d="M5 22Q86 -1 201 12 Q148 10 91 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </em>
+          </span>
+        </h1>
+        <p className="studio-deck">
+          J22 Studios is an independent design studio building brands and websites with character.
+        </p>
+        <div className="jf-links">
+          <Action to={'/' + search + '#work'} lime>
+            Explore work
+          </Action>
+          <Link className="jf-bio" to="/joseph">
+            <img src={content.hero.profileImage} width="36" height="36" alt="" />
+            Meet Joseph <ArrowUpRight size={16} aria-hidden />
+          </Link>
+        </div>
+      </div>
+      {layout === 'poster' ? <StudioMascot /> : <ProjectFilm projects={featured} moving={moving} />}
+    </section>
+  );
   return (
     <>
-      <section className={'jf-hero hero-' + layout} id="top" aria-label="Studio introduction">
-        <div className="jf-copy">
-          <LagosTime />
-          <h1>
-            <span>Built to work.</span>{' '}
-            <span>
-              Made to{' '}
-              <em>
-                feel.
-                <svg viewBox="0 0 210 28" aria-hidden>
-                  <path
-                    d="M5 22Q86 -1 201 12 Q148 10 91 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </em>
-            </span>
-          </h1>
-          <p className="studio-deck">
-            J22 Studios is an independent design studio building brands and websites with character.
-          </p>
-          <div className="jf-links">
-            <Action to={'/' + search + '#work'} lime>
-              Explore work
-            </Action>
-            <Link className="jf-bio" to="/joseph">
-              <img src={content.hero.profileImage} width="36" height="36" alt="" />
-              Meet Joseph <ArrowUpRight size={16} aria-hidden />
-            </Link>
-          </div>
+      {layout === 'threshold' ? (
+        <div className="arch-track" ref={track}>
+          <div className="arch-stage">{hero}</div>
         </div>
-        {layout === 'poster' ? <StudioMascot /> : <ProjectFilm projects={featured} />}
-      </section>
+      ) : hero}
       <nav
         className="studio-ribbon"
         aria-label="Design services"

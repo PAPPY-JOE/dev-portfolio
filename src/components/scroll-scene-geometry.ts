@@ -5,6 +5,38 @@ const smooth = (value: number) => {
 };
 
 // All progress is measured from an untransformed wrapper in the normal document.
+export function archFrame(
+  progress: number,
+  origin: { x: number; y: number; width: number },
+  viewport: { width: number; height: number },
+) {
+  const p = clamp(progress);
+  const centre = smooth(p / .47);
+  const grow = smooth(p / .58);
+  const spread = smooth((p - .48) / .44);
+  const { width, height } = viewport;
+  const size = Math.min(width * .95, Math.max(origin.width, height * .78));
+  const side = origin.width + (size - origin.width) * grow;
+  const w = side + (width - side) * spread;
+  // A portrait screen has room to reveal more of the photograph below the curved cap.
+  const rise = side * .99 + Math.max(0, height * .68 - size * .99) * grow;
+  const h = rise + (height - rise) * spread;
+  // Move the centre of the window independently from the size of the aperture.
+  const x = (width / 2 - origin.x - origin.width / 2) * centre;
+  const y = (height / 2 - origin.y - origin.width * .495) * centre;
+  return {
+    x: x - (w - origin.width) / 2,
+    y: y - (h - origin.width * .99) / 2,
+    width: w,
+    height: h,
+    copy: smooth(p / .26),
+    controls: smooth(p / .14),
+    seal: smooth((p - .26) / .28),
+    corners: smooth((p - .58) / .34),
+    spread,
+  };
+}
+
 export function projectProgress(top: number, height: number, viewport: number) {
   return {
     enter: smooth((viewport * 1.06 - (top + height * .5)) / (viewport * .53)),

@@ -102,16 +102,18 @@ export function StudioSeal() {
           <path id="seal-track" d="M70 70m-48 0a48 48 0 1 1 96 0a48 48 0 1 1 -96 0" />
         </defs>
         <circle cx="70" cy="70" r="68" fill="var(--lime)" />
-        <text>
-          <textPath href="#seal-track" startOffset="15" textLength="98">
-            J22 STUDIOS
-          </textPath>
-          <textPath href="#seal-track" startOffset="135" textLength="160">
-            BRAND &amp; WEB DESIGN
-          </textPath>
-        </text>
-        <StudioSpark x={109} y={37} size={10} />
-        <StudioSpark x={13} y={60} size={10} />
+        <g className="seal-ring">
+          <text>
+            <textPath href="#seal-track" startOffset="15" textLength="98">
+              J22 STUDIOS
+            </textPath>
+            <textPath href="#seal-track" startOffset="135" textLength="160">
+              BRAND &amp; WEB DESIGN
+            </textPath>
+          </text>
+          <StudioSpark x={109} y={37} size={10} />
+          <StudioSpark x={13} y={60} size={10} />
+        </g>
         <g className="seal-mark">
           <g transform="translate(70 70) scale(.63) translate(-60 -56)">{mark}</g>
         </g>
