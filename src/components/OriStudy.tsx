@@ -41,11 +41,9 @@ export function OriStudy({ archive }: { archive: To }) {
         <div>
           <p>Our twenty-second film follows the curve from the first dot to the finished range.
             A chime opens the film. The last of the sun moves across skin, wood and amber glass.</p>
-          {import.meta.env.VITE_ORI_LIVE === 'true' && (
-            <a className="textlink" href="https://ori.j22studios.com/">
-              Explore the concept site <ArrowUpRight size={18} aria-hidden />
-            </a>
-          )}
+          <a className="textlink" href="https://ori.j22studios.com/">
+            Explore the concept site <ArrowUpRight size={18} aria-hidden />
+          </a>
         </div>
       </section>
       <video controls playsInline preload="none" width="1088" height="816" poster="/brand/ori/light.jpg"
