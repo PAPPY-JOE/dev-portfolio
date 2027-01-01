@@ -1,0 +1,194 @@
+@font-face{font-family:House;src:url(dm450.woff)}
+@font-face{font-family:Reed;src:url(cg550.woff)}
+:root{--ink:#1e2923;--paper:#faf9f4;--terrace:#ad4c29;--rule:#25382a38;--s:clamp(26px,5vw,120px);--ease:cubic-bezier(.21,.7,.16,1);--day:url(day.webp);--night:url(blue.webp);--veranda:url(lagoon.webp);--detail:url(details.webp);--rooms:url(rooms.webp);scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:var(--paper);color:var(--ink);font:clamp(16px,1.19vw,21px)/1.56 House,sans-serif;-webkit-font-smoothing:antialiased}
+a,button,select{color:inherit;text-decoration:none;font:inherit;border:0;cursor:pointer;padding:0;background:none}
+button{text-align:left}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+h1,h2,h3,.footmark,nav a,summary{font:400 clamp(56px,6.7vw,158px)/.95 Reed,serif;letter-spacing:-.053em}
+h3,summary{font-size:clamp(30px,2.9vw,64px);line-height:1.09;letter-spacing:-.045em}
+small,.legend,.counter,.scroll,.roomindex button{font:400 clamp(10px,.78vw,15px)/1.55 House,sans-serif;letter-spacing:.145em;text-transform:uppercase}
+p{max-width:39ch;letter-spacing:-.018em;text-wrap:pretty}
+.wrap{margin-inline:auto;width:min(90%,1950px)}
+header,.controls,.counter,.arrows,.legend,footer>div,.footmark,.textlinks,.foodtabs,.roomindex button,h3,#menu,.symbol,.under,summary{display:flex;align-items:center}
+header,.controls,.legend,footer>div,.roomindex button,h3{justify-content:space-between}
+header{position:fixed;top:0;left:0;right:0;height:90px;color:white;padding-inline:3.5vw;z-index:5;transition:height .6s var(--ease),background .5s,color .5s}
+header.compact{height:68px;background:var(--paper);color:var(--ink);box-shadow:0 1px 0 #1112}
+#menu,.plan,#evening button{font-size:14px}
+#menu{gap:14px;min-height:46px}
+#menu i{width:31px;height:9px;border-block:1px solid;transition:height .35s}
+#menu:hover i{height:15px}
+.symbol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.symbol svg{width:55px;transition:width .6s var(--ease)}
+.compact .symbol svg{width:42px}
+.plan,#evening button{border:1px solid currentColor;padding:10px 19px;transition:color .3s,background .3s}
+.plan span{margin-left:10px}
+.plan:hover,#evening button:hover{background:var(--paper);color:var(--ink)}
+.compact .plan:hover{background:var(--ink);color:white}
+#arrival,.pause,#evening{height:100svh;min-height:510px;position:relative;isolation:isolate;color:white;display:grid;place-items:center;overflow:hidden;background:#312418;text-align:center}
+.frames,.frame,.landscape,#arrival:after,.pause:after,#evening:after{position:absolute;inset:0;z-index:-1}
+.frames{isolation:isolate;overflow:hidden}
+.frame,.landscape{background-size:cover;background-position:54% 54%}
+.day{background-image:var(--day)}.blue{background-image:var(--night)}.veranda{background-image:var(--veranda)}
+.frame{opacity:0;transition:opacity 1.8s ease-in-out;animation:drift 11s ease-out both;animation-play-state:paused}
+.frame.current{opacity:1;animation-play-state:running}
+.frame.stopped{animation-play-state:paused}
+@keyframes drift{from{scale:1.055}to{scale:1}}
+#arrival:after,.pause:after,#evening:after{content:"";background:linear-gradient(#14140e60,transparent 30%,#080e0a11 65%,#0b100d77),#140f082e}
+h1{font-size:clamp(75px,12vw,260px);letter-spacing:-.07em;line-height:1.08;text-shadow:0 2px 35px #170c0830}
+h1 em{font:inherit;letter-spacing:-.1em;margin:0 .02em}
+.identity{padding-bottom:1vh;animation:enter 1.45s var(--ease) backwards}
+.identity small{display:block;letter-spacing:.38em;margin-top:1.25em}
+@keyframes enter{from{opacity:0;transform:translateY(20px);filter:blur(6px)}}
+.controls{position:absolute;bottom:4.7vh;left:3.5vw;right:3.5vw}
+.counter{gap:12px;font-size:11px}
+#play{padding:12px;display:grid;place-items:center;margin-left:-12px;width:38px;height:44px}
+#play span{width:8px;height:12px;border-inline:2px solid}
+#play.paused span{height:0;width:0;border:6px solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
+.track{width:6vw;height:1px;background:#fff5}
+.track b{display:block;width:100%;height:100%;background:white;transform:scaleX(0);transform-origin:left}
+.scroll{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);white-space:nowrap}
+.scroll i{display:block;margin:0 auto 14px;background:#fff4;width:1px;height:clamp(30px,6vh,74px);overflow:hidden}
+.scroll i:before{content:"";display:block;height:100%;background:#fff;animation:stroke 2.4s ease-in-out infinite}
+@keyframes stroke{from{transform:translateY(-105%)}70%,to{transform:translateY(105%)}}
+.arrows button{width:48px;text-align:center;font-size:27px;transition:translate .4s}
+.arrows button:hover{translate:5px 0}.arrows button:first-child:hover{translate:-5px 0}
+.statement{text-align:center;padding:clamp(95px,10vw,205px) 6vw 8vw}
+.watermark svg{width:76px;color:var(--terrace)}
+.statement h2{font-size:clamp(42px,5vw,106px);line-height:1.02;letter-spacing:-.047em;max-width:22ch;text-wrap:balance;margin:.55em auto .65em}
+.under{font-size:clamp(14px,1vw,20px);border-bottom:1px solid;padding-bottom:6px;width:fit-content;gap:1.15em;transition:color .4s}
+.under:hover{color:var(--terrace)}
+.under span{transition:translate .4s}.under:hover span{translate:4px 0}
+.statement .under{margin:auto}
+.compare{position:relative;aspect-ratio:1.92;isolation:isolate;--cut:48%;background:#ae875c}
+.compare .day{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.compare .divide{position:absolute;left:clamp(28px,var(--cut),calc(100% - 28px));width:1px;height:100%;background:white;top:0;pointer-events:none}
+.divide span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:55px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--paper);font:24px House;box-shadow:0 2px 23px #0003}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y;margin:0}
+.compare:focus-within .divide span{outline:2px solid var(--ink);outline-offset:5px}
+.compare small{position:absolute;bottom:5%;left:3%;color:white;text-shadow:0 1px 8px #000}
+.compare small+small{left:auto;right:3%}
+.legend{margin-top:18px;letter-spacing:.12em}
+.material{padding:9vw 0 10vw}
+.craftintro{display:grid;grid-template-columns:1fr .83fr;align-items:end;margin:0 5vw 7vw;gap:8vw}
+.craftintro .under,.stayintro .under,#table .under{margin-top:30px}
+h2{margin-top:.23em}
+.columns{display:grid;grid-template-columns:1.1fr .9fr .94fr;gap:3.6vw}
+.columns article:nth-child(1){margin-top:7vw}.columns article:nth-child(3){margin-top:13vw}
+.columns button,.rooms button{width:100%}
+.photo{container-type:size;aspect-ratio:1;overflow:hidden;display:block;position:relative;background:#e5dece;isolation:isolate}
+.photo:before{content:"";display:block;position:absolute;inset:0;background-image:var(--sprite,var(--detail));background-size:202% 202%;background-position:var(--side,0%) var(--edge,0%);transition:scale 1s var(--ease)}
+.cane,.table,.canoe,.suite{--sprite:var(--detail)}
+.court,.bath,.supper,.indigo{--sprite:var(--rooms)}
+.indigo,.bath,.table,.suite{--side:100%}
+.indigo,.supper,.canoe,.suite{--edge:100%}
+.photo:before{width:max(100cqw,100cqh);height:max(100cqw,100cqh);top:50%;left:50%;translate:-50% -50%;transform-origin:center}
+button:hover .photo:before{scale:1.05}
+.columns .photo{aspect-ratio:1.12;}
+.columns article:nth-child(2) .photo{aspect-ratio:.78;}
+.columns article:nth-child(3) .photo{aspect-ratio:.88;}
+.columns small,.rooms small{display:block;margin:20px 0 7px}
+h3 span{font:21px House}
+#stay{display:grid;grid-template-columns:33% 58%;justify-content:space-between;align-items:start;border-top:1px solid var(--rule);padding:7vw 0 10vw}
+.stayintro{position:sticky;top:calc(90px + 4vh)}
+.stayintro p{margin:28px 0}
+.roomindex button{font-size:12px;letter-spacing:.06em;border-block-start:1px solid var(--rule);width:100%;min-height:48px}
+.roomindex button:last-child{border-bottom:1px solid var(--rule)}
+.roomindex button span{opacity:0}.roomindex button.active span,.roomindex button:hover span{opacity:1}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:3.7vw 2vw}
+.rooms button:first-child{grid-column:1/-1}.rooms h3{font-size:clamp(29px,2.6vw,62px)}
+.rooms button:first-child .photo{aspect-ratio:1.38;}
+.rooms button{scroll-margin-top:3vw}
+.pause,#evening{height:82svh}
+.pause .landscape,#evening .landscape{inset:-8% 0}
+.pause h2,#evening h2{font-size:clamp(62px,8.8vw,190px)}
+#table{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:9vw;padding:10vw 4vw}
+.food .photo{aspect-ratio:.83;}
+.foodtabs{gap:30px;margin:28px 0 20px}
+.foodtabs button{font-size:15px;border-bottom:1px solid transparent;opacity:.68;padding-bottom:4px}
+.foodtabs button[aria-pressed=true]{opacity:1;border-color:currentColor}
+#meal small{display:block;margin-top:20px}
+#programme{padding:8vw 0 9vw;border-top:1px solid var(--rule);text-align:center}
+.schedule{display:grid;grid-template-columns:1fr 1.06fr;gap:8vw;align-items:center;text-align:left;margin:5.5vw 4vw 0}
+.eventlist{border-bottom:1px solid var(--rule)}
+details{border-top:1px solid var(--rule);padding-block:22px}
+summary{list-style:none;cursor:pointer;font-size:clamp(25px,2.7vw,58px)}
+summary::-webkit-details-marker{display:none}
+summary span{font:12px House;letter-spacing:.08em;width:17%}
+summary:after{content:"+";margin-left:auto;font:23px House}
+details[open] summary:after{content:"−"}
+details p,details small{margin:16px 0 0 17%;display:block}
+#evening button{margin-top:34px;padding:14px 25px}
+footer{padding:4vw var(--s) 2.5vw;background:#183732;color:#f9f3e1}
+.footmark{font-size:clamp(42px,4.3vw,76px);gap:15px}.footmark svg{width:1em;color:#eab476}
+.textlinks{gap:25px;font-size:14px}.textlinks a:hover,footer>div:last-child a{text-decoration:underline;text-underline-offset:4px}
+footer>div:last-child{border-top:1px solid #ffffff40;margin-top:5vw;padding-top:26px;font-size:13px}
+body:has(dialog[open]){overflow:hidden}
+dialog{max-height:100dvh;height:100dvh;width:min(100%,590px);max-width:100%;border:0;padding:0;margin:0 0 0 auto;background:var(--paper);color:var(--ink)}
+dialog[open]{animation:slide .55s var(--ease)}
+@keyframes slide{from{transform:translateX(var(--dir,100%))}}
+dialog::backdrop{background:#07110cb3}
+.close{position:absolute;right:24px;top:20px;z-index:1;border-radius:50%;background:var(--paper);color:var(--ink);font:32px/1 House;width:44px;height:44px;display:grid;place-items:center}
+#navigation{background:#193b35;color:var(--paper);margin:0 auto 0 0;--dir:-100%;padding:50px}
+nav{min-height:85%;display:grid;align-content:center;gap:19px}
+nav a{font-size:clamp(47px,5vw,73px)}nav a:hover{color:#e7b67b}
+.inside,#planner{padding:70px 9% 40px}.inside{padding:36px 8% 45px}#planner{padding-inline:min(7vw,45px)}
+dialog h2{font-size:clamp(49px,5vw,72px);margin-bottom:25px}
+dialog p{margin:14px 0 25px;max-width:none}
+#cover{aspect-ratio:1.48;}.inside .under{margin-top:26px}
+label{display:block;margin-top:16px;font-size:14px}
+select{display:block;width:100%;padding:11px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.solid{display:block;width:100%;background:var(--ink);padding:15px;text-align:center;color:white;margin-top:28px}
+#itinerary .photo{aspect-ratio:2;}
+.summary{white-space:pre-line;margin:18px 0}
+html.js [data-rise]{opacity:0;translate:0 32px;transition:translate 1.05s var(--ease),opacity .92s ease}
+html.js [data-rise].in{opacity:1;translate:0}
+html.js [data-reveal]{clip-path:inset(0 8% 0 8%);transition:clip-path 1.45s var(--ease)}
+html.js [data-reveal].in{clip-path:inset(-1px)}
+.switch{animation:reveal .68s var(--ease)}
+@keyframes reveal{from{clip-path:inset(0 98% 0 0)}to{clip-path:inset(0)}}
+@media(max-height:740px){.stayintro{position:static}}
+@media(max-width:920px){
+.craftintro{margin-inline:0}.stayintro{position:static}#stay{grid-template-columns:34% 60%}.rooms{display:flex;flex-direction:column;gap:34px}.rooms .photo{aspect-ratio:1.38;}
+#table,.schedule{gap:5vw;padding-inline:0;margin-inline:0}.textlinks{gap:16px}.roomindex button{font-size:10px}
+}
+@media(max-width:720px){
+header,header.compact{height:70px;padding-inline:5%}#menu span{display:none}#menu i{width:26px}.symbol svg{width:41px}
+.plan{font-size:12px;padding:8px 10px}.plan span{display:none}
+.frame,.landscape{background-position:58% center}.veranda{background-position:40% center}
+h1{font-size:17.5vw}.identity small{font-size:9px;letter-spacing:.25em}
+.controls{left:5vw;right:5vw}.arrows button{width:34px;font-size:23px}.counter{gap:8px;font-size:10px}.track{width:28px}.scroll{font-size:9px;bottom:12px}.scroll i{height:40px}
+h2{font-size:clamp(46px,13vw,72px)}.statement{padding:85px 6vw 66px}.statement h2{font-size:clamp(33px,8.8vw,52px);margin:.65em auto .95em}.watermark svg{width:58px}
+.compare{aspect-ratio:.85}.divide span{width:42px;font-size:20px}.legend{font-size:9px;letter-spacing:.07em}
+.material,#stay,#programme,#table{padding-block:80px}
+.craftintro,#stay,#table,.schedule{display:flex;flex-direction:column;align-items:stretch;gap:36px}
+.craftintro{margin-bottom:50px}.columns{grid-template-columns:1fr 1fr;gap:20px 14px}
+.columns article,.columns article:nth-child(3){margin-top:0}
+.columns article:nth-child(1){margin-top:30px}.columns article:nth-child(3){grid-column:1/-1;margin-top:15px}
+.columns article:nth-child(3) .photo{aspect-ratio:1.45;}
+.columns small{font-size:9px;letter-spacing:.06em;margin:12px 0 6px}.columns h3{font-size:clamp(21px,5.3vw,29px)}h3 span{font:16px House}
+.stayintro h2 br,#table h2 br{display:none}.roomindex{display:none}.rooms .photo,.rooms button:first-child .photo{aspect-ratio:1.14;}
+.rooms small{margin-top:13px}.rooms button{scroll-margin:0}
+.pause,#evening{height:78svh;min-height:480px}.pause h2,#evening h2{font-size:14vw}
+.food .photo{aspect-ratio:1.13;}
+#table>div:nth-child(2){order:-1}
+#programme h2{margin:22px 0 40px}.schedule{gap:28px}.schedule .photo{aspect-ratio:1.25;}
+summary{font-size:clamp(25px,7vw,37px)}summary span{width:18%;font-size:11px}
+details p,details small{margin-left:18%}details{padding-block:17px}
+footer{padding-block:45px}footer>div{flex-direction:column;gap:24px}.textlinks{gap:15px;font-size:13px}footer>div:last-child{text-align:center;margin-top:36px}
+#navigation{padding-inline:7vw}
+}
+@media(max-width:360px){.track,.counter>span,.counter{font-size:0}.track{display:none}.legend{font-size:8px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before{animation:none!important;transition:none!important}}
+.photo{width:100%}
+@media(min-width:721px){.schedule{grid-template-columns:minmax(0,1fr) 1.06fr}}
+@media(max-width:720px){#table>div:nth-child(2){order:0}}
+
+/* The returning line in the mark carries the light over the water. */
+@media (prefers-reduced-motion: no-preference) {
+  .watermark.in circle { animation: sunrise 1.55s var(--ease) both }
+  @keyframes sunrise { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:translateY(0) } }
+}
+.compare { overflow:hidden }

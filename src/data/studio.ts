@@ -40,6 +40,10 @@ export const artwork: Record<string, string> = {
 };
 
 export function shareCard(path: string) {
+  if (path === '/work/ebb-reed') return {
+    image: '/brand/ebb/blue.webp',
+    alt: 'The west terrace of the Ebb & Reed lagoon house at dusk.',
+  };
   if (path === '/work/ori') return {
     image: '/brand/ori/preview.jpg',
     alt: 'ÒRÍ monogram and wordmark beside a portrait in evening light.',

@@ -1,0 +1,39 @@
+.ebb-study { padding-top:clamp(26px,4vw,70px) }
+.ebb-study header,.ebb-text,.ebb-objects { display:grid; grid-template-columns:1fr 1fr }
+.ebb-study header,.ebb-text { gap:4vw; align-items:end }
+.ebb-study header { padding:1.75rem 0 clamp(32px,4vw,64px) }
+.jf .ebb-study h1 { font-size:clamp(44px,8.3vw,172px); letter-spacing:-.08em; line-height:1 }
+.ebb-study header p + p,.ebb-text p { font-size:clamp(19px,2.1vw,36px); line-height:1.35; text-wrap:pretty }
+.ebb-study header p + p { margin-top:.6em; max-width:31ch }
+.ebb-text { align-items:start; padding-block:clamp(50px,7.5vw,140px) }
+.jf .ebb-text h2 { font-size:clamp(38px,5vw,86px); max-width:10ch }
+.ebb-opening,.ebb-objects,.ebb-light { position:relative; overflow:hidden; border-radius:var(--radius); background:#113b32 }
+.ebb-opening,.ebb-light { aspect-ratio:1.92 }
+.jf .ebb-opening img:first-child,.jf .ebb-light img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.ebb-opening img:first-child { filter:brightness(.65) }
+.jf .ebb-opening img + img { width:40%; position:absolute; top:50%; left:50%; translate:-50% -50% }
+.ebb-objects>div { display:grid; place-items:center; aspect-ratio:1; container-type:inline-size }
+.ebb-objects>div:first-child { background:#f0e3c7 }
+.jf .ebb-objects>div:first-child img { width:40% }
+.jf .ebb-brass { width:100%; height:100%; object-fit:cover }
+.ebb-pair { display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(12px,1.6vw,30px) }
+.jf .ebb-pair img { display:block; width:100%; height:auto; border-radius:var(--radius) }
+.ebb-visit { margin-top:1.5rem; display:inline-flex; gap:.5em }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .ebb-objects>div { overflow:hidden }
+  .ebb-brass { transition:transform 1.4s cubic-bezier(.2,.6,.2,1) }
+  .ebb-brass:hover { transform:scale(1.045) }
+}
+.ebb-light span,.ebb-light svg { position:absolute; background:#fff4de }
+.ebb-light span { top:0; height:100%; width:2px }
+.ebb-light svg { box-sizing:border-box; padding:13px; top:50%; translate:-50% -50%; width:50px; height:50px; color:#113b32; border-radius:50% }
+.ebb-light input { position:absolute; width:100%; height:100%; inset:0; opacity:0; cursor:ew-resize; touch-action:pan-y; margin:0 }
+.ebb-light:focus-within { outline:3px solid currentColor; outline-offset:4px }
+@media(max-width:760px) {
+  .ebb-study header,.ebb-text,.ebb-objects,.ebb-pair { grid-template-columns:1fr }
+  .ebb-study header,.ebb-text { gap:20px }
+  .jf .ebb-study h1 { font-size:15vw }
+  .ebb-opening,.ebb-light { aspect-ratio:.88 }
+  .jf .ebb-opening img + img { width:79% }
+  .jf .ebb-opening img:first-child { object-position:40% center }
+}

@@ -7,6 +7,7 @@ import { casePath, findPublicCase, getWorkProfile } from '../data/work';
 import { artwork } from '../data/studio';
 import { ActionContent, PageFrame } from './StudioFrame';
 import { StudioNotFound } from './StudioNotFound';
+import { EbbStudy } from './EbbStudy';
 import { OriStudy } from './OriStudy';
 import './studio-work.css';
 
@@ -36,7 +37,9 @@ export function StudioWorkCase() {
   const profile=getWorkProfile(project), notes=projectNotes[projectKey(project.title)];
   const next=projects.length>1?projects[(projects.findIndex(item=>item.id===project.id)+1)%projects.length]:undefined;
   return <PageFrame title={profile.name+' – Case study'} description={project.description} path={casePath(project)}>
-    {profile.tone === 'ori' ? (
+    {profile.tone === 'ebb' ? (
+      <EbbStudy archive={archive} />
+    ) : profile.tone === 'ori' ? (
       <OriStudy archive={archive} />
     ) : (
     <article className="work-case">

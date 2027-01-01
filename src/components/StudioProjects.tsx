@@ -39,6 +39,10 @@ const storyKeys = Object.keys(stories) as Story[];
 
 const cards = {
   ...stories,
+  ebb: {
+    tags: ['Hospitality', 'Independent concept'],
+    caption: 'A house built around the light on Lagos Lagoon',
+  },
   ori: {
     tags: ['Brand identity', 'Independent concept'],
     caption: 'A shea body care range in the last light of day',
@@ -47,10 +51,12 @@ const cards = {
 
 function Feature({ project, tone }: { project: Project; tone: keyof typeof cards }) {
   const { name } = getWorkProfile(project);
+  const image = tone === 'ori' ? '/brand/ori/light.jpg' : tone === 'ebb' ? '/brand/ebb/lagoon.webp' : artwork[tone];
   return (
     <ProjectLink to={casePath(project)} className={'jf-feature feature-' + tone} data-cursor="explore">
       <div className="jf-art">
-        <img src={tone === 'ori' ? '/brand/ori/light.jpg' : artwork[tone]} alt="" loading="lazy" />
+        <img src={image} alt="" loading="lazy" />
+        {tone === 'ebb' && <img className="ebb-lockup" src="/brand/ebb/Signature-Ivory.svg" alt="" />}
         {tone === 'citi' && (
           <img className="jf-screen" src="/brand/j22-citicompass-home.webp" loading="lazy" alt="" />
         )}
@@ -181,8 +187,10 @@ export function StudioProjects({ projects }: { projects: Project[] }) {
   });
   const current = demos.find((item) => item.tone === selected) ?? demos[0];
   const ori = projects.find((item) => getWorkProfile(item).tone === 'ori');
+  const ebb = projects.find((item) => getWorkProfile(item).tone === 'ebb');
   const featured = ori
-    ? [{ project: ori, tone: 'ori' as const }, ...demos.filter(({ tone }) => tone !== 'mission')]
+    ? [{ project: ori, tone: 'ori' as const }, ...(ebb ? [{ project: ebb, tone: 'ebb' as const }] : []),
+        ...demos.filter(({ tone }) => tone !== 'mission')]
     : demos;
   return (
     <>

@@ -390,3 +390,14 @@ html.j22-opening-project::view-transition-old(root) {
 @media(min-width:761px) {
   .jf .jf-work:has(.feature-ori) .feature-citi .jf-art { aspect-ratio:.94 }
 }
+
+.jf .feature-ebb .jf-art { aspect-ratio:1.04; background:#113b32 }
+.jf .feature-ebb .jf-art img:first-child { width:100%; filter:brightness(.64); object-position:43% center }
+.jf .feature-ebb .ebb-lockup { width:59%; top:46%; translate:0 -50% }
+.jf .feature-ebb .jf-art>div { flex-wrap:wrap; right:5%; font-size:clamp(11px,1vw,16px) }
+@media(min-width:761px) {
+  .jf .jf-work:has(.feature-ebb) .feature-valet { grid-area:3/2; margin-top:max(-11vw,-180px) }
+}
+@media(min-width:761px) and (max-width:1000px) {
+  .jf .jf-work:has(.feature-ebb) .feature-valet { margin-top:-4vw }
+}
