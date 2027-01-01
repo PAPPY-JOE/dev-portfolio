@@ -80,10 +80,10 @@ h2{margin-top:.23em}
 .columns button,.rooms button{width:100%}
 .photo{container-type:size;aspect-ratio:1;overflow:hidden;display:block;position:relative;background:#e5dece;isolation:isolate}
 .photo:before{content:"";display:block;position:absolute;inset:0;background-image:var(--sprite,var(--detail));background-size:202% 202%;background-position:var(--side,0%) var(--edge,0%);transition:scale 1s var(--ease)}
-.cane,.table,.canoe,.suite{--sprite:var(--detail)}
-.court,.bath,.supper,.indigo{--sprite:var(--rooms)}
-.indigo,.bath,.table,.suite{--side:100%}
-.indigo,.supper,.canoe,.suite{--edge:100%}
+.cane,.canoe,.suite{--sprite:var(--detail)}
+.court,.bath,.supper{--sprite:var(--rooms)}
+.bath,.suite{--side:100%}
+.supper,.canoe,.suite{--edge:100%}
 .photo:before{width:max(100cqw,100cqh);height:max(100cqw,100cqh);top:50%;left:50%;translate:-50% -50%;transform-origin:center}
 button:hover .photo:before{scale:1.05}
 .columns .photo{aspect-ratio:1.12;}
@@ -192,3 +192,23 @@ footer{padding-block:45px}footer>div{flex-direction:column;gap:24px}.textlinks{g
   @keyframes sunrise { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:translateY(0) } }
 }
 .compare { overflow:hidden }
+
+.photo.indigo:before,.photo.table:before,.photo.landing:before,.photo.passage:before,.photo.roomlight:before{background-position:center;background-size:cover}
+.indigo{--sprite:url(indigo.webp)}
+.table{--sprite:url(breakfast.webp)}
+.landing{--sprite:url(landing.webp)}
+.passage{--sprite:url(passage.webp)}
+.roomlight{--sprite:url(roomlight.webp)}
+.arrival{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:2.25vw;padding-bottom:clamp(80px,10vw,220px)}
+.arrival figure{min-width:0}
+.arrival figure:nth-child(2){margin-top:6vw}
+.arrival figure:last-child{margin-top:12vw}
+.arrival .photo{aspect-ratio:4/5;width:100%;height:auto}
+.arrival small{display:block;padding-top:1em}
+@media(max-width:680px){
+.arrival{grid-template-columns:1fr 1fr;gap:24px 12px}
+.arrival figure:first-child{grid-column:span 2}
+.arrival figure:first-child .photo{aspect-ratio:1.2}
+.arrival figure:nth-child(2){margin:0}
+.arrival figure:last-child{margin-top:11vw}
+}
